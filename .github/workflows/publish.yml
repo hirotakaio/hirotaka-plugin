@@ -25,7 +25,7 @@ jobs:
           node-version: '22.18'
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build plugin bundles
         run: npm run build
@@ -38,8 +38,8 @@ jobs:
           for plugin_dir in plugins/*; do
             [ -f "$plugin_dir/manifest.json" ] || continue
             manifest="$plugin_dir/manifest.json"
-            id="$(node -p "require('./$manifest').id")"
-            version="$(node -p "require('./$manifest').version")"
+            id="$(node -e "const m=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log(m.id)" "$manifest")"
+            version="$(node -e "const m=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log(m.version)" "$manifest")"
             rm -rf /tmp/valenced-plugin-package
             mkdir -p /tmp/valenced-plugin-package
             cp "$manifest" /tmp/valenced-plugin-package/manifest.json
