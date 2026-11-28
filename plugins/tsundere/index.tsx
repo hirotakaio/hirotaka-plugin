@@ -1,22 +1,25 @@
-import { instead } from '@valenced/patcher'
-import { getModules } from '@valenced/modules/finders'
-import { withProps } from '@valenced/modules/finders/filters'
-
 interface Settings {
   enabled: boolean
 }
 
-interface Message {
-  content?: string
+interface CommandArgument {
+  name?: string
+  value?: string
+  options?: CommandArgument[]
 }
 
-interface MessageActions {
-  sendMessage: (
-    channelId: string,
-    message: Message,
-    clearDraft: boolean,
-    options?: { location?: string },
-  ) => unknown
+interface ApplicationCommand {
+  name: string
+  description: string
+  options: any[]
+  shouldHide: () => boolean
+  execute: (args: CommandArgument[]) => { content: string }
+}
+
+interface CommandsApi {
+  commands: {
+    registerCommand: (command: ApplicationCommand) => () => void
+  }
 }
 
 function toTsundere(text: string): string {
@@ -25,11 +28,11 @@ function toTsundere(text: string): string {
 
   const lower = trimmed.toLowerCase()
 
-  if (/^(thanks|thank you|thx)\b/.test(lower)) {
+  if (/^(thanks|thank you|thx)\\b/.test(lower)) {
     return `I-it's not like I did it for you or anything! ${text}`
   }
 
-  if (/^(sorry|i'm sorry|im sorry)\b/.test(lower)) {
+  if (/^(sorry|i'm sorry|im sorry)\\b/.test(lower)) {
     return `H-hey, you don't have to make a big deal out of it... ${text}`
   }
 
@@ -37,7 +40,7 @@ function toTsundere(text: string): string {
     return `H-hey! ${text} N-not that I'm curious or anything!`
   }
 
-  if (/^(i love you|love you)\b/i.test(trimmed)) {
+  if (/^(i love you|love you)\\b/.test(lower)) {
     return `I-It's not like I was waiting to hear that... ${text}!`
   }
 
@@ -50,55 +53,54 @@ export default plugin<{ jsonStorage: Settings }>({
     default: { enabled: false },
   },
 
-  start({ cleanup, jsonStorage, logger }) {
-    logger.log('Tsundere Mode loaded. Type /tsundere on or /tsundere off in chat.')
-
-    cleanup(
-      getModules(
-        withProps<MessageActions>('sendMessage'),
-        module => {
-          cleanup(
-            instead(module, 'sendMessage', (args, original) => {
-              const message = args[1] as Message | undefined
-              const content = message?.content
-
-              if (typeof content !== 'string') {
-                return original(...args)
-              }
-
-              const command = content.trim().toLowerCase()
-
-              if (command === '/tsundere on') {
-                jsonStorage.set({ enabled: true })
-                logger.log('Tsundere Mode enabled.')
-                return undefined
-              }
-
-              if (command === '/tsundere off') {
-                jsonStorage.set({ enabled: false })
-                logger.log('Tsundere Mode disabled.')
-                return undefined
-              }
-
-              if (command === '/tsundere' || command === '/tsundere status') {
-                logger.log(
-                  jsonStorage.cache?.enabled
-                    ? 'Tsundere Mode is ON. Type /tsundere off to disable it.'
-                    : 'Tsundere Mode is OFF. Type /tsundere on to enable it.',
-                )
-                return undefined
-              }
-
-              if (!jsonStorage.cache?.enabled || content.startsWith('/')) {
-                return original(...args)
-              }
-
-              message.content = toTsundere(content)
-              return original(...args)
-            }),
-          )
+  start({ cleanup, jsonStorage, logger, ...api }) {
+    const commandApi = (api as unknown as CommandsApi)
+    const unregister = commandApi.commands.commands.registerCommand({
+      name: 'tsundere',
+      description: 'Control Tsundere Mode',
+      shouldHide: () => false,
+      options: [
+        {
+          type: 1,
+          name: 'on',
+          description: 'Enable Tsundere Mode',
         },
-      ),
-    )
+        {
+          type: 1,
+          name: 'off',
+          description: 'Disable Tsundere Mode',
+        },
+        {
+          type: 1,
+          name: 'status',
+          description: 'Show Tsundere Mode status',
+        },
+      ],
+      execute(args) {
+        const action = args[0]?.name ?? args[0]?.value
+
+        if (action === 'on') {
+          jsonStorage.set({ enabled: true })
+          logger.log('Tsundere Mode enabled.')
+          return { content: '💗 Tsundere Mode is now ON.' }
+        }
+
+        if (action === 'off') {
+          jsonStorage.set({ enabled: false })
+          logger.log('Tsundere Mode disabled.')
+          return { content: 'Tsundere Mode is now OFF.' }
+        }
+
+        return {
+          content: jsonStorage.cache?.enabled
+            ? 'Tsundere Mode is ON.'
+            : 'Tsundere Mode is OFF.',
+        }
+      },
+    })
+
+    cleanup(unregister)
+
+    logger.log('Tsundere Mode loaded. Use /tsundere on, /tsundere off, or /tsundere status.')
   },
 })
