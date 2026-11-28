@@ -1,17 +1,37 @@
-# Hirotaka Plugins
+# Hirotaka Plugins for Valenced
 
-A personal repository of Valenced plugins.
+One Valenced plugin in this repository.
 
-## Available plugins
+## Install
 
-- **Tsundere Mode** (`hirotakammi.tsundere`) — toggle playful tsundere-style rewriting of outgoing messages.
+Add this repository in Valenced's plugin repository settings:
 
-## Repository URL
+https://hirotakammi-dotcom.github.io/hirotaka-plugin/index.json
 
-`https://hirotakammi-dotcom.github.io/hirotaka-plugin/index.json`
+Then install **Tsundere Mode** and reload Valenced if prompted.
 
-## Publishing
+## Plugins
 
-Every push to `main` runs GitHub Actions. It installs dependencies, builds each plugin, packages versioned ZIP files, generates `index.json`, and publishes the repository to the `gh-pages` branch.
+| Plugin | ID | What it does |
+|---|---|---|
+| Tsundere Mode | `hirotakammi.tsundere` | Rewrites your outgoing messages in a playful tsundere style. Enable or disable it with the **Tsundere Mode** switch in the plugin's settings. |
 
-The published branch contains `index.json` and `pool/`. Source code remains on `main`.
+## Development
+
+The repository uses GitHub Actions to build and publish plugins.
+
+Source code is organized under `plugins/<plugin-name>/`. Each plugin includes a `manifest.json` describing its ID, version, dependencies, and entry point.
+
+To make a change, edit the plugin source and push your changes to the `main` branch.
+
+## Releasing
+
+1. Update the plugin's `version` in `plugins/<plugin-name>/manifest.json`.
+2. Push the changes to `main`.
+3. GitHub Actions builds and packages the plugin, generates the repository index, and publishes the distributable files to the `gh-pages` branch.
+
+The published branch contains `index.json` and the plugin package pool. Source code remains on `main`.
+
+## License
+
+Licensed under GPL-3.0.
