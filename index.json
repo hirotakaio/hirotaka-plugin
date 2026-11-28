@@ -8,12 +8,12 @@
       "description": "Adds /tsundere commands and rewrites outgoing messages in a playful tsundere style.",
       "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
-        "1.0.1": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.1.zip",
-          "sha256": "b0bbd33f7f904addfdd917808d48ca796893d7b0d5b1ae79a247e2372d908a3e",
+        "1.0.2": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.2.zip",
+          "sha256": "a1e2332acb2d30ea57900c0dc2eede8789889b050c9cae0701ee419707a593f1",
           "size": 1393,
           "dependencies": {
             "valenced.api": {
