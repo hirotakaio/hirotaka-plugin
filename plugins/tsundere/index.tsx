@@ -1,13 +1,22 @@
 import { instead } from '@valenced/patcher'
 import { getModules } from '@valenced/modules/finders'
-import { withName } from '@valenced/modules/finders/filters'
+import { withProps } from '@valenced/modules/finders/filters'
 
 interface Settings {
   enabled: boolean
 }
 
-interface MessagesModule {
-  sendMessage: (...args: unknown[]) => unknown
+interface Message {
+  content?: string
+}
+
+interface MessageActions {
+  sendMessage: (
+    channelId: string,
+    message: Message,
+    clearDraft: boolean,
+    options?: { location?: string },
+  ) => unknown
 }
 
 function toTsundere(text: string): string {
@@ -15,8 +24,6 @@ function toTsundere(text: string): string {
   if (!trimmed) return text
 
   const lower = trimmed.toLowerCase()
-
-  if (/^(\/|!)/.test(trimmed)) return text
 
   if (/^(thanks|thank you|thx)\b/.test(lower)) {
     return `I-it's not like I did it for you or anything! ${text}`
@@ -44,17 +51,16 @@ export default plugin<{ jsonStorage: Settings }>({
   },
 
   start({ cleanup, jsonStorage, logger }) {
-    logger.log('Tsundere Mode loaded. Use /tsundere on or /tsundere off.')
+    logger.log('Tsundere Mode loaded. Type /tsundere on or /tsundere off in chat.')
 
     cleanup(
       getModules(
-        withName<MessagesModule>('Messages'),
-        mod => {
-          const messages = (mod as { default: MessagesModule }).default
-
+        withProps<MessageActions>('sendMessage'),
+        module => {
           cleanup(
-            instead(messages, 'sendMessage', (args, original) => {
-              const content = args[1]
+            instead(module, 'sendMessage', (args, original) => {
+              const message = args[1] as Message | undefined
+              const content = message?.content
 
               if (typeof content !== 'string') {
                 return original(...args)
@@ -74,21 +80,24 @@ export default plugin<{ jsonStorage: Settings }>({
                 return undefined
               }
 
-              if (command === '/tsundere') {
-                logger.log('Usage: /tsundere on or /tsundere off')
+              if (command === '/tsundere' || command === '/tsundere status') {
+                logger.log(
+                  jsonStorage.cache?.enabled
+                    ? 'Tsundere Mode is ON. Type /tsundere off to disable it.'
+                    : 'Tsundere Mode is OFF. Type /tsundere on to enable it.',
+                )
                 return undefined
               }
 
-              if (!jsonStorage.cache?.enabled) {
+              if (!jsonStorage.cache?.enabled || content.startsWith('/')) {
                 return original(...args)
               }
 
-              args[1] = toTsundere(content)
+              message.content = toTsundere(content)
               return original(...args)
             }),
           )
         },
-        { returnNamespace: true },
       ),
     )
   },
