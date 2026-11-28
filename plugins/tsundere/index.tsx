@@ -132,7 +132,44 @@ function pick<T>(items: T[]): T {
   return items[Math.floor(Math.random() * items.length)]
 }
 
+const transformedMessages = new WeakSet<object>()
+
 function toTsundere(text: string): string {
+  const trimmed = text.trim()
+  if (!trimmed) return text
+
+  // Leave links, code snippets, and long messages untouched.
+  if (
+    /^https?:\\/\\//i.test(trimmed) ||
+    trimmed.startsWith('```') ||
+    text.length > 1600
+  ) {
+    return text
+  }
+
+  const lower = trimmed.toLowerCase()
+
+  if (/^(thanks|thank you|thx)\\b/.test(lower)) {
+    const result = `${pick(thanksReplies)} ${text}`
+    return result.length <= 2000 ? result : text
+  }
+
+  if (/^(sorry|i'm sorry|im sorry)\\b/.test(lower)) {
+    const result = `${pick(sorryReplies)} ${text}`
+    return result.length <= 2000 ? result : text
+  }
+
+  const opening = Math.random() < 0.75 ? `${pick(openings)} ` : ''
+  const aside = Math.random() < 0.3 ? pick(asides) : ''
+  const ending = /[?？]$/.test(trimmed)
+    ? pick(questionEndings)
+    : Math.random() < 0.6
+      ? pick(endings)
+      : ''
+
+  const result = `${opening}${text}${aside}${ending}`
+  return result.length <= 2000 ? result : text
+}
   const trimmed = text.trim()
   if (!trimmed) return text
 
