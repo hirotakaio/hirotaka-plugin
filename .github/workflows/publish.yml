@@ -1,0 +1,60 @@
+name: Build and Publish Valenced Plugins
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build plugin bundles
+        run: npm run build
+
+      - name: Package plugin archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p published/pool
+          for plugin_dir in plugins/*; do
+            [ -f "$plugin_dir/manifest.json" ] || continue
+            manifest="$plugin_dir/manifest.json"
+            id="$(node -p "require('./$manifest').id")"
+            version="$(node -p "require('./$manifest').version")"
+            rm -rf /tmp/valenced-plugin-package
+            mkdir -p /tmp/valenced-plugin-package
+            cp "$manifest" /tmp/valenced-plugin-package/manifest.json
+            cp "$plugin_dir/build/js/index.js" /tmp/valenced-plugin-package/index.js
+            (cd /tmp/valenced-plugin-package && zip -q -r "$GITHUB_WORKSPACE/published/pool/${id}@${version}.zip" .)
+          done
+
+      - name: Generate repository index
+        run: |
+          npm run generate-index -- --dist published/pool --base-url https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool --out published/index.json
+
+      - name: Publish GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: published
+          force_orphan: false
