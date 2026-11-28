@@ -4,7 +4,7 @@
   "name": "Tsundere Mode",
   "description": "Adds a settings toggle to rewrite outgoing messages in a playful tsundere style.",
   "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
