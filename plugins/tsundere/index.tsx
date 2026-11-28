@@ -22,7 +22,9 @@ interface ApplicationCommand {
 
 interface CommandsApi {
   commands: {
-    registerCommand: (command: ApplicationCommand) => () => void
+    commands: {
+      registerCommand: (command: ApplicationCommand) => () => void
+    }
   }
 }
 
