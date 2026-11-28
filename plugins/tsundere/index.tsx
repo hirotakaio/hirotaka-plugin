@@ -1,31 +1,10 @@
-import { instead } from '@valenced/patcher'
 import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
+import { instead } from '@valenced/patcher'
+import SettingsComponent from './settings'
 
 interface Settings {
   enabled: boolean
-}
-
-interface CommandArgument {
-  name?: string
-  value?: string
-  options?: CommandArgument[]
-}
-
-interface ApplicationCommand {
-  name: string
-  description: string
-  options: any[]
-  shouldHide: () => boolean
-  execute: (args: CommandArgument[]) => { content: string }
-}
-
-interface CommandsApi {
-  commands: {
-    commands: {
-      registerCommand: (command: ApplicationCommand) => () => void
-    }
-  }
 }
 
 interface Message {
@@ -72,55 +51,7 @@ export default plugin<{ jsonStorage: Settings }>({
     default: { enabled: false },
   },
 
-  start({ cleanup, jsonStorage, logger, ...api }) {
-    const commandApi = api as unknown as CommandsApi
-
-    const unregister = commandApi.commands.commands.registerCommand({
-      name: 'tsundere',
-      description: 'Control Tsundere Mode',
-      shouldHide: () => false,
-      options: [
-        {
-          type: 1,
-          name: 'on',
-          description: 'Enable Tsundere Mode',
-        },
-        {
-          type: 1,
-          name: 'off',
-          description: 'Disable Tsundere Mode',
-        },
-        {
-          type: 1,
-          name: 'status',
-          description: 'Show Tsundere Mode status',
-        },
-      ],
-      execute(args) {
-        const action = args[0]?.name ?? args[0]?.value
-
-        if (action === 'on') {
-          jsonStorage.set({ enabled: true })
-          logger.log('Tsundere Mode enabled.')
-          return { content: '💗 Tsundere Mode is now ON.' }
-        }
-
-        if (action === 'off') {
-          jsonStorage.set({ enabled: false })
-          logger.log('Tsundere Mode disabled.')
-          return { content: 'Tsundere Mode is now OFF.' }
-        }
-
-        return {
-          content: jsonStorage.cache?.enabled
-            ? 'Tsundere Mode is ON.'
-            : 'Tsundere Mode is OFF.',
-        }
-      },
-    })
-
-    cleanup(unregister)
-
+  start({ cleanup, jsonStorage, logger }) {
     cleanup(
       getModules(withProps<MessageActions>('sendMessage'), module => {
         cleanup(
@@ -143,6 +74,8 @@ export default plugin<{ jsonStorage: Settings }>({
       }),
     )
 
-    logger.log('Tsundere Mode loaded. Use /tsundere on, /tsundere off, or /tsundere status.')
+    logger.log('Tsundere Mode loaded. Configure it in plugin settings.')
   },
+
+  SettingsComponent,
 })
