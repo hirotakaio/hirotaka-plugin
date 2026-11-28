@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   mascot: {
-    fontSize:  thirty,
+    fontSize: 30,
     textAlign: 'center',
     includeFontPadding: false,
   },
