@@ -24,8 +24,11 @@ jobs:
         with:
           node-version: '22.18'
 
-      - name: Install dependencies
-        run: npm install --legacy-peer-deps
+      - name: Install dependencies without Git-package lifecycle scripts
+        run: npm install --legacy-peer-deps --ignore-scripts
+
+      - name: Compile Valenced plugin CLI after peer dependencies are installed
+        run: npx tsc -p node_modules/@valenced/plugin-cli/tsconfig.json
 
       - name: Build plugin bundles
         run: npm run build
