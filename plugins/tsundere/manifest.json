@@ -2,9 +2,9 @@
   "format": 1,
   "id": "hirotakammi.tsundere",
   "name": "Tsundere Mode",
-  "description": "Adds a settings toggle to rewrite outgoing messages in a playful tsundere style.",
-  "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
-  "version": "1.0.5",
+  "description": "Adds a settings toggle for tsundere-style message rewriting, with expanded replies and protected Discord formatting.",
+  "author": "dxckie (https://github.com/dxckie-cell \"GitHub\"), hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
+  "version": "1.0.6",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
