@@ -122,17 +122,17 @@ const noReplies = [
 ]
 
 const replyRules: [RegExp, string[]][] = [
-  [/^(i love you|love you|ily|i like you)\\b/, loveReplies],
-  [/^(hi|hello|hey|yo|sup|good (morning|evening|afternoon))\\b/, greetingReplies],
-  [/^(bye|goodbye|good night|goodnight|gn|cya|see you|ttyl)\\b/, farewellReplies],
-  [/^(yes|yeah|yep|yup|ok|okay)\\b/, yesReplies],
-  [/^(no|nope|nah)\\b/, noReplies],
-  [/^(thanks|thank you|thx)\\b/, thanksReplies],
-  [/^(sorry|i'm sorry|im sorry)\\b/, sorryReplies],
+  [/^(i love you|love you|ily|i like you)\b/, loveReplies],
+  [/^(hi|hello|hey|yo|sup|good (morning|evening|afternoon))\b/, greetingReplies],
+  [/^(bye|goodbye|good night|goodnight|gn|cya|see you|ttyl)\b/, farewellReplies],
+  [/^(yes|yeah|yep|yup|ok|okay)\b/, yesReplies],
+  [/^(no|nope|nah)\b/, noReplies],
+  [/^(thanks|thank you|thx)\b/, thanksReplies],
+  [/^(sorry|i'm sorry|im sorry)\b/, sorryReplies],
 ]
 
 // Preserve Discord formatting, links, mentions, channels, and custom emoji.
-const PROTECTED = /(```[\\s\\S]*?```|`[^`\\n]*`|https?:\\/\\/\\S+|<(?:@[!&]?|#|a?:\\w+:)\\d*>|:\\w+:)/
+const PROTECTED = /(```[\s\S]*?```|`[^`\n]*`|https?:\/\/\S+|<(?:@[!&]?|#|a?:\w+:)\d*>|:\w+:)/
 const BURSTS = [' B-baka!', ' Hmph!', " It's not like I wanted to!"]
 const MAX_LENGTH = 2000
 
@@ -141,8 +141,8 @@ const pick = <T>(list: T[], random: () => number): T =>
 
 function tsundereText(text: string, random: () => number): string {
   return text
-    .replace(/\\bplease\\b/gi, 'p-please')
-    .replace(/(^|[.?]\\s+)([A-Za-z])([A-Za-z]{2,})/g, (match, prefix, first, rest) =>
+    .replace(/\bplease\b/gi, 'p-please')
+    .replace(/(^|[.?]\s+)([A-Za-z])([A-Za-z]{2,})/g, (match, prefix, first, rest) =>
       random() < 0.5 ? `${prefix}${first}-${first.toLowerCase()}${rest}` : match,
     )
     .replace(/!+/g, () => pick(BURSTS, random))
@@ -153,7 +153,7 @@ export function tsundereify(text: string, random: () => number = Math.random): s
   if (
     !trimmed ||
     trimmed.startsWith('/') ||
-    /^https?:\\/\\//i.test(trimmed) ||
+    /^https?:\/\//i.test(trimmed) ||
     trimmed.startsWith('```') ||
     text.length > 1600
   ) return text
