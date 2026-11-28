@@ -5,7 +5,7 @@
   "description": "Adds a settings toggle for tsundere-style message rewriting, with expanded replies and protected Discord formatting.",
   "author": "dxckie (https://github.com/dxckie-cell \"GitHub\")",
   "contributors": [
-    "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")"
+    "hirotakammi-dotcom"
   ],
   "version": "1.0.6",
   "dependencies": {
