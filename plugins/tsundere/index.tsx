@@ -170,30 +170,6 @@ function toTsundere(text: string): string {
   const result = `${opening}${text}${aside}${ending}`
   return result.length <= 2000 ? result : text
 }
-  const trimmed = text.trim()
-  if (!trimmed) return text
-
-  const lower = trimmed.toLowerCase()
-
-  if (/^(thanks|thank you|thx)\b/.test(lower)) {
-    return `${pick(thanksReplies)} ${text}`
-  }
-
-  if (/^(sorry|i'm sorry|im sorry)\b/.test(lower)) {
-    return `${pick(sorryReplies)} ${text}`
-  }
-
-  const opening = pick(openings)
-  const aside = Math.random() < 0.45 ? pick(asides) : ''
-  const ending = /[?？]$/.test(trimmed)
-    ? pick(questionEndings)
-    : Math.random() < 0.8
-      ? pick(endings)
-      : ''
-
-  return `${opening} ${text}${aside}${ending}`
-}
-
 export default plugin<{ jsonStorage: Settings }>({
   jsonStorage: {
     load: true,
