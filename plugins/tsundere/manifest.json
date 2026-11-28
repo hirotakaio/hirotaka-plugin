@@ -2,12 +2,13 @@
   "format": 1,
   "id": "hirotakammi.tsundere",
   "name": "Tsundere Mode",
-  "description": "Automatically rewrites your outgoing messages in a playful tsundere style.",
+  "description": "Adds /tsundere commands and rewrites outgoing messages in a playful tsundere style.",
   "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "dependencies": {
     "valenced.api": { "version": ">=1 <2" },
-    "discord": { "version": "*" }
+    "discord": { "version": "*" },
+    "dev.cocobo1.command-lib": { "version": ">=2 <3" }
   },
   "dist": {
     "script": "index.js"
