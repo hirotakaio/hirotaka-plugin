@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": "Hirotaka Plugins",
+  "description": "Personal Valenced plugin repository.",
+  "plugins": {
+    "hirotakammi.tsundere": {
+      "name": "Tsundere Mode",
+      "description": "Automatically rewrites your outgoing messages in a playful tsundere style.",
+      "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.0.zip",
+          "sha256": "b5204750fa77eba376890c0e845109b347ae0d045ea7b6c9b224f3532d366740",
+          "size": 1218,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    }
+  }
+}
