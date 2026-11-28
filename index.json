@@ -7,15 +7,14 @@
       "name": "Claude Widget",
       "description": "A small animated orange crab mascot that walks quietly over the Discord interface.",
       "author": "Hirotaka (https://github.com/hirotakammi-dotcom)",
-      "icon": "EmojiCrabIcon",
       "channels": {
         "latest": "1.0.0"
       },
       "versions": {
         "1.0.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/dev.hirotaka.claude-widget@1.0.0.zip",
-          "sha256": "1ed4aea648a5df743bf5555b6be4dcd4e3d6bea7525dce3e142e54f4040d2a90",
-          "size": 1402,
+          "sha256": "58ed7199b1f9fb7226ad4a6bffcf5151e3659ac01209eb30e9ea05dcb6a14cfd",
+          "size": 1388,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
