@@ -1,3 +1,7 @@
+import { instead } from '@valenced/patcher'
+import { getModules } from '@valenced/modules/finders'
+import { withProps } from '@valenced/modules/finders/filters'
+
 interface Settings {
   enabled: boolean
 }
@@ -20,6 +24,19 @@ interface CommandsApi {
   commands: {
     registerCommand: (command: ApplicationCommand) => () => void
   }
+}
+
+interface Message {
+  content?: string
+}
+
+interface MessageActions {
+  sendMessage: (
+    channelId: string,
+    message: Message,
+    clearDraft: boolean,
+    options?: { location?: string },
+  ) => unknown
 }
 
 function toTsundere(text: string): string {
@@ -54,7 +71,8 @@ export default plugin<{ jsonStorage: Settings }>({
   },
 
   start({ cleanup, jsonStorage, logger, ...api }) {
-    const commandApi = (api as unknown as CommandsApi)
+    const commandApi = api as unknown as CommandsApi
+
     const unregister = commandApi.commands.commands.registerCommand({
       name: 'tsundere',
       description: 'Control Tsundere Mode',
@@ -100,6 +118,28 @@ export default plugin<{ jsonStorage: Settings }>({
     })
 
     cleanup(unregister)
+
+    cleanup(
+      getModules(withProps<MessageActions>('sendMessage'), module => {
+        cleanup(
+          instead(module, 'sendMessage', (args, original) => {
+            const message = args[1] as Message | undefined
+            const content = message?.content
+
+            if (
+              !jsonStorage.cache?.enabled ||
+              typeof content !== 'string' ||
+              content.startsWith('/')
+            ) {
+              return original(...args)
+            }
+
+            message.content = toTsundere(content)
+            return original(...args)
+          }),
+        )
+      }),
+    )
 
     logger.log('Tsundere Mode loaded. Use /tsundere on, /tsundere off, or /tsundere status.')
   },
