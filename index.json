@@ -8,7 +8,7 @@
       "description": "Adds a settings toggle for tsundere-style message rewriting, with expanded replies and protected Discord formatting.",
       "author": "dxckie (https://github.com/dxckie-cell \"GitHub\")",
       "contributors": [
-        "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")"
+        "hirotakammi-dotcom"
       ],
       "channels": {
         "latest": "1.0.6"
@@ -16,8 +16,8 @@
       "versions": {
         "1.0.6": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.6.zip",
-          "sha256": "21163adc9bbe7f1c3c7cff13a6fffd7260f38d0b4d0e2b40d35b4e1542c83cf4",
-          "size": 4168,
+          "sha256": "cb59402d65b916e5db7d981c4e525b8e6db5dcc8d548d26faa9d493da12e0dee",
+          "size": 4160,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
