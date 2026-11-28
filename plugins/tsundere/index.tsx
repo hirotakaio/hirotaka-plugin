@@ -45,11 +45,11 @@ function toTsundere(text: string): string {
 
   const lower = trimmed.toLowerCase()
 
-  if (/^(thanks|thank you|thx)\\b/.test(lower)) {
+  if (/^(thanks|thank you|thx)\b/.test(lower)) {
     return `I-it's not like I did it for you or anything! ${text}`
   }
 
-  if (/^(sorry|i'm sorry|im sorry)\\b/.test(lower)) {
+  if (/^(sorry|i'm sorry|im sorry)\b/.test(lower)) {
     return `H-hey, you don't have to make a big deal out of it... ${text}`
   }
 
@@ -57,7 +57,7 @@ function toTsundere(text: string): string {
     return `H-hey! ${text} N-not that I'm curious or anything!`
   }
 
-  if (/^(i love you|love you)\\b/.test(lower)) {
+  if (/^(i love you|love you)\b/.test(lower)) {
     return `I-It's not like I was waiting to hear that... ${text}!`
   }
 
