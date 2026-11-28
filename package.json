@@ -1,0 +1,16 @@
+{
+  "name": "hirotaka-plugin-repository",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "valenced-plugin build",
+    "build:dev": "valenced-plugin build --dev",
+    "generate-index": "valenced-plugin generate-index",
+    "serve": "valenced-plugin serve"
+  },
+  "dependencies": {
+    "@valenced/plugin-cli": "git+https://github.com/Valenced/valenced-plugin-cli.git",
+    "@valenced/types": "git+https://github.com/Valenced/valenced-types.git"
+  },
+  "trustedDependencies": ["@valenced/plugin-cli", "@swc/core"]
+}
