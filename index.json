@@ -13,8 +13,8 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.5.zip",
-          "sha256": "f8a2b9933c78ae154e5a06bccf9b24fbc2356aa6184da415ac2efdebaa3888db",
-          "size": 2744,
+          "sha256": "ffaba4871499e4d5cc2f23af0972b28062e881243bb2df6ccaea17f477d4a8ca",
+          "size": 2790,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
