@@ -19,19 +19,14 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22.18'
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
 
-      - name: Install dependencies without Git-package lifecycle scripts
-        run: npm install --legacy-peer-deps --ignore-scripts
-
-      - name: Compile Valenced plugin CLI after peer dependencies are installed
-        run: npx tsc -p node_modules/@valenced/plugin-cli/tsconfig.json
+      - name: Install dependencies
+        run: bun install
 
       - name: Build plugin bundles
-        run: npm run build
+        run: bun run build
 
       - name: Package plugin archives
         shell: bash
@@ -43,6 +38,7 @@ jobs:
             manifest="$plugin_dir/manifest.json"
             id="$(node -e "const m=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log(m.id)" "$manifest")"
             version="$(node -e "const m=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log(m.version)" "$manifest")"
+            test -f "$plugin_dir/build/js/index.js"
             rm -rf /tmp/valenced-plugin-package
             mkdir -p /tmp/valenced-plugin-package
             cp "$manifest" /tmp/valenced-plugin-package/manifest.json
@@ -52,7 +48,7 @@ jobs:
 
       - name: Generate repository index
         run: |
-          npm run generate-index -- --dist published/pool --base-url https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool --out published/index.json
+          bun run generate-index --dist published/pool --base-url https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool --out published/index.json
 
       - name: Publish GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
