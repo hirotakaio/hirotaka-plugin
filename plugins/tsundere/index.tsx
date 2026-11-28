@@ -1,7 +1,6 @@
 import { instead } from '@valenced/patcher'
 import { getModules } from '@valenced/modules/finders'
 import { withName } from '@valenced/modules/finders/filters'
-import type { JsonStorage } from '@valenced/json-storage'
 
 interface Settings {
   enabled: boolean
@@ -38,7 +37,7 @@ function toTsundere(text: string): string {
   return `I-it's not like I care or anything, but... ${text}`
 }
 
-export default plugin<{ jsonStorage: JsonStorage<Settings> }>({
+export default plugin<{ jsonStorage: Settings }>({
   jsonStorage: {
     load: true,
     default: { enabled: false },
