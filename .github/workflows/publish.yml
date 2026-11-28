@@ -1,0 +1,53 @@
+name: Build and publish plugins
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - "package.json"
+      - "repo.config.json"
+      - ".github/workflows/publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-plugin-repository
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build plugin bundles
+        run: bun run build
+
+      - name: Package plugin and generate index
+        run: |
+          set -euo pipefail
+          mkdir -p build/dist public/pool
+          cp plugins/claude-widget/manifest.json build/dist/manifest.json
+          cp plugins/claude-widget/build/js/index.js build/dist/index.js
+          (cd build/dist && zip -q -j dev.hirotaka.claude-widget@1.0.0.zip manifest.json index.js)
+          cp build/dist/dev.hirotaka.claude-widget@1.0.0.zip public/pool/
+          bun run generate-index --dist public/pool --base-url "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool" --out public/index.json
+          cp README.md public/README.md
+
+      - name: Publish GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./public
+          force_orphan: false
