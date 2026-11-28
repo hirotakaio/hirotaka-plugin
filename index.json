@@ -8,12 +8,12 @@
       "description": "Adds a settings toggle to rewrite outgoing messages in a playful tsundere style.",
       "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
       "channels": {
-        "latest": "1.0.3"
+        "latest": "1.0.4"
       },
       "versions": {
-        "1.0.3": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.3.zip",
-          "sha256": "efa8c99e4af1e461740bc093fbfcb36b0d379cebb190011f43b55a9c438165e4",
+        "1.0.4": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.4.zip",
+          "sha256": "b8d7e963d8e1dae14d8751467ec18f8d7f891f935d46f5034d45f1894a3bd128",
           "size": 2663,
           "dependencies": {
             "valenced.api": {
