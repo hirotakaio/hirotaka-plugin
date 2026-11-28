@@ -5,22 +5,25 @@
   "plugins": {
     "hirotakammi.tsundere": {
       "name": "Tsundere Mode",
-      "description": "Automatically rewrites your outgoing messages in a playful tsundere style.",
+      "description": "Adds /tsundere commands and rewrites outgoing messages in a playful tsundere style.",
       "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
-        "1.0.0": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.0.zip",
-          "sha256": "e33d32f6926c6d754fd7d977f3803c2105a388a3ff4ed45c9c516612eb4d68cd",
-          "size": 1005,
+        "1.0.1": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.1.zip",
+          "sha256": "9defb94dc59068493a5bd34ed558808a282f2faf6e4177703fce77d575110d3b",
+          "size": 1027,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
             },
             "discord": {
               "version": "*"
+            },
+            "dev.cocobo1.command-lib": {
+              "version": ">=2 <3"
             }
           }
         }
