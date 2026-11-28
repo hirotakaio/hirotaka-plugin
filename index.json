@@ -5,16 +5,16 @@
   "plugins": {
     "hirotakammi.tsundere": {
       "name": "Tsundere Mode",
-      "description": "Adds a settings toggle to rewrite outgoing messages in a playful tsundere style.",
-      "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
+      "description": "Adds a settings toggle for tsundere-style message rewriting, with expanded replies and protected Discord formatting.",
+      "author": "dxckie (https://github.com/dxckie-cell \"GitHub\"), hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
       "channels": {
-        "latest": "1.0.5"
+        "latest": "1.0.6"
       },
       "versions": {
-        "1.0.5": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.5.zip",
-          "sha256": "c6913734a7828e400438fbf1ecfeeae81c37e9e78019b0213d6a0947cd29e34f",
-          "size": 2790,
+        "1.0.6": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.6.zip",
+          "sha256": "cd6e36e295896baad5df2d4c8a3cc64da9ac2c2106517af1674a46c88689c0b0",
+          "size": 4152,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
