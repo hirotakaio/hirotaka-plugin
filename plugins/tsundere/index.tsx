@@ -187,12 +187,17 @@ export default plugin<{ jsonStorage: Settings }>({
             if (
               !jsonStorage.cache?.enabled ||
               typeof content !== 'string' ||
-              content.startsWith('/')
+              content.startsWith('/') ||
+              transformedMessages.has(message as object)
             ) {
               return original(...args)
             }
 
-            message.content = toTsundere(content)
+            const transformed = toTsundere(content)
+            if (transformed !== content) {
+              transformedMessages.add(message as object)
+              message.content = transformed
+            }
             return original(...args)
           }),
         )
