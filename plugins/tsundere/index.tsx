@@ -140,7 +140,7 @@ function toTsundere(text: string): string {
 
   // Leave links, code snippets, and long messages untouched.
   if (
-    /^https?:\\/\\//i.test(trimmed) ||
+    /^https?:\/\//i.test(trimmed) ||
     trimmed.startsWith('```') ||
     text.length > 1600
   ) {
@@ -149,12 +149,12 @@ function toTsundere(text: string): string {
 
   const lower = trimmed.toLowerCase()
 
-  if (/^(thanks|thank you|thx)\\b/.test(lower)) {
+  if (/^(thanks|thank you|thx)\b/.test(lower)) {
     const result = `${pick(thanksReplies)} ${text}`
     return result.length <= 2000 ? result : text
   }
 
-  if (/^(sorry|i'm sorry|im sorry)\\b/.test(lower)) {
+  if (/^(sorry|i'm sorry|im sorry)\b/.test(lower)) {
     const result = `${pick(sorryReplies)} ${text}`
     return result.length <= 2000 ? result : text
   }
