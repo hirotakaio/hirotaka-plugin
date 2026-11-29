@@ -1,4 +1,4 @@
-name: Build and Publish Valenced Plugins
+name: Build and Publish Valenced Plugins and Themes
 
 on:
   push:
@@ -28,21 +28,39 @@ jobs:
       - name: Build plugin bundles
         run: bun run build
 
-      - name: Package plugin archives
+      - name: Build theme bundles
+        run: bun run build --plugins-dir themes
+
+      - name: Package plugin and theme archives
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p published/pool
-          for plugin_dir in plugins/*; do
-            [ -f "$plugin_dir/manifest.json" ] || continue
-            manifest="$plugin_dir/manifest.json"
+          for source_dir in plugins/* themes/*; do
+            [ -f "$source_dir/manifest.json" ] || continue
+            manifest="$source_dir/manifest.json"
             id="$(node -e "const m=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log(m.id)" "$manifest")"
             version="$(node -e "const m=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log(m.version)" "$manifest")"
-            test -f "$plugin_dir/build/js/index.js"
+            test -f "$source_dir/build/js/index.js"
             rm -rf /tmp/valenced-plugin-package
             mkdir -p /tmp/valenced-plugin-package
             cp "$manifest" /tmp/valenced-plugin-package/manifest.json
-            cp "$plugin_dir/build/js/index.js" /tmp/valenced-plugin-package/index.js
+            cp "$source_dir/build/js/index.js" /tmp/valenced-plugin-package/index.js
+
+            if [ -d "$source_dir/assets/fonts" ]; then
+              mkdir -p /tmp/valenced-plugin-package/assets/fonts
+              for encoded_font in "$source_dir"/assets/fonts/*.ttf.b64; do
+                [ -f "$encoded_font" ] || continue
+                relative_path="${encoded_font#"$source_dir"/}"
+                relative_path="${relative_path%.b64}"
+                base64 -d "$encoded_font" > "/tmp/valenced-plugin-package/$relative_path"
+              done
+            fi
+
+            if [ -f "$source_dir/OFL.txt" ]; then
+              cp "$source_dir/OFL.txt" /tmp/valenced-plugin-package/OFL.txt
+            fi
+
             (cd /tmp/valenced-plugin-package && zip -q -r "$GITHUB_WORKSPACE/published/pool/${id}@${version}.zip" .)
           done
 
