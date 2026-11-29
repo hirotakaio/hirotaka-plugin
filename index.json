@@ -13,8 +13,8 @@
       "versions": {
         "1.0.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.ios-inspired-emojis@1.0.0.zip",
-          "sha256": "60d0f1870969faebdacd4a7cf6ddb5a8cf15567cc663d0b968b0a56c730630fd",
-          "size": 855,
+          "sha256": "5d93f0b86ef29cb15f54e06b3c32ab73a58f39da5fab6dc201d8a00174dab26a",
+          "size": 139529,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -39,7 +39,7 @@
       "versions": {
         "1.0.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.0.zip",
-          "sha256": "e70b41aa5f451593b1cf493dac1c4de00836fe26fd7fcf84103f7099ed5848b7",
+          "sha256": "919beb0c631664b166f0eb3854181f568b038ea9f97dcfc18422780200d516de",
           "size": 25808,
           "dependencies": {
             "valenced.api": {
@@ -65,7 +65,7 @@
       "versions": {
         "1.0.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.0.zip",
-          "sha256": "2066359cd3337c4727bc0947641696360ee1307df8898bf04a66761eb2842959",
+          "sha256": "84529e147528fbb95c21f54138b784250611279c86511b536a554842a2b71647",
           "size": 1374,
           "dependencies": {
             "valenced.api": {
@@ -91,7 +91,7 @@
       "versions": {
         "1.0.6": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.6.zip",
-          "sha256": "aa751bbedbdc4dd37e009349b5eec4fd4d63f522a0c92aaa0f5d5729c29fa095",
+          "sha256": "fac3a07f176634effd488e591a8b8fd477da29580dc751e2e46bf79159462d81",
           "size": 4112,
           "dependencies": {
             "valenced.api": {
