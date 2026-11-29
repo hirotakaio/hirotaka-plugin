@@ -132,7 +132,7 @@ const replyRules: [RegExp, string[]][] = [
 ]
 
 // Preserve Discord formatting, links, mentions, channels, and custom emoji.
-const PROTECTED = /(```[\s\S]*?```|`[^`\n]*`|https?:\/\/\S+|<(?:@[!&]?|#|a?:\w+:)\d*>|:\w+:)/
+const PROTECTED = /(```[\s\S]*?```|`[^`\n]*`|https?:\/\/\S+|<(?:@[!&]?\d+|#\d+|a?:\w+:\d+|\/[\w-]+:\d+|t:\d+(?::[tTdDfFR])?)>|:\w+:)/
 const BURSTS = [' B-baka!', ' Hmph!', " It’s not like I wanted to!", " D-don’t get excited!"]
 const MAX_LENGTH = 2000
 
@@ -171,10 +171,13 @@ function tsundereText(
   random: () => number,
   options: TsundereOptions,
 ): string {
-  let result = text.replace(/\bplease\b/gi, 'p-please')
+  let result = text
 
   if (options.stutter) {
     result = result
+      .replace(/\bplease\b/gi, match =>
+        match[0] === match[0].toUpperCase() ? 'P-please' : 'p-please',
+      )
       .replace(/(^|[.?]\s+)([A-Za-z])([A-Za-z]{2,})/g, (match, prefix, first, rest) =>
         random() < 0.5 ? `${prefix}${first}-${first.toLowerCase()}${rest}` : match,
       )
@@ -182,9 +185,10 @@ function tsundereText(
         /(?<![-'’])\b(you|what|why|how|that|this|just|not|don't|don’t|stop|shut|idiot)\b/gi,
         match => random() < 0.3 ? `${match[0]}-${match.toLowerCase()}` : match,
       )
+      .replace(/!+/g, () => pick(BURSTS, random))
   }
 
-  return result.replace(/!+/g, () => pick(BURSTS, random))
+  return result
 }
 
 export function tsundereify(
@@ -207,20 +211,29 @@ export function tsundereify(
     return text
   }
 
+  const marker = /^(?:(?:>>>|>|###|##|#|-#)(?:[ \t]+)?|- |\* |\d+\. )/.exec(text)?.[0] ?? ''
   const body = parts
     .map((part, index) => (
       index % 2 ? part : tsundereText(part, random, settings)
     ))
     .join('')
+  const bodyAfterMarker = marker && body.startsWith(marker)
+    ? body.slice(marker.length)
+    : body
+  const prefix = (value: string) => marker ? `${marker}${marker.endsWith(' ') ? '' : ' '}${value}` : value
 
   const lower = trimmed.toLowerCase().replace(/’/g, "'")
-  const rule = settings.reactions
-    ? replyRules.find(([pattern]) => pattern.test(lower))
+  const words = lower.match(/\p{L}+(?:['’]\p{L}+)*/gu) ?? []
+  const rule = settings.reactions && words.length <= 4
+    ? replyRules.find(([pattern]) => {
+        const match = pattern.exec(lower)
+        return !!match && /^[\s\p{P}]*$/u.test(lower.slice(match[0].length))
+      })
     : undefined
   let result: string
 
   if (rule) {
-    result = `${pick(rule[1], random)} ${body}`
+    result = `${prefix(`${pick(rule[1], random)} `)}${bodyAfterMarker}`
   } else {
     const opening = settings.openings && random() < 0.75
       ? `${pick(openings, random)} `
@@ -235,7 +248,7 @@ export function tsundereify(
           ? pick(endings, random)
           : ''
       : ''
-    result = `${opening}${body}${aside}${ending}`
+    result = `${prefix(opening)}${bodyAfterMarker}${aside}${ending}`
   }
 
   return result.length <= MAX_LENGTH ? result : text
