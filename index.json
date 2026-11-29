@@ -3,6 +3,32 @@
   "name": "Hirotaka Plugins",
   "description": "Personal Valenced plugin repository.",
   "plugins": {
+    "hirotakammi.minecraft-fonts": {
+      "name": "Minecraft Fonts",
+      "description": "A pixel-style font pack for Discord inspired by classic Minecraft UI typography. Uses Silkscreen, an open-licensed pixel font.",
+      "author": "hirotakammi-dotcom",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.0.zip",
+          "sha256": "d9f5b0e8877acbd6c790ce453b34511bfa5548382a48f09db14df89245da7f51",
+          "size": 25808,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "valenced.api.themes": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "hirotakammi.tsundere": {
       "name": "Tsundere Mode",
       "description": "Adds a settings toggle for tsundere-style message rewriting, with expanded replies and protected Discord formatting.",
@@ -13,7 +39,7 @@
       "versions": {
         "1.0.6": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.6.zip",
-          "sha256": "bd0a1fabf7cc4a23e95166a99185d018069fae04ac1ff7b68e54dfb86ba1485a",
+          "sha256": "d580e385d8db651c4b2c7f5711acba88af2b929ed59c5f173e8878075a18e4d4",
           "size": 4112,
           "dependencies": {
             "valenced.api": {
