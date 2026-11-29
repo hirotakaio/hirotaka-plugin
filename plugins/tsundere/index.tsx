@@ -1,10 +1,11 @@
 import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
 import { instead } from '@valenced/patcher'
+import type { TsundereOptions } from './tsundereify'
+import { DEFAULT_OPTIONS, tsundereify } from './tsundereify'
 import SettingsComponent from './settings'
-import { tsundereify } from './tsundereify'
 
-interface Settings {
+interface Settings extends TsundereOptions {
   enabled: boolean
 }
 
@@ -26,7 +27,7 @@ const rewrittenMessages = new WeakSet<object>()
 export default plugin<{ jsonStorage: Settings }>({
   jsonStorage: {
     load: true,
-    default: { enabled: false },
+    default: { enabled: false, ...DEFAULT_OPTIONS },
   },
 
   start({ cleanup, jsonStorage, logger }) {
@@ -46,7 +47,8 @@ export default plugin<{ jsonStorage: Settings }>({
               return original(...args)
             }
 
-            const transformed = tsundereify(content)
+            const { enabled: _enabled, ...options } = jsonStorage.cache
+            const transformed = tsundereify(content, Math.random, options)
             if (transformed !== content) {
               const rewritten = { ...message, content: transformed }
               rewrittenMessages.add(rewritten)
