@@ -13,7 +13,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "29fb2e94ad3c8a8d3c8c804b854b25f887e748736bb3f274126fc2d037289531",
+          "sha256": "89428f443b42f0c15ba3e39aea9d7441f3abb18c8435a6e5e26c5c5ba022b5ee",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -34,13 +34,13 @@
       "description": "An original mint-green Discord theme with coordinated dark and light color palettes.",
       "author": "hirotakammi-dotcom",
       "channels": {
-        "latest": "1.0.4"
+        "latest": "1.0.5"
       },
       "versions": {
-        "1.0.4": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.4.zip",
-          "sha256": "a3f2440efb3e30b811120608c84cd0fdc208734accc9660cf11e8ed92894a06d",
-          "size": 1895,
+        "1.0.5": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
+          "sha256": "52a6ca88e73656e86d9a80d26fc33e3664c555edc96e82de1e2864c7c3cdd878",
+          "size": 2043,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -60,13 +60,13 @@
       "description": "Tsundere-style message rewriting with style toggles (stuttering, openings, asides, endings, special replies) and protected Discord formatting.",
       "author": "dxckie, hirotakammi-dotcom",
       "channels": {
-        "latest": "1.1.0"
+        "latest": "1.1.1"
       },
       "versions": {
-        "1.1.0": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.1.0.zip",
-          "sha256": "b8a51f6c426586ee431b6302212a7ecb630b7251d8f03b49aab1197e254c9797",
-          "size": 8225,
+        "1.1.1": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.1.1.zip",
+          "sha256": "302e73e8662dd7136a5a36b44f31c0ed224b88057b71aa5849922a70ed3519ea",
+          "size": 9964,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
