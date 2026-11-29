@@ -13,7 +13,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "826ea8d07c32207a1ed11955bb469c5847c0f565b8d2e480fee20862d481cc02",
+          "sha256": "d72a6b2988588238d5c7173dec8f36eaf885e1f310f6c3b655d9cc7794b0ae79",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -31,15 +31,15 @@
     },
     "hirotakammi.mint-green": {
       "name": "Mint Green",
-      "description": "A clearly visible mint-green color theme with soft surfaces and fresh green accents.",
+      "description": "An original mint-green Discord theme with coordinated dark and light color palettes.",
       "author": "hirotakammi-dotcom",
       "channels": {
-        "latest": "1.0.3"
+        "latest": "1.0.4"
       },
       "versions": {
-        "1.0.3": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.3.zip",
-          "sha256": "22c5a2a9adeb6383621c4c88ed46801b582a43a3b0396ce46d7e61b0df8a3d75",
+        "1.0.4": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.4.zip",
+          "sha256": "e975c4b9bc8994728d34e6e0626d937c62fa8030d4389f4011c1e53b675edb0e",
           "size": 1895,
           "dependencies": {
             "valenced.api": {
@@ -65,7 +65,7 @@
       "versions": {
         "1.0.6": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.6.zip",
-          "sha256": "adb2f675e14c36552086f5f0d6509a0fa3db1fe77d403606aef07c14a48084be",
+          "sha256": "c830e2527c9f9ad1e750f6b516da15c7ef0baccc1b8e1b05aa62a9a5d9fbaa9f",
           "size": 4112,
           "dependencies": {
             "valenced.api": {
