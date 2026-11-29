@@ -13,7 +13,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "2b8e6ef6407e2442d114ea7d74b05d9f229a83b9784838d04b1d332038cc9e6c",
+          "sha256": "07079b1edfc408558fc0b6198c57eaf3f3b53130dfbe5f2d7a9b715c30ed4df8",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -34,13 +34,13 @@
       "description": "A clearly visible mint-green color theme with soft surfaces and fresh green accents.",
       "author": "hirotakammi-dotcom",
       "channels": {
-        "latest": "1.0.2"
+        "latest": "1.0.3"
       },
       "versions": {
-        "1.0.2": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.2.zip",
-          "sha256": "720a7fbc3d9b9266dd0b38f53ef0b438738559f193e7aeadb1d1f26af3e91aff",
-          "size": 1361,
+        "1.0.3": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.3.zip",
+          "sha256": "557869b8ea4f7b18df0aa39d01dbb2155b9e9ce5e7f7f8e81ef98b33be8b407d",
+          "size": 10240,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -65,7 +65,7 @@
       "versions": {
         "1.0.6": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.6.zip",
-          "sha256": "e446ef47c0f4361c2512e48c9b94712bb827d517ab672865b1f8bfea2cefccf4",
+          "sha256": "38f44c0456d6273d5baf21ae868a9cd101e9a12d605c8d7d86a8495c2940fdb9",
           "size": 4112,
           "dependencies": {
             "valenced.api": {
