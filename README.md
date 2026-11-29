@@ -14,7 +14,7 @@ Then browse and install the plugin or theme you want.
 
 | Plugin | ID | Authors | What it does |
 |---|---|---|---|
-| Tsundere Mode | `hirotakammi.tsundere` | dxckie, hirotakammi-dotcom | Rewrites outgoing messages in a playful tsundere style. Enable or disable it with the **Tsundere Mode** switch in plugin settings. |
+| Tsundere Mode | `hirotakammi.tsundere` | dxckie, hirotakammi-dotcom | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
 
 ## Themes
 
@@ -33,7 +33,7 @@ Tsundere Mode combines the original implementation and phrase variations from Hi
 
 ## Development
 
-Plugins are stored under `plugins/<plugin-name>/`; font packs and other themes are stored under `themes/<theme-name>/`. Each folder has its own `manifest.json` and JavaScript entry point. Themes use the shared color engine in `shared/` to map Discord's raw and semantic palettes across Dark, Darker, Midnight, and Light.
+Plugins are stored under `plugins/<plugin-name>/`; font packs and other themes are stored under `themes/<theme-name>/`. Each folder has its own `manifest.json` and JavaScript entry point. Mint Green defines its Discord semantic color palettes directly in `themes/mint-green/js/index.ts` for Dark, Darker, Midnight, and Light. The theme overrides semantic tokens and leaves Discord's raw palette unchanged.
 
 GitHub Actions builds both directories, packages each item separately, generates the repository index, and publishes the distributable files to the `gh-pages` branch.
 

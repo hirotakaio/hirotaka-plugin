@@ -76,6 +76,35 @@ const darkColors = {
   "LINK": "#A8EBCB",
   "TEXT_LINK": "#A8EBCB"
 } satisfies Record<string,string>
+
+const darkerColors = {
+  ...darkColors,
+  "BACKGROUND_BASE_LOWEST": "#050E09",
+  "BACKGROUND_BASE_LOWER": "#09170F",
+  "BACKGROUND_BASE_LOW": "#0D2116",
+  "BACKGROUND_SECONDARY_ALT": "#142B1E",
+  "BACKGROUND_SURFACE_HIGH": "#183324",
+  "BACKGROUND_SURFACE_HIGHEST": "#20402E",
+  "BACKGROUND_ACCENT": "#294E39",
+  "BACKGROUND_BRAND": "#32865B",
+  "BACKGROUND_CODE": "#102F20",
+  "BACKGROUND_SCRIM": "#010503D9",
+} satisfies Record<string,string>
+
+const midnightColors = {
+  ...darkColors,
+  "BACKGROUND_BASE_LOWEST": "#030806",
+  "BACKGROUND_BASE_LOWER": "#06110B",
+  "BACKGROUND_BASE_LOW": "#0A1910",
+  "BACKGROUND_SECONDARY_ALT": "#0F2117",
+  "BACKGROUND_SURFACE_HIGH": "#142A1D",
+  "BACKGROUND_SURFACE_HIGHEST": "#1A3525",
+  "BACKGROUND_ACCENT": "#22432F",
+  "BACKGROUND_BRAND": "#286F4C",
+  "BACKGROUND_CODE": "#0C2619",
+  "BACKGROUND_SCRIM": "#000302E6",
+} satisfies Record<string,string>
+
 const lightColors = {
   "BACKGROUND_BASE_LOWEST": "#E1F1E6",
   "BACKGROUND_BASE_LOWER": "#F1FAF3",
@@ -97,7 +126,7 @@ const lightColors = {
   "BORDER_SUBTLE": "#204A341F",
   "TEXT_DEFAULT": "#204A34",
   "TEXT_NORMAL": "#315B43",
-  "TEXT_MUTED": "#6F907A",
+  "TEXT_MUTED": "#496B55",
   "HEADER_PRIMARY": "#163B29",
   "HEADER_SECONDARY": "#527660",
   "CHANNELS_DEFAULT": "#527660",
@@ -112,14 +141,14 @@ const lightColors = {
   "INPUT_BORDER_ACTIVE": "#398B62",
   "INPUT_BORDER_DEFAULT": "#204A3433",
   "INPUT_TEXT_DEFAULT": "#204A34",
-  "INPUT_PLACEHOLDER_TEXT_DEFAULT": "#6F907A",
+  "INPUT_PLACEHOLDER_TEXT_DEFAULT": "#496B55",
   "INTERACTIVE_ACCENT_BACKGROUND_ACTIVE": "#287A55",
   "INTERACTIVE_ACCENT_BACKGROUND_DEFAULT": "#204A341F",
   "INTERACTIVE_ACCENT_BACKGROUND_SELECTED": "#398B62",
   "INTERACTIVE_BACKGROUND_ACTIVE": "#204A3433",
   "INTERACTIVE_BACKGROUND_DEFAULT": "#204A3414",
   "INTERACTIVE_BACKGROUND_HOVER": "#204A3426",
-  "INTERACTIVE_BACKGROUND_SELECTED": "#79DDB240",
+  "INTERACTIVE_BACKGROUND_SELECTED": "#204A3440",
   "INTERACTIVE_ICON_ACTIVE": "#287A55",
   "INTERACTIVE_ICON_DEFAULT": "#527660",
   "INTERACTIVE_ICON_HOVER": "#287A55",
@@ -128,7 +157,7 @@ const lightColors = {
   "INTERACTIVE_TEXT_HOVER": "#287A55",
   "ICON_BRAND": "#398B62",
   "ICON_DEFAULT": "#204A34",
-  "ICON_MUTED": "#6F907A",
+  "ICON_MUTED": "#496B55",
   "ICON_STATUS_ONLINE": "#287A55",
   "ICON_VOICE_CONNECTED": "#287A55",
   "ICON_VOICE_SPEAKING": "#287A55",
@@ -165,10 +194,11 @@ export default plugin({
         return {
           semantic: {
             dark: darkColors,
-            darker: darkColors,
-            midnight: darkColors,
+            darker: darkerColors,
+            midnight: midnightColors,
             light: lightColors,
           },
+          // Semantic overrides are sufficient; no Discord raw palette tokens need changing.
           raw: {},
         }
       },

@@ -38,7 +38,7 @@ export default function SettingsComponent({
         <TableRowGroup title="Style">
           <TableSwitchRow
             label="Stuttering"
-            subLabel="Add sentence and word-start stutters."
+            subLabel="Convert please to p-please and add stutters; also replace exclamation marks with tsundere bursts."
             value={settings.stutter}
             onValueChange={toggle('stutter')}
           />
