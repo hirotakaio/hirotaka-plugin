@@ -31,6 +31,11 @@ jobs:
       - name: Build theme bundles
         run: bun run build --plugins-dir themes
 
+      - name: Generate original emoji artwork
+        run: |
+          python -m pip install --quiet Pillow
+          python scripts/generate-emojis.py
+
       - name: Package plugin and theme archives
         shell: bash
         run: |
@@ -55,6 +60,11 @@ jobs:
                 relative_path="${relative_path%.b64}"
                 base64 -d "$encoded_font" > "/tmp/valenced-plugin-package/$relative_path"
               done
+            fi
+
+            if [ -d "$source_dir/assets/emojis" ]; then
+              mkdir -p /tmp/valenced-plugin-package/assets/emojis
+              cp "$source_dir"/assets/emojis/*.png /tmp/valenced-plugin-package/assets/emojis/ 2>/dev/null || true
             fi
 
             if [ -f "$source_dir/OFL.txt" ]; then
