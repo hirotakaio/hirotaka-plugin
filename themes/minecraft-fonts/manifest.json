@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "hirotakammi.minecraft-fonts",
+  "name": "Minecraft Fonts",
+  "description": "A pixel-style font pack for Discord inspired by classic Minecraft UI typography. Uses Silkscreen, an open-licensed pixel font.",
+  "author": "hirotakammi-dotcom",
+  "version": "1.0.0",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    },
+    "valenced.api.themes": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
