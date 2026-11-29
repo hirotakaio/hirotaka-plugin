@@ -133,22 +133,66 @@ const replyRules: [RegExp, string[]][] = [
 
 // Preserve Discord formatting, links, mentions, channels, and custom emoji.
 const PROTECTED = /(```[\s\S]*?```|`[^`\n]*`|https?:\/\/\S+|<(?:@[!&]?|#|a?:\w+:)\d*>|:\w+:)/
-const BURSTS = [' B-baka!', ' Hmph!', " It's not like I wanted to!"]
+const BURSTS = [' B-baka!', ' Hmph!', " It’s not like I wanted to!", " D-don’t get excited!"]
 const MAX_LENGTH = 2000
 
-const pick = <T>(list: T[], random: () => number): T =>
-  list[Math.floor(random() * list.length)]
+const previousPicks = new WeakMap<object, number>()
 
-function tsundereText(text: string, random: () => number): string {
-  return text
-    .replace(/\bplease\b/gi, 'p-please')
-    .replace(/(^|[.?]\s+)([A-Za-z])([A-Za-z]{2,})/g, (match, prefix, first, rest) =>
-      random() < 0.5 ? `${prefix}${first}-${first.toLowerCase()}${rest}` : match,
-    )
-    .replace(/!+/g, () => pick(BURSTS, random))
+const pick = <T>(list: T[], random: () => number): T => {
+  let index = Math.floor(random() * list.length)
+  const previous = previousPicks.get(list)
+
+  if (list.length > 1 && index === previous) {
+    index = (index + 1) % list.length
+  }
+
+  previousPicks.set(list, index)
+  return list[index]
 }
 
-export function tsundereify(text: string, random: () => number = Math.random): string {
+export interface TsundereOptions {
+  stutter: boolean
+  openings: boolean
+  asides: boolean
+  endings: boolean
+  reactions: boolean
+}
+
+export const DEFAULT_OPTIONS: TsundereOptions = {
+  stutter: true,
+  openings: true,
+  asides: true,
+  endings: true,
+  reactions: true,
+}
+
+function tsundereText(
+  text: string,
+  random: () => number,
+  options: TsundereOptions,
+): string {
+  let result = text.replace(/\bplease\b/gi, 'p-please')
+
+  if (options.stutter) {
+    result = result
+      .replace(/(^|[.?]\s+)([A-Za-z])([A-Za-z]{2,})/g, (match, prefix, first, rest) =>
+        random() < 0.5 ? `${prefix}${first}-${first.toLowerCase()}${rest}` : match,
+      )
+      .replace(
+        /(?<![-'’])\b(you|what|why|how|that|this|just|not|don't|don’t|stop|shut|idiot)\b/gi,
+        match => random() < 0.3 ? `${match[0]}-${match.toLowerCase()}` : match,
+      )
+  }
+
+  return result.replace(/!+/g, () => pick(BURSTS, random))
+}
+
+export function tsundereify(
+  text: string,
+  random: () => number = Math.random,
+  options: Partial<TsundereOptions> = {},
+): string {
+  const settings = { ...DEFAULT_OPTIONS, ...options }
   const trimmed = text.trim()
   if (
     !trimmed ||
@@ -158,25 +202,39 @@ export function tsundereify(text: string, random: () => number = Math.random): s
     text.length > 1600
   ) return text
 
-  const body = text
-    .split(PROTECTED)
-    .map((part, index) => (index % 2 ? part : tsundereText(part, random)))
+  const parts = text.split(PROTECTED)
+  if (!parts.some((part, index) => index % 2 === 0 && /\p{L}/u.test(part))) {
+    return text
+  }
+
+  const body = parts
+    .map((part, index) => (
+      index % 2 ? part : tsundereText(part, random, settings)
+    ))
     .join('')
 
-  const lower = trimmed.toLowerCase()
-  const rule = replyRules.find(([pattern]) => pattern.test(lower))
+  const lower = trimmed.toLowerCase().replace(/’/g, "'")
+  const rule = settings.reactions
+    ? replyRules.find(([pattern]) => pattern.test(lower))
+    : undefined
   let result: string
 
   if (rule) {
     result = `${pick(rule[1], random)} ${body}`
   } else {
-    const opening = random() < 0.75 ? `${pick(openings, random)} ` : ''
-    const aside = random() < 0.3 ? pick(asides, random) : ''
-    const ending = /[?？]$/.test(trimmed)
-      ? pick(questionEndings, random)
-      : random() < 0.6
-        ? pick(endings, random)
-        : ''
+    const opening = settings.openings && random() < 0.75
+      ? `${pick(openings, random)} `
+      : ''
+    const aside = settings.asides && random() < 0.3
+      ? pick(asides, random)
+      : ''
+    const ending = settings.endings
+      ? /[?？]$/.test(trimmed)
+        ? pick(questionEndings, random)
+        : random() < 0.6
+          ? pick(endings, random)
+          : ''
+      : ''
     result = `${opening}${body}${aside}${ending}`
   }
 

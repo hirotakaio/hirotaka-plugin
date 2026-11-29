@@ -3,8 +3,10 @@ import TableRowAssetIcon from '@valenced/components/TableRowAssetIcon'
 import { Design } from '@valenced/discord/design'
 import type { PluginSettingsComponent } from '@valenced/plugins/types'
 import type { ComponentProps } from 'react'
+import { DEFAULT_OPTIONS } from './tsundereify'
+import type { TsundereOptions } from './tsundereify'
 
-interface Settings {
+interface Settings extends TsundereOptions {
   enabled: boolean
 }
 
@@ -17,18 +19,52 @@ const { Stack, TableRowGroup, TableSwitchRow } = Design
 export default function SettingsComponent({
   api: { jsonStorage: storage },
 }: SettingComponentProps) {
-  const { enabled } = { enabled: false, ...storage.use() }
+  const settings = { enabled: false, ...DEFAULT_OPTIONS, ...storage.use() }
+  const toggle = (key: keyof TsundereOptions | 'enabled') => (value: boolean) =>
+    storage.set({ ...settings, [key]: value })
 
   return (
     <Page>
       <Stack spacing={24}>
-        <TableRowGroup>
+        <TableRowGroup title="General">
           <TableSwitchRow
             icon={<TableRowAssetIcon name="HeartIcon" />}
             label="Tsundere Mode"
             subLabel="Rewrite your outgoing messages in a playful tsundere style."
-            value={enabled}
-            onValueChange={enabled => storage.set({ enabled })}
+            value={settings.enabled}
+            onValueChange={toggle('enabled')}
+          />
+        </TableRowGroup>
+        <TableRowGroup title="Style">
+          <TableSwitchRow
+            label="Stuttering"
+            subLabel="Add sentence and word-start stutters."
+            value={settings.stutter}
+            onValueChange={toggle('stutter')}
+          />
+          <TableSwitchRow
+            label="Openings"
+            subLabel="Add a tsundere opening line."
+            value={settings.openings}
+            onValueChange={toggle('openings')}
+          />
+          <TableSwitchRow
+            label="Asides"
+            subLabel="Add a short parenthetical aside."
+            value={settings.asides}
+            onValueChange={toggle('asides')}
+          />
+          <TableSwitchRow
+            label="Endings"
+            subLabel="Add closing lines and question endings."
+            value={settings.endings}
+            onValueChange={toggle('endings')}
+          />
+          <TableSwitchRow
+            label="Special replies"
+            subLabel="Use custom replies for greetings, thanks and reactions."
+            value={settings.reactions}
+            onValueChange={toggle('reactions')}
           />
         </TableRowGroup>
       </Stack>
