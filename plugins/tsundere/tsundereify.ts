@@ -171,15 +171,15 @@ function tsundereText(
   random: () => number,
   options: TsundereOptions,
 ): string {
-  let result = text.replace(/\\bplease\\b/gi, 'p-please')
+  let result = text.replace(/\bplease\b/gi, 'p-please')
 
   if (options.stutter) {
     result = result
-      .replace(/(^|[.?]\\s+)([A-Za-z])([A-Za-z]{2,})/g, (match, prefix, first, rest) =>
+      .replace(/(^|[.?]\s+)([A-Za-z])([A-Za-z]{2,})/g, (match, prefix, first, rest) =>
         random() < 0.5 ? `${prefix}${first}-${first.toLowerCase()}${rest}` : match,
       )
       .replace(
-        /(?<![-'’])\\b(you|what|why|how|that|this|just|not|don't|don’t|stop|shut|idiot)\\b/gi,
+        /(?<![-'’])\b(you|what|why|how|that|this|just|not|don't|don’t|stop|shut|idiot)\b/gi,
         match => random() < 0.3 ? `${match[0]}-${match.toLowerCase()}` : match,
       )
   }
@@ -197,13 +197,13 @@ export function tsundereify(
   if (
     !trimmed ||
     trimmed.startsWith('/') ||
-    /^https?:\\/\\//i.test(trimmed) ||
+    /^https?:\/\//i.test(trimmed) ||
     trimmed.startsWith('```') ||
     text.length > 1600
   ) return text
 
   const parts = text.split(PROTECTED)
-  if (!parts.some((part, index) => index % 2 === 0 && /\\p{L}/u.test(part))) {
+  if (!parts.some((part, index) => index % 2 === 0 && /\p{L}/u.test(part))) {
     return text
   }
 
