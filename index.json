@@ -13,7 +13,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "d72a6b2988588238d5c7173dec8f36eaf885e1f310f6c3b655d9cc7794b0ae79",
+          "sha256": "29fb2e94ad3c8a8d3c8c804b854b25f887e748736bb3f274126fc2d037289531",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -39,7 +39,7 @@
       "versions": {
         "1.0.4": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.4.zip",
-          "sha256": "e975c4b9bc8994728d34e6e0626d937c62fa8030d4389f4011c1e53b675edb0e",
+          "sha256": "a3f2440efb3e30b811120608c84cd0fdc208734accc9660cf11e8ed92894a06d",
           "size": 1895,
           "dependencies": {
             "valenced.api": {
@@ -57,16 +57,16 @@
     },
     "hirotakammi.tsundere": {
       "name": "Tsundere Mode",
-      "description": "Adds a settings toggle for tsundere-style message rewriting, with expanded replies and protected Discord formatting.",
+      "description": "Tsundere-style message rewriting with style toggles (stuttering, openings, asides, endings, special replies) and protected Discord formatting.",
       "author": "dxckie, hirotakammi-dotcom",
       "channels": {
-        "latest": "1.0.6"
+        "latest": "1.1.0"
       },
       "versions": {
-        "1.0.6": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.6.zip",
-          "sha256": "c830e2527c9f9ad1e750f6b516da15c7ef0baccc1b8e1b05aa62a9a5d9fbaa9f",
-          "size": 4112,
+        "1.1.0": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.1.0.zip",
+          "sha256": "b8a51f6c426586ee431b6302212a7ecb630b7251d8f03b49aab1197e254c9797",
+          "size": 8225,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
