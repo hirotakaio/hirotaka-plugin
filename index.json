@@ -3,6 +3,32 @@
   "name": "Hirotaka Plugins",
   "description": "Personal Valenced plugin repository.",
   "plugins": {
+    "hirotakammi.ios-inspired-emojis": {
+      "name": "iOS-Inspired Emojis",
+      "description": "A small collection of original glossy smartphone-style emoji artwork.",
+      "author": "hirotakammi-dotcom",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.ios-inspired-emojis@1.0.0.zip",
+          "sha256": "e22f3f6d87a7bf214b97a2995037ce3fde2dfb9ddc9399add77d25b1f80acd23",
+          "size": 855,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "valenced.api.themes": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "hirotakammi.minecraft-fonts": {
       "name": "Minecraft Fonts",
       "description": "A pixel-style font pack for Discord inspired by classic Minecraft UI typography. Uses Silkscreen, an open-licensed pixel font.",
@@ -13,8 +39,34 @@
       "versions": {
         "1.0.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.0.zip",
-          "sha256": "d9f5b0e8877acbd6c790ce453b34511bfa5548382a48f09db14df89245da7f51",
+          "sha256": "d7fa73c31a40482f0b7505d67a267800a3d428837d4b21bfc056abe9d7a04998",
           "size": 25808,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "valenced.api.themes": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
+    "hirotakammi.mint-green": {
+      "name": "Mint Green",
+      "description": "A soft mint-green color theme with gentle contrast for comfortable everyday viewing.",
+      "author": "hirotakammi-dotcom",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.0.zip",
+          "sha256": "071a2dd45a5134f6c11f8382d86d1ab15c875c7e8e5d0bd5f8799c550ea75aa2",
+          "size": 1374,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -39,7 +91,7 @@
       "versions": {
         "1.0.6": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.6.zip",
-          "sha256": "d580e385d8db651c4b2c7f5711acba88af2b929ed59c5f173e8878075a18e4d4",
+          "sha256": "41fc706d43cf32020ab9bd4cdc2d2ff5ec9d30a7c8f51d9a60adfd0dc1305ee8",
           "size": 4112,
           "dependencies": {
             "valenced.api": {
