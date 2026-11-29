@@ -8,13 +8,13 @@
       "description": "A pixel-style font pack for Discord inspired by classic Minecraft UI typography. Uses Silkscreen, an open-licensed pixel font.",
       "author": "hirotakammi-dotcom",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
-        "1.0.0": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.0.zip",
-          "sha256": "25aabcef5649f29555850b98bfd62a930a5b536e63f1ef26f851502e1c4a2cb6",
-          "size": 25808,
+        "1.0.1": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
+          "sha256": "90939f03713f8daf3cf6698ce80c42f21903be23b8281e25ed0f5db7c2791ebb",
+          "size": 25803,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -31,16 +31,16 @@
     },
     "hirotakammi.mint-green": {
       "name": "Mint Green",
-      "description": "A soft mint-green color theme with gentle contrast for comfortable everyday viewing.",
+      "description": "A clearly visible mint-green color theme with soft surfaces and fresh green accents.",
       "author": "hirotakammi-dotcom",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
-        "1.0.1": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.1.zip",
-          "sha256": "25db9a1eb9284eb5f7675a4932fa4f3e01a85e2e49dca98d919efac7f69e739a",
-          "size": 1366,
+        "1.0.2": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.2.zip",
+          "sha256": "deeafa697e1ac3d68e3629ccda7f1dcbdf9d6cc56e4ef426cbbd8c6d2240ff94",
+          "size": 1361,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -65,7 +65,7 @@
       "versions": {
         "1.0.6": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.0.6.zip",
-          "sha256": "5074066aa962209a6412c17776f0966d952a5e3e6a273d29d3ac91bc2eabb543",
+          "sha256": "add7ed394a5b622792b10de6fec9d141182a2b099bdc9e918f3ee2b4c1a3b619",
           "size": 4112,
           "dependencies": {
             "valenced.api": {
