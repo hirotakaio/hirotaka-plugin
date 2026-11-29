@@ -1,6 +1,6 @@
-# Hirotaka Plugins for Valenced
+# Hirotaka Plugins and Themes for Valenced
 
-One Valenced plugin in this repository.
+A personal collection of Valenced plugins and themes.
 
 ## Install
 
@@ -8,7 +8,7 @@ Add this repository in Valenced's plugin repository settings:
 
 https://hirotakammi-dotcom.github.io/hirotaka-plugin/index.json
 
-Then install **Tsundere Mode** and reload Valenced if prompted.
+Then browse and install the plugin or theme you want.
 
 ## Plugins
 
@@ -16,26 +16,28 @@ Then install **Tsundere Mode** and reload Valenced if prompted.
 |---|---|---|---|
 | Tsundere Mode | `hirotakammi.tsundere` | dxckie, hirotakammi-dotcom | Rewrites outgoing messages in a playful tsundere style. Enable or disable it with the **Tsundere Mode** switch in plugin settings. |
 
+## Themes
+
+| Theme | ID | What it does |
+|---|---|---|
+| Minecraft Fonts | `hirotakammi.minecraft-fonts` | Replaces Discord's standard sans-serif font families with a compact pixel-style font inspired by Minecraft's classic UI. |
+
+### Minecraft Fonts attribution
+
+Minecraft Fonts uses **Silkscreen** by The Silkscreen Project Authors, distributed under the SIL Open Font License 1.1. It is a pixel-style alternative inspired by classic Minecraft UI typography; it does not redistribute Mojang's proprietary Minecraft font assets.
+
 ## Credits
 
 Tsundere Mode combines the original implementation and phrase variations from Hirotaka's plugin with additional transformation rules, reply categories, and protected Discord formatting from [Tsundereify by dxckie](https://github.com/dxckie-cell/valenced-plugins/tree/main/plugins/tsundereify).
 
 ## Development
 
-The repository uses GitHub Actions to build and publish plugins.
+Plugins are stored under `plugins/<plugin-name>/`; font packs and other themes are stored under `themes/<theme-name>/`. Each folder has its own `manifest.json` and JavaScript entry point.
 
-Source code is organized under `plugins/<plugin-name>/`. Each plugin includes a `manifest.json` describing its ID, version, dependencies, and entry point.
+GitHub Actions builds both directories, packages each item separately, generates the repository index, and publishes the distributable files to the `gh-pages` branch.
 
-To make a change, edit the plugin source and push your changes to the `main` branch.
-
-## Releasing
-
-1. Update the plugin's `version` in `plugins/<plugin-name>/manifest.json`.
-2. Push the changes to `main`.
-3. GitHub Actions builds and packages the plugin, generates the repository index, and publishes the distributable files to the `gh-pages` branch.
-
-The published branch contains `index.json` and the plugin package pool. Source code remains on `main`.
+To release an update, increase the item's version in its manifest and push to `main`.
 
 ## License
 
-Licensed under GPL-3.0.
+The repository source code is licensed under GPL-3.0. The Silkscreen font files remain under the SIL Open Font License 1.1; see `themes/minecraft-fonts/OFL.txt`.
