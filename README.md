@@ -33,7 +33,7 @@ Tsundere Mode combines the original implementation and phrase variations from Hi
 
 ## Development
 
-Plugins are stored under `plugins/<plugin-name>/`; font packs and other themes are stored under `themes/<theme-name>/`. Each folder has its own `manifest.json` and JavaScript entry point.
+Plugins are stored under `plugins/<plugin-name>/`; font packs and other themes are stored under `themes/<theme-name>/`. Each folder has its own `manifest.json` and JavaScript entry point. Themes use the shared color engine in `shared/` to map Discord's raw and semantic palettes across Dark, Darker, Midnight, and Light.
 
 GitHub Actions builds both directories, packages each item separately, generates the repository index, and publishes the distributable files to the `gh-pages` branch.
 
