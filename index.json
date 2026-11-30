@@ -5,16 +5,16 @@
   "plugins": {
     "hirotakammi.claude-widget": {
       "name": "Claude Widget",
-      "description": "A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles. Draggable with physics.",
+      "description": "A tiny pixel Claude character that walks, climbs, types, listens to music, casts spells, investigates, chills and more on top of Discord. 168 styles. Draggable with physics.",
       "author": "hirotakammi-dotcom",
       "channels": {
-        "latest": "1.1.0"
+        "latest": "1.1.2"
       },
       "versions": {
-        "1.1.0": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.0.zip",
-          "sha256": "c6eb6007afe7b3223b65c34d31983e2acb79e72d7471137d8fbc87ecad69c364",
-          "size": 8389,
+        "1.1.2": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
+          "sha256": "082693140dc604d065ff974543b540aa059941c02123f1f3c8948b4567c0536d",
+          "size": 8411,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -36,7 +36,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "f61f0aeb5458d3ffe140aa80402dcda391e835a8fdcd0c7dbe6b844ad7727ddb",
+          "sha256": "15982ef7109b2159e0fe2a3e359754809f55998c9544aef84913018ee17c78d3",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -62,7 +62,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "ecb736a67be0d71b0e8f526efa714d36a592583fe44aec7393aa0fa2bd69957d",
+          "sha256": "85d7cd2e02de3640ca0dab569f03672c70658cd9a6add4b5db7220dec2d8277e",
           "size": 2043,
           "dependencies": {
             "valenced.api": {
@@ -88,7 +88,7 @@
       "versions": {
         "1.1.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
-          "sha256": "25d18a40ba35629419831170bb5dabaa712202c1f122a11f1a1654e5ff9037fd",
+          "sha256": "44e1dcd4182ebd92afaedc665386645c71de80e250115a95a9ef2f797d94d729",
           "size": 1743,
           "dependencies": {
             "valenced.api": {
@@ -111,7 +111,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "dcbcee73f90bc0917b4d1ae0a6617657f76c6cd7abcb3bed9b25819c67054adf",
+          "sha256": "2b75277e43fe4a3ae5baba79c352c0c30747621fab5bcc16395c8c7bd0009260",
           "size": 9964,
           "dependencies": {
             "valenced.api": {
