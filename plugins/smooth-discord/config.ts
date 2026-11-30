@@ -1,22 +1,22 @@
 export interface SmoothSettings {
   enabled: boolean
-  /** React Native `Animated` timing/spring become instant. */
-  instantAnimations: boolean
-  /** Reanimated `withTiming`/`withSpring` become instant. */
-  instantMotion: boolean
-  /** Removes `LayoutAnimation` (list/layout shifting animations). */
+  /** Shortens long React Native `Animated.timing` animations. */
+  fasterAnimations: boolean
+  /** Shortens long Reanimated `withTiming` animations (experimental). */
+  fasterMotion: boolean
+  /** Skips `LayoutAnimation` (list/layout shifting animations). */
   noLayoutAnimations: boolean
-  /** Runs the garbage collector every 2 minutes. */
-  autoCleanMemory: boolean
 }
 
 export const DEFAULT_SETTINGS: SmoothSettings = {
   enabled: true,
-  instantAnimations: true,
-  instantMotion: true,
+  fasterAnimations: true,
+  fasterMotion: false,
   noLayoutAnimations: true,
-  autoCleanMemory: false,
 }
+
+/** Animations longer than this (ms) are shortened to this. Never 0. */
+export const MAX_DURATION_MS = 120
 
 /** Asks Hermes to free memory. Returns false if the build doesn't expose gc(). */
 export function cleanMemory(): boolean {
