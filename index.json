@@ -13,7 +13,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "4d680189a803f0a6480c645174d8a79acc92bad9e4ed72d0f6eaccfb31329bb5",
+          "sha256": "c2aad7d3add790c8f41cf8a44e6663177e9ea3a46d9f8d2a1820e97399d957ca",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -39,7 +39,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "b225923b36faed8bfd32210c5726625aa2c30ea487d948e3e11c7d967239cd9b",
+          "sha256": "ec85653656d803f20ddc47baf87f316475dd65c78e473435655cb71a532271c1",
           "size": 2043,
           "dependencies": {
             "valenced.api": {
@@ -57,16 +57,16 @@
     },
     "hirotakammi.smooth-discord": {
       "name": "Smooth Discord",
-      "description": "Makes Discord feel faster and smoother: instant animations, no layout animations, and optional memory cleanup for less lag.",
+      "description": "Makes Discord feel faster and smoother: faster animations, no layout animations, and a manual memory cleanup button.",
       "author": "hirotakammi-dotcom",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.1.0"
       },
       "versions": {
-        "1.0.0": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.0.0.zip",
-          "sha256": "1e8720b38b785d9ab457286b836b34d67f169256efe42d468d6d37c0965d7fa0",
-          "size": 1749,
+        "1.1.0": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
+          "sha256": "170a6480e6533b31c26913bc0bd0ec4cccb43f18b891e3a784e085dd3ed12fd6",
+          "size": 1743,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -88,7 +88,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "f1b79bbf0c3f30379941d374046da79d65c331aae8ed01fda1b302c68a4fb0eb",
+          "sha256": "9b006816ccd251b11d74057e2dd1049530b601b213bf746dd473aa930541791e",
           "size": 9964,
           "dependencies": {
             "valenced.api": {
