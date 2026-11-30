@@ -9,6 +9,10 @@ export type Pose =
   | 'wave'
   | 'dance'
   | 'think'
+  | 'type'
+  | 'stretch'
+  | 'dizzy'
+  | 'flail'
 
 export interface Rect {
   x: number
@@ -42,7 +46,10 @@ export function shade(hex: string, factor: number): string {
 
 type Part = [x: number, y: number, w: number, h: number, color: string]
 
-/** Head accessories. y is relative to the top of the body; 'B' = body color. */
+/**
+ * Head accessories, in the same order as ACCESSORIES in config.ts.
+ * y is relative to the top of the body; 'B' = body color.
+ */
 const ACCESSORY_PARTS: Part[][] = [
   [],
   // Beanie
@@ -111,6 +118,35 @@ const ACCESSORY_PARTS: Part[][] = [
     [8, -1, 2, 1, 'B'],
     [9, -2, 1, 1, 'B'],
   ],
+  // Halo
+  [
+    [4, -4, 4, 1, '#FFE066'],
+    [3, -3, 1, 1, '#FFE066'],
+    [8, -3, 1, 1, '#FFE066'],
+    [4, -2, 4, 1, '#FFE066'],
+  ],
+  // Bunny ears
+  [
+    [2, -4, 2, 4, 'B'],
+    [8, -4, 2, 4, 'B'],
+    [3, -3, 1, 2, '#FFC9D6'],
+    [8, -3, 1, 2, '#FFC9D6'],
+  ],
+  // Wizard hat
+  [
+    [1, -1, 10, 1, '#5F3DC4'],
+    [3, -2, 6, 1, '#5F3DC4'],
+    [4, -3, 4, 1, '#5F3DC4'],
+    [5, -4, 2, 1, '#5F3DC4'],
+    [5, -2, 1, 1, '#FFE066'],
+  ],
+  // Sunglasses
+  [
+    [2, 2, 4, 2, '#111827'],
+    [6, 2, 4, 2, '#111827'],
+    [3, 2, 1, 1, '#4B5563'],
+    [7, 2, 1, 1, '#4B5563'],
+  ],
 ]
 
 /** Builds one frame of the character. Colors are final hex strings. */
@@ -160,11 +196,40 @@ export function buildSprite(
       case 'think':
         blink = frame % 30 === 0
         break
+      case 'type':
+        armL = 3 + (frame % 2)
+        armR = 4 - (frame % 2)
+        blink = true
+        break
+      case 'stretch':
+        armL = 0
+        armR = 0
+        blink = true
+        break
+      case 'dizzy':
+        armL = frame % 2 ? 1 : 3
+        armR = frame % 2 ? 3 : 1
+        break
+      case 'flail':
+        armL = frame % 2 ? 0 : 3
+        armR = frame % 2 ? 3 : 0
+        lifts = [true, true, true, true]
+        break
     }
     out.push(r(2, by, 8, 6, B))
     out.push(r(0, by + armL, 2, 2, B))
     out.push(r(10, by + armR, 2, 2, B))
-    if (blink) {
+    if (pose === 'dizzy') {
+      for (const ex of [3, 7]) {
+        out.push(
+          r(ex, by + 2, 1, 1, EYE),
+          r(ex + 2, by + 2, 1, 1, EYE),
+          r(ex + 1, by + 3, 1, 1, EYE),
+          r(ex, by + 4, 1, 1, EYE),
+          r(ex + 2, by + 4, 1, 1, EYE),
+        )
+      }
+    } else if (blink) {
       out.push(r(3, by + 3, 1, 1, EYE), r(8, by + 3, 1, 1, EYE))
     } else {
       out.push(r(3, by + 2, 1, 2, EYE), r(8, by + 2, 1, 2, EYE))
@@ -172,6 +237,12 @@ export function buildSprite(
     ;[2, 4, 7, 9].forEach((x, i) => {
       out.push(lifts[i] ? r(x, by + 6, 1, 1, D) : r(x, by + 6, 1, 2, D))
     })
+    if (pose === 'type') {
+      out.push(r(0, by + 6, 12, 1, '#495057'))
+      for (let i = 0; i < 5; i++) {
+        if ((i + frame) % 2 === 0) out.push(r(1 + i * 2, by + 6, 1, 1, '#CED4DA'))
+      }
+    }
   } else {
     const breath = pose === 'sleep' && frame % 12 >= 6 ? 1 : 0
     out.push(r(1, by + breath, 10, 3 - breath, B))
@@ -269,4 +340,139 @@ export function buildZ(frame: number): Rect[] {
     )
   }
   return out
+}
+
+const STAR_POS: [number, number][] = [
+  [1, 2],
+  [3, 0],
+  [6, 0],
+  [9, 0],
+  [11, 2],
+  [6, 3],
+]
+
+/** Three yellow stars circling the head (dizzy). Origin is above the head. */
+export function buildStars(frame: number): Rect[] {
+  const out: Rect[] = []
+  for (let k = 0; k < 3; k++) {
+    const [x, y] = STAR_POS[(Math.floor(frame / 2) + k * 2) % STAR_POS.length]
+    out.push(r(x, y, 2, 2, '#FFD43B'))
+  }
+  return out
+}
+
+/** 3x5 pixel font. Rows are separated by '/', '1' = filled. */
+const FONT: Record<string, string> = {
+  A: '010/101/111/101/101',
+  B: '110/101/110/101/110',
+  C: '011/100/100/100/011',
+  D: '110/101/101/101/110',
+  E: '111/100/110/100/111',
+  F: '111/100/110/100/100',
+  G: '011/100/101/101/011',
+  H: '101/101/111/101/101',
+  I: '111/010/010/010/111',
+  J: '001/001/001/101/010',
+  K: '101/101/110/101/101',
+  L: '100/100/100/100/111',
+  M: '101/111/111/101/101',
+  N: '110/101/101/101/101',
+  O: '010/101/101/101/010',
+  P: '110/101/110/100/100',
+  Q: '010/101/101/110/011',
+  R: '110/101/110/101/101',
+  S: '011/100/010/001/110',
+  T: '111/010/010/010/010',
+  U: '101/101/101/101/111',
+  V: '101/101/101/101/010',
+  W: '101/101/111/111/101',
+  X: '101/101/010/101/101',
+  Y: '101/101/010/010/010',
+  Z: '111/001/010/100/111',
+  '!': '1/1/1/0/1',
+  '?': '110/001/010/000/010',
+  '.': '0/0/0/0/1',
+  '-': '000/000/111/000/000',
+  ' ': '000/000/000/000/000',
+}
+
+const glyph = (ch: string) => (FONT[ch] ?? (FONT[' '] as string)).split('/')
+
+function textWidth(text: string): number {
+  let w = 0
+  for (const ch of text) w += glyph(ch)[0].length + 1
+  return Math.max(0, w - 1)
+}
+
+function drawText(
+  text: string,
+  color: string,
+  ox: number,
+  oy: number,
+  out: Rect[],
+) {
+  let cx = ox
+  for (const ch of text) {
+    const rows = glyph(ch)
+    rows.forEach((row, y) => {
+      let x = 0
+      while (x < row.length) {
+        if (row[x] !== '1') {
+          x++
+          continue
+        }
+        let end = x
+        while (end + 1 < row.length && row[end + 1] === '1') end++
+        out.push(r(cx + x, oy + y, end - x + 1, 1, color))
+        x = end + 1
+      }
+    })
+    cx += rows[0].length + 1
+  }
+}
+
+export interface Badge {
+  rects: Rect[]
+  /** Size in text units. */
+  w: number
+  h: number
+}
+
+const badgeCache = new Map<string, Badge>()
+
+/**
+ * A small Discord-style status pill: colored dot + label (+ animated dots).
+ * dots = -1 shows none; 0..3 reserves room for three and shows that many.
+ */
+export function buildStatus(
+  label: string,
+  dots: number,
+  accent: string,
+  dotColor: string,
+): Badge {
+  const key = `${label}|${dots}|${accent}|${dotColor}`
+  const cached = badgeCache.get(key)
+  if (cached) return cached
+
+  const textW = textWidth(label)
+  const dotsW = dots >= 0 ? 6 : 0
+  const W = 11 + textW + dotsW
+  const H = 11
+  const out: Rect[] = [
+    r(1, 1, W - 2, H - 2, '#1E1F22'),
+    r(1, 0, W - 2, 1, accent),
+    r(1, H - 1, W - 2, 1, accent),
+    r(0, 1, 1, H - 2, accent),
+    r(W - 1, 1, 1, H - 2, accent),
+    r(4, 4, 1, 3, dotColor),
+    r(3, 5, 3, 1, dotColor),
+  ]
+  drawText(label, '#F2F3F5', 8, 3, out)
+  for (let k = 0; k < dots && k < 3; k++) {
+    out.push(r(8 + textW + 1 + k * 2, 7, 1, 1, '#F2F3F5'))
+  }
+  const badge: Badge = { rects: out, w: W, h: H }
+  if (badgeCache.size > 80) badgeCache.clear()
+  badgeCache.set(key, badge)
+  return badge
 }
