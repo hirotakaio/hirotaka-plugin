@@ -16,7 +16,7 @@ Then browse and install the plugin or theme you want.
 |---|---|---|---|
 | Tsundere Mode | `hirotakammi.tsundere` | dxckie, hirotakammi-dotcom | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
 | Smooth Discord | `hirotakammi.smooth-discord` | hirotakammi-dotcom | Makes Discord feel smoother by shortening long animations, skipping layout animations, and adding a manual memory cleanup button. Every option can be toggled in settings. |
-| Claude Widget | `hirotakammi.claude-widget` | hirotakammi-dotcom | A tiny pixel Claude character that walks, crawls, climbs the screen edges, sleeps, reads and more on top of Discord. 120 styles (12 colors x 10 accessories). Touches always pass through it. |
+| Claude Widget  | `hirotakammi.claude-widget`  | hirotakammi-dotcom | A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles (12 colors x 14 accessories). Drag and throw it with real physics. |
 
 ## Themes
 
