@@ -2,7 +2,7 @@
   "format": 1,
   "id": "hirotakammi.claude-widget",
   "name": "Claude Widget",
-  "description": "A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles. Draggable with physics, plus a live activity status.",
+  "description": "A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles. Draggable with physics.",
   "author": "hirotakammi-dotcom",
   "version": "1.1.0",
   "dependencies": {
