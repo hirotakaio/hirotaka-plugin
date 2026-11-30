@@ -1,4 +1,10 @@
-import { FLOOR_OFFSET, TOP_INSET } from './config'
+import {
+  FAST_TICK_MS,
+  FLOOR_OFFSET,
+  FRAME_MS,
+  MOVE_TICK_MS,
+  TOP_INSET,
+} from './config'
 import { SPRITE_SIZE } from './sprites'
 
 export type Behavior =
@@ -12,6 +18,12 @@ export type Behavior =
   | 'wave'
   | 'dance'
   | 'explore'
+  | 'type'
+  | 'stretch'
+  | 'dizzy'
+
+/** surface = on the edge loop, air = flying/bouncing, drag = held by a finger. */
+export type Mode = 'surface' | 'air' | 'drag'
 
 export interface SimState {
   /** Distance travelled along the screen edge loop. */
@@ -24,6 +36,34 @@ export interface SimState {
   /** Frames the current behavior lasts in total. */
   total: number
   frame: number
+  mode: Mode
+  /** Milliseconds collected towards the next animation frame. */
+  acc: number
+  /** Current walking speed in px per ms (eases up and down). */
+  sp: number
+  /** Center position, velocity (px per ms) while in air or dragged. */
+  x: number
+  y: number
+  vx: number
+  vy: number
+  /** Tilt in degrees while flying. */
+  lean: number
+  /** Height of a hop above the floor, in px, and its vertical speed. */
+  hop: number
+  hopV: number
+  hopWait: number
+  /** Hardest floor impact since the throw (decides if it gets dizzy). */
+  hit: number
+  /** A finger is on the character. */
+  touch: boolean
+  tx: number
+  ty: number
+  ox: number
+  oy: number
+  lx: number
+  ly: number
+  /** Time of the last pointer event. */
+  lt: number
 }
 
 export interface Geometry {
@@ -36,12 +76,65 @@ export interface Placement {
   cx: number
   cy: number
   rot: number
-  surface: 'floor' | 'right' | 'ceiling' | 'left'
+  surface: 'floor' | 'right' | 'ceiling' | 'left' | 'air'
 }
 
-export function newSim(): SimState {
-  return { p: 0, dir: 1, behavior: 'idle', left: 10, total: 10, frame: 0 }
+export interface StepOptions {
+  activity: number
+  climb: boolean
+  draggable: boolean
 }
+
+type Lengths = ReturnType<typeof lengths>
+
+export const clamp = (v: number, lo: number, hi: number) =>
+  Math.min(hi, Math.max(lo, v))
+
+export function newSim(): SimState {
+  return {
+    p: 0,
+    dir: 1,
+    behavior: 'idle',
+    left: 10,
+    total: 10,
+    frame: 0,
+    mode: 'surface',
+    acc: 0,
+    sp: 0,
+    x: 0,
+    y: 0,
+    vx: 0,
+    vy: 0,
+    lean: 0,
+    hop: 0,
+    hopV: 0,
+    hopWait: 0,
+    hit: 0,
+    touch: false,
+    tx: 0,
+    ty: 0,
+    ox: 0,
+    oy: 0,
+    lx: 0,
+    ly: 0,
+    lt: 0,
+  }
+}
+
+// Physics. Units are px and ms.
+const GRAV = 0.0024
+const MAX_V = 2.4
+const REST_FLOOR = 0.42
+const REST_WALL = 0.55
+const REST_CEIL = 0.4
+const FLOOR_FRICTION = 0.78
+/** Slower than this when touching a wall or the ceiling: it grabs on. */
+const STICK_V = 0.45
+/** Bounce slower than this: it lands. */
+const LAND_V = 0.14
+/** Floor impact harder than this makes it dizzy. */
+const HARD_HIT = 1.3
+const DRAG_SLOP = 8
 
 const BEHAVIORS: Behavior[] = [
   'walk',
@@ -54,6 +147,9 @@ const BEHAVIORS: Behavior[] = [
   'wave',
   'dance',
   'explore',
+  'type',
+  'stretch',
+  'dizzy',
 ]
 
 // [calm, normal, energetic]
@@ -68,6 +164,9 @@ const WEIGHTS: Record<Behavior, [number, number, number]> = {
   wave: [1, 1, 1.5],
   dance: [0, 1, 2],
   explore: [0.5, 2.5, 4],
+  type: [1, 2, 1.5],
+  stretch: [1.5, 1, 0.5],
+  dizzy: [0, 0, 0], // only after a hard landing
 }
 
 const DURATION: Record<Behavior, [number, number]> = {
@@ -81,6 +180,9 @@ const DURATION: Record<Behavior, [number, number]> = {
   wave: [18, 30],
   dance: [30, 50],
   explore: [70, 180],
+  type: [40, 80],
+  stretch: [14, 22],
+  dizzy: [22, 22],
 }
 
 const SPEED: Record<Behavior, number> = {
@@ -94,6 +196,9 @@ const SPEED: Record<Behavior, number> = {
   jump: 0,
   wave: 0,
   dance: 0,
+  type: 0,
+  stretch: 0,
+  dizzy: 0,
 }
 
 const ACTIVITY_SPEED = [0.7, 1, 1.4]
@@ -127,6 +232,17 @@ export function place(p: number, g: Geometry): Placement {
   return { cx: half, cy: TOP_INSET + half + q, rot: 90, surface: 'left' }
 }
 
+/** Where the character is right now, whatever mode it is in. */
+export function centerOf(s: SimState, g: Geometry): Placement {
+  if (s.mode === 'surface') return place(s.p, g)
+  return { cx: s.x, cy: s.y, rot: s.lean, surface: 'air' }
+}
+
+function setBehavior(s: SimState, b: Behavior, frames: number) {
+  s.behavior = b
+  s.total = s.left = frames
+}
+
 function pick(s: SimState, activity: number, canClimb: boolean) {
   const weights = BEHAVIORS.map(b => {
     if (b === s.behavior) return 0
@@ -144,46 +260,290 @@ function pick(s: SimState, activity: number, canClimb: boolean) {
     }
   }
   const [min, max] = DURATION[chosen]
-  s.behavior = chosen
-  s.total = s.left = Math.round(min + Math.random() * (max - min))
+  setBehavior(s, chosen, Math.round(min + Math.random() * (max - min)))
   if (SPEED[chosen] > 0) s.dir = Math.random() < 0.5 ? 1 : -1
+  if (chosen === 'jump') s.hopWait = 100
 }
 
-/** Advances the character by one frame. */
-export function step(
+function toAir(s: SimState, vx: number, vy: number) {
+  s.mode = 'air'
+  s.vx = vx
+  s.vy = vy
+  s.hit = 0
+  s.hop = 0
+  s.hopV = 0
+  s.sp = 0
+}
+
+function land(s: SimState, L: Lengths, half: number) {
+  s.mode = 'surface'
+  s.p = clamp(s.x - half, 0, L.lf)
+  if (Math.abs(s.vx) > 0.02) s.dir = s.vx < 0 ? -1 : 1
+  s.sp = Math.min(Math.abs(s.vx), 0.12)
+  s.vx = 0
+  s.vy = 0
+  s.lean = 0
+  s.hop = 0
+  s.hopV = 0
+  if (s.hit > HARD_HIT) setBehavior(s, 'dizzy', 22)
+  else setBehavior(s, 'idle', 8)
+  s.hit = 0
+}
+
+function attach(
   s: SimState,
   g: Geometry,
-  activity: number,
-  climb: boolean,
+  L: Lengths,
+  side: 'right' | 'ceiling' | 'left',
 ) {
-  const L = lengths(g)
-  const canClimb = climb && L.lr > 0
-  s.frame++
+  const half = (SPRITE_SIZE * g.u) / 2
+  const floorY = g.hs - FLOOR_OFFSET - half
+  if (side === 'right') s.p = L.lf + clamp(floorY - s.y, 0, L.lr)
+  else if (side === 'ceiling') {
+    s.p = L.lf + L.lr + clamp(g.ws - half - s.x, 0, L.lc)
+  } else {
+    s.p = L.lf + L.lr + L.lc + clamp(s.y - (TOP_INSET + half), 0, L.ll)
+  }
+  s.mode = 'surface'
+  s.vx = 0
+  s.vy = 0
+  s.lean = 0
+  s.hop = 0
+  s.hopV = 0
+  s.sp = 0
+  s.hit = 0
+  s.dir = Math.random() < 0.5 ? 1 : -1
+  setBehavior(s, 'explore', 40)
+}
 
-  if (s.p < 0 || s.p > (canClimb ? L.total : L.lf)) s.p = 0
-  const onFloor = s.p >= 0 && s.p <= L.lf
+function stepAir(
+  s: SimState,
+  g: Geometry,
+  L: Lengths,
+  canClimb: boolean,
+  ms: number,
+) {
+  const half = (SPRITE_SIZE * g.u) / 2
+  const minX = half
+  const maxX = Math.max(half, g.ws - half)
+  const minY = TOP_INSET + half
+  const floorY = Math.max(minY, g.hs - FLOOR_OFFSET - half)
 
-  s.left--
-  if (s.left <= 0) {
-    if (s.behavior === 'explore' && !onFloor) {
-      s.left = 6 // keep going until back on the floor
-    } else {
-      pick(s, activity, canClimb)
+  s.vy = Math.min(MAX_V, s.vy + GRAV * ms)
+  s.x += s.vx * ms
+  s.y += s.vy * ms
+  s.lean += (clamp(s.vx * 40, -35, 35) - s.lean) * Math.min(1, ms / 90)
+
+  // Floor
+  if (s.y >= floorY && s.vy >= 0) {
+    s.y = floorY
+    const impact = s.vy
+    if (impact > s.hit) s.hit = impact
+    s.vy = -impact * REST_FLOOR
+    s.vx *= FLOOR_FRICTION
+    if (-s.vy < LAND_V) {
+      land(s, L, half)
+      return
     }
   }
 
-  const speed = g.u * 0.9 * ACTIVITY_SPEED[activity] * SPEED[s.behavior]
-  if (speed <= 0) return
-  if (s.behavior === 'explore' && L.total > 0) {
-    s.p = (((s.p + s.dir * speed) % L.total) + L.total) % L.total
+  // Walls
+  if (s.x <= minX) {
+    s.x = minX
+    if (canClimb && Math.abs(s.vx) < STICK_V) {
+      attach(s, g, L, 'left')
+      return
+    }
+    if (s.vx < 0) s.vx = -s.vx * REST_WALL
+  } else if (s.x >= maxX) {
+    s.x = maxX
+    if (canClimb && Math.abs(s.vx) < STICK_V) {
+      attach(s, g, L, 'right')
+      return
+    }
+    if (s.vx > 0) s.vx = -s.vx * REST_WALL
+  }
+
+  // Ceiling
+  if (s.y <= minY) {
+    if (canClimb && Math.abs(s.vy) < STICK_V) {
+      s.y = minY
+      attach(s, g, L, 'ceiling')
+      return
+    }
+    if (s.vy < 0) {
+      s.y = minY
+      s.vy = -s.vy * REST_CEIL
+    }
+  }
+}
+
+/** A finger went down on the character. */
+export function touchStart(s: SimState, px: number, py: number, now: number) {
+  s.touch = true
+  s.tx = px
+  s.ty = py
+  s.lt = now
+}
+
+/** The finger moved. Past a small slop the character gets picked up. */
+export function touchMove(
+  s: SimState,
+  g: Geometry,
+  px: number,
+  py: number,
+  now: number,
+) {
+  if (!s.touch) return
+  if (s.mode !== 'drag') {
+    if (Math.hypot(px - s.tx, py - s.ty) < DRAG_SLOP) return
+    const c = centerOf(s, g)
+    s.mode = 'drag'
+    s.x = c.cx
+    s.y = c.cy
+    s.ox = c.cx - s.tx
+    s.oy = c.cy - s.ty
+    s.lx = s.x
+    s.ly = s.y
+    s.vx = 0
+    s.vy = 0
+    s.hop = 0
+    s.hopV = 0
+    s.sp = 0
+    s.lean = 0
+  }
+  const half = (SPRITE_SIZE * g.u) / 2
+  const nx = clamp(px + s.ox, half, Math.max(half, g.ws - half))
+  const ny = clamp(py + s.oy, half, Math.max(half, g.hs - half))
+  const dt = Math.max(8, now - s.lt)
+  s.vx = clamp(s.vx * 0.5 + ((nx - s.lx) / dt) * 0.5, -MAX_V, MAX_V)
+  s.vy = clamp(s.vy * 0.5 + ((ny - s.ly) / dt) * 0.5, -MAX_V, MAX_V)
+  s.x = nx
+  s.y = ny
+  s.lx = nx
+  s.ly = ny
+  s.lt = now
+}
+
+/** The finger lifted (or the touch was taken away when cancelled). */
+export function touchEnd(s: SimState, now: number, cancelled: boolean) {
+  if (!s.touch) return
+  s.touch = false
+  if (s.mode === 'drag') {
+    const stale = now - s.lt > 90
+    toAir(s, stale ? 0 : s.vx, stale ? 0 : s.vy)
+    return
+  }
+  // A plain tap on the floor: it waves back.
+  if (!cancelled && s.mode === 'surface' && s.behavior !== 'explore') {
+    setBehavior(s, 'wave', 26)
+    s.sp = 0
+  }
+}
+
+/** Safety net: a touch that never reported its end is let go after a while. */
+export function releaseStale(s: SimState, now: number) {
+  if (s.touch && now - s.lt > 12000) touchEnd(s, now, true)
+}
+
+/** How long to wait before the next step. */
+export function nextDelay(s: SimState): number {
+  if (s.mode !== 'surface' || s.hop > 0 || s.hopV > 0) return FAST_TICK_MS
+  if (s.sp > 0 || s.touch) return MOVE_TICK_MS
+  return FRAME_MS
+}
+
+/** Advances the character by `dt` milliseconds. */
+export function step(s: SimState, g: Geometry, o: StepOptions, dt: number) {
+  const ms = Math.min(50, Math.max(1, dt))
+  const L = lengths(g)
+  const canClimb = o.climb && L.lr > 0
+
+  s.acc += ms
+  const frames = Math.floor(s.acc / FRAME_MS)
+  s.acc -= frames * FRAME_MS
+  s.frame += frames
+
+  if (s.mode === 'drag') {
+    if (!o.draggable) toAir(s, 0, 0)
+    return
+  }
+  if (s.mode === 'air') {
+    stepAir(s, g, L, canClimb, ms)
+    return
+  }
+
+  if (!Number.isFinite(s.p) || s.p < 0) s.p = 0
+  if (s.p > L.total) s.p = L.total
+  if (!canClimb && s.p > L.lf) {
+    // Climbing was switched off while it was up on a wall: it falls.
+    const c = place(s.p, g)
+    s.x = c.cx
+    s.y = c.cy
+    s.lean = 0
+    toAir(s, 0, 0)
+    return
+  }
+
+  if (s.touch) {
+    s.sp = 0 // held still while a finger is on it
   } else {
-    s.p += s.dir * speed
-    if (s.p < 0) {
-      s.p = 0
-      s.dir = 1
-    } else if (s.p > L.lf) {
-      s.p = L.lf
-      s.dir = -1
+    for (let i = 0; i < frames; i++) {
+      s.left--
+      if (s.left <= 0) {
+        if (s.behavior === 'explore' && s.p > L.lf) s.left = 6
+        else pick(s, o.activity, canClimb)
+      }
+    }
+    // Only exploring can happen away from the floor.
+    if (s.p > L.lf && s.behavior !== 'explore') setBehavior(s, 'explore', 30)
+
+    const target =
+      (g.u * 0.9 * ACTIVITY_SPEED[o.activity] * SPEED[s.behavior]) / FRAME_MS
+    s.sp += (target - s.sp) * Math.min(1, ms / 160)
+    if (target === 0 && s.sp < 0.002) s.sp = 0
+    const dist = s.sp * ms
+    if (dist > 0) {
+      if (s.behavior === 'explore' && L.total > 0) {
+        s.p = (((s.p + s.dir * dist) % L.total) + L.total) % L.total
+      } else {
+        s.p += s.dir * dist
+        if (s.p < 0) {
+          s.p = 0
+          s.dir = 1
+          s.sp *= 0.5
+        } else if (s.p > L.lf) {
+          s.p = L.lf
+          s.dir = -1
+          s.sp *= 0.5
+        }
+      }
+    }
+  }
+
+  // Hopping (jump behavior) is a real arc under gravity.
+  if (s.p > L.lf) {
+    s.hop = 0
+    s.hopV = 0
+  } else {
+    if (
+      !s.touch &&
+      s.behavior === 'jump' &&
+      s.hop <= 0 &&
+      s.hopV <= 0 &&
+      s.left > 3
+    ) {
+      s.hopWait -= ms
+      if (s.hopWait <= 0) s.hopV = 0.45 + g.u * 0.02
+    }
+    if (s.hop > 0 || s.hopV > 0) {
+      s.hopV -= GRAV * ms
+      s.hop += s.hopV * ms
+      if (s.hop <= 0 && s.hopV <= 0) {
+        s.hop = 0
+        s.hopV = 0
+        s.hopWait = 90
+      }
     }
   }
 }
