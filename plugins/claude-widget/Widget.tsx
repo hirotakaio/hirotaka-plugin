@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from '@valenced/react'
+import { React } from '@valenced/react'
 import { RCTView } from './native'
 import { COLORS, SIZES, TICK_MS, randomStyle, sanitize } from './config'
 import type { WidgetSettings } from './config'
@@ -95,10 +95,10 @@ function poseFor(
 }
 
 export function ClaudeWidget() {
-  const id = useRef(0)
+  const id = React.useRef(0)
   if (id.current === 0) id.current = nextId++
   if (owner === 0) owner = id.current
-  useEffect(
+  React.useEffect(
     () => () => {
       if (owner === id.current) owner = 0
     },
@@ -106,17 +106,17 @@ export function ClaudeWidget() {
   )
 
   const settings = sanitize(storage ? storage.use() : undefined)
-  const [size, setSize] = useState({ w: 0, h: 0 })
-  const [, setTick] = useState(0)
-  const sim = useRef<SimState>(newSim())
-  const sizeRef = useRef(size)
-  const settingsRef = useRef(settings)
+  const [size, setSize] = React.useState({ w: 0, h: 0 })
+  const [, setTick] = React.useState(0)
+  const sim = React.useRef<SimState>(newSim())
+  const sizeRef = React.useRef(size)
+  const settingsRef = React.useRef(settings)
   sizeRef.current = size
   settingsRef.current = settings
 
   const active = owner === id.current && settings.enabled
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (!active) return
     let alive = true
     const loop = () => {
