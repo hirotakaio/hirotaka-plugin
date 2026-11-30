@@ -106,7 +106,7 @@ export default function SettingsComponent({
         <TableRowGroup title="Interaction">
           <TableSwitchRow
             label="Draggable"
-            subLabel="Pick it up, throw it and drop it. It falls, bounces and can grab onto the walls. Tap it to say hi. Only the character itself catches touches."
+            subLabel="Pick it up, throw it and drop it. It falls, bounces and can grab onto the walls. Drop it near the top and it floats down with a parachute. Tap it to say hi. Only the character itself catches touches."
             value={settings.draggable}
             onValueChange={(value: boolean) => update({ draggable: value })}
           />
