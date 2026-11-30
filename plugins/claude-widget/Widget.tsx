@@ -5,7 +5,6 @@ import { COLORS, FRAME_MS, SIZES, randomStyle, sanitize } from './config'
 import type { WidgetSettings } from './config'
 import {
   centerOf,
-  clamp,
   newSim,
   nextDelay,
   releaseStale,
@@ -14,13 +13,12 @@ import {
   touchMove,
   touchStart,
 } from './sim'
-import type { Behavior, Placement, SimState } from './sim'
+import type { Placement, SimState } from './sim'
 import {
   SPRITE_SIZE,
   buildBubble,
   buildSprite,
   buildStars,
-  buildStatus,
   buildZ,
 } from './sprites'
 import type { Pose, Rect } from './sprites'
@@ -116,39 +114,6 @@ function poseFor(s: SimState, surface: Placement['surface']): Pose {
       return 'dizzy'
     default:
       return 'stand'
-  }
-}
-
-const LABELS: Record<Behavior, string> = {
-  walk: 'WALKING',
-  idle: 'CHILLING',
-  crawl: 'CRAWLING',
-  sleep: 'SLEEPING',
-  read: 'READING',
-  think: 'THINKING',
-  jump: 'JUMPING',
-  wave: 'HELLO!',
-  dance: 'DANCING',
-  explore: 'EXPLORING',
-  type: 'TYPING',
-  stretch: 'STRETCHING',
-  dizzy: 'DIZZY',
-}
-
-const ONLINE = '#23A55A'
-const IDLE = '#F0B232'
-const BUSY = '#F23F43'
-
-function statusFor(s: SimState, surface: Placement['surface']) {
-  if (s.mode === 'drag') return { label: 'PUT ME DOWN!', dots: -1, dot: BUSY }
-  if (s.mode === 'air') return { label: 'WHEEE!', dots: -1, dot: BUSY }
-  if (surface !== 'floor') return { label: 'CLIMBING', dots: -1, dot: ONLINE }
-  const typing = s.behavior === 'think' || s.behavior === 'type'
-  return {
-    label: LABELS[s.behavior],
-    dots: typing ? 1 + (Math.floor(s.frame / 3) % 3) : -1,
-    dot:
-      s.behavior === 'sleep' ? IDLE : s.behavior === 'dizzy' ? BUSY : ONLINE,
   }
 }
 
@@ -297,7 +262,7 @@ function renderCharacter(
   h: number,
   touch?: Partial<NativeViewProps>,
 ) {
-  const { unit: u, text: tu } = SIZES[settings.size]
+  const u = SIZES[settings.size].unit
   const S = SPRITE_SIZE * u
   const pl = centerOf(s, { ws: w, hs: h, u })
   const surface = pl.surface
@@ -308,46 +273,8 @@ function renderCharacter(
   const hop = onFloor ? s.hop : 0
   const bob = onFloor && s.behavior === 'dance' && s.frame % 2 === 0 ? 1 : 0
   const left = Math.round(pl.cx - S / 2)
-  const baseTop = Math.round(pl.cy - S / 2)
   const top = Math.round(pl.cy - S / 2 - hop - bob * u)
   const airborne = s.mode === 'drag' || s.hop > 3
-
-  // Status pill, placed on the open side of the character.
-  const pill = settings.showStatus
-    ? (() => {
-        const st = statusFor(s, surface)
-        const badge = buildStatus(st.label, st.dots, hex, st.dot)
-        const bw = badge.w * tu
-        const bh = badge.h * tu
-        const gap = 4
-        let extra = 0
-        if (onFloor && s.mode === 'surface') {
-          if (s.behavior === 'think') extra = 11 * u
-          else if (s.behavior === 'sleep') extra = 5 * u
-        }
-        let bl = left + S / 2 - bw / 2
-        let bt = baseTop - bh - gap - extra
-        if (surface === 'right') {
-          bl = left - bw - gap
-          bt = baseTop + S / 2 - bh / 2
-        } else if (surface === 'left') {
-          bl = left + S + gap
-          bt = baseTop + S / 2 - bh / 2
-        } else if (surface === 'ceiling' || bt < 2) {
-          bt = baseTop + S + gap
-        }
-        bl = Math.round(clamp(bl, 2, Math.max(2, w - bw - 2)))
-        bt = Math.round(clamp(bt, 2, Math.max(2, h - bh - 2)))
-        return (
-          <RCTView
-            pointerEvents="none"
-            style={{ position: 'absolute', left: bl, top: bt, width: 1, height: 1 }}
-          >
-            <Pixels rects={badge.rects} u={tu} />
-          </RCTView>
-        )
-      })()
-    : null
 
   return (
     <>
@@ -388,7 +315,6 @@ function renderCharacter(
           <Pixels rects={buildStars(s.frame)} u={u} />
         </RCTView>
       ) : null}
-      {pill}
     </>
   )
 }
