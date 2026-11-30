@@ -1,7 +1,7 @@
 import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
 import { before, instead } from '@valenced/patcher'
-import { cleanMemory, DEFAULT_SETTINGS } from './config'
+import { DEFAULT_SETTINGS, MAX_DURATION_MS } from './config'
 import type { SmoothSettings } from './config'
 import SettingsComponent from './settings'
 
@@ -10,7 +10,6 @@ type Fn = (...args: any[]) => any
 
 interface AnimatedApi {
   timing: Fn
-  spring: Fn
 }
 interface LayoutAnimationApi {
   configureNext: Fn
@@ -23,10 +22,16 @@ interface HasLayoutAnimation {
 }
 interface Reanimated {
   withTiming: Fn
-  withSpring: Fn
 }
 
-const AUTO_CLEAN_INTERVAL_MS = 120_000
+// Only ever shortens a long duration. Never sets 0, never touches anything else,
+// and any error falls back to the untouched original arguments.
+function shorten(config: unknown): unknown {
+  if (!config || typeof config !== 'object') return config
+  const duration = (config as { duration?: unknown }).duration
+  if (typeof duration !== 'number' || duration <= MAX_DURATION_MS) return config
+  return { ...(config as object), duration: MAX_DURATION_MS }
+}
 
 export default plugin<{ jsonStorage: SmoothSettings }>({
   jsonStorage: {
@@ -36,11 +41,10 @@ export default plugin<{ jsonStorage: SmoothSettings }>({
 
   start({ cleanup, jsonStorage, logger }) {
     const on = (key: Exclude<keyof SmoothSettings, 'enabled'>) => {
-      const s = jsonStorage.cache
-      return Boolean(s && s.enabled && s[key])
+      const s = { ...DEFAULT_SETTINGS, ...jsonStorage.cache }
+      return s.enabled && s[key]
     }
 
-    // Several finders can hand back the same object; only patch each once.
     const patched = new WeakSet<object>()
     const once = (target: object, run: () => void) => {
       if (patched.has(target)) return
@@ -48,93 +52,66 @@ export default plugin<{ jsonStorage: SmoothSettings }>({
       run()
     }
 
-    // 1) React Native Animated -> instant
+    // React Native Animated.timing: shorten long animations
     cleanup(
       getModules(withProps<HasAnimated>('Animated'), module => {
         const animated = module.Animated
-        if (!animated) return
+        if (!animated || typeof animated.timing !== 'function') return
         once(animated, () => {
           cleanup(
-            before(animated, 'timing', ([value, config]) => [
-              value,
-              on('instantAnimations')
-                ? { ...(config ?? {}), duration: 0, delay: 0 }
-                : config,
-            ]),
-          )
-          cleanup(
-            instead(animated, 'spring', (args, original) => {
-              if (!on('instantAnimations')) return original(...args)
-              const [value, config = {}] = args
-              return animated.timing(value, {
-                toValue: config.toValue,
-                duration: 0,
-                useNativeDriver: config.useNativeDriver ?? false,
-              })
+            before(animated, 'timing', args => {
+              try {
+                if (!on('fasterAnimations')) return args
+                return [args[0], shorten(args[1]), ...args.slice(2)]
+              } catch {
+                return args
+              }
             }),
           )
         })
       }),
     )
 
-    // 2) Reanimated -> instant (JS-thread calls only; worklets keep their own copy)
+    // Reanimated withTiming: shorten long animations (off by default)
     cleanup(
       getModules(withProps<Reanimated>('withTiming'), module => {
+        if (typeof module.withTiming !== 'function') return
         once(module, () => {
-          if (typeof module.withTiming === 'function') {
-            cleanup(
-              before(module, 'withTiming', ([toValue, config, callback]) => [
-                toValue,
-                on('instantMotion')
-                  ? { ...(config ?? {}), duration: 0 }
-                  : config,
-                callback,
-              ]),
-            )
-          }
-          if (typeof module.withSpring === 'function') {
-            cleanup(
-              instead(module, 'withSpring', (args, original) => {
-                if (!on('instantMotion')) return original(...args)
-                const [toValue, , callback] = args
-                return module.withTiming(toValue, { duration: 0 }, callback)
-              }),
-            )
-          }
+          cleanup(
+            before(module, 'withTiming', args => {
+              try {
+                if (!on('fasterMotion')) return args
+                return [args[0], shorten(args[1]), ...args.slice(2)]
+              } catch {
+                return args
+              }
+            }),
+          )
         })
       }),
     )
 
-    // 3) LayoutAnimation -> skipped (still fires the end callback)
+    // LayoutAnimation: skip, but still fire the end callback
     cleanup(
       getModules(withProps<HasLayoutAnimation>('LayoutAnimation'), module => {
         const layout = module.LayoutAnimation
-        if (!layout) return
+        if (!layout || typeof layout.configureNext !== 'function') return
         once(layout, () => {
           cleanup(
             instead(layout, 'configureNext', (args, original) => {
-              if (!on('noLayoutAnimations')) return original(...args)
-              const onEnd = args[2]
-              if (typeof onEnd === 'function') onEnd()
+              try {
+                if (!on('noLayoutAnimations')) return original(...args)
+                const onEnd = args[2]
+                if (typeof onEnd === 'function') onEnd()
+                return undefined
+              } catch {
+                return original(...args)
+              }
             }),
           )
         })
       }),
     )
-
-    // 4) Optional periodic memory cleanup
-    let stopped = false
-    const schedule = () => {
-      setTimeout(() => {
-        if (stopped) return
-        if (on('autoCleanMemory')) cleanMemory()
-        schedule()
-      }, AUTO_CLEAN_INTERVAL_MS)
-    }
-    schedule()
-    cleanup(() => {
-      stopped = true
-    })
 
     logger.log('Smooth Discord loaded. Configure it in plugin settings.')
   },
