@@ -24,23 +24,23 @@ export default function SettingsComponent({
         <TableRowGroup title="General">
           <TableSwitchRow
             label="Smooth Discord"
-            subLabel="Turn all smoothness tweaks on or off. Changes apply instantly."
+            subLabel="Turn all tweaks on or off. Changes apply instantly."
             value={settings.enabled}
             onValueChange={toggle('enabled')}
           />
         </TableRowGroup>
         <TableRowGroup title="Animations">
           <TableSwitchRow
-            label="Instant animations"
-            subLabel="Skip standard React Native animations so screens and buttons respond right away."
-            value={settings.instantAnimations}
-            onValueChange={toggle('instantAnimations')}
+            label="Faster animations"
+            subLabel="Shorten long standard animations. Never makes them instant."
+            value={settings.fasterAnimations}
+            onValueChange={toggle('fasterAnimations')}
           />
           <TableSwitchRow
-            label="Instant motion"
-            subLabel="Skip Reanimated timing and spring animations (sheets, menus, transitions)."
-            value={settings.instantMotion}
-            onValueChange={toggle('instantMotion')}
+            label="Faster motion (experimental)"
+            subLabel="Shorten long Reanimated animations. Turn off if anything feels wrong."
+            value={settings.fasterMotion}
+            onValueChange={toggle('fasterMotion')}
           />
           <TableSwitchRow
             label="No layout animations"
@@ -50,12 +50,6 @@ export default function SettingsComponent({
           />
         </TableRowGroup>
         <TableRowGroup title="Memory">
-          <TableSwitchRow
-            label="Auto clean memory"
-            subLabel="Free unused memory every 2 minutes. Off by default."
-            value={settings.autoCleanMemory}
-            onValueChange={toggle('autoCleanMemory')}
-          />
           <TableRow
             label="Clean memory now"
             subLabel="Free unused memory once."
