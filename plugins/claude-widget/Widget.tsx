@@ -17,7 +17,10 @@ import type { Placement, SimState } from './sim'
 import {
   SPRITE_SIZE,
   buildBubble,
+  buildNotes,
+  buildParachute,
   buildSprite,
+  buildSparkles,
   buildStars,
   buildZ,
 } from './sprites'
@@ -86,7 +89,7 @@ export function resolveColor(settings: WidgetSettings) {
 
 function poseFor(s: SimState, surface: Placement['surface']): Pose {
   if (s.mode === 'drag') return 'jump'
-  if (s.mode === 'air') return 'flail'
+  if (s.mode === 'air') return s.chute ? 'jump' : 'flail'
   if (surface !== 'floor') return 'climb'
   switch (s.behavior) {
     case 'walk':
@@ -112,6 +115,14 @@ function poseFor(s: SimState, surface: Placement['surface']): Pose {
       return 'stretch'
     case 'dizzy':
       return 'dizzy'
+    case 'magic':
+      return 'magic'
+    case 'music':
+      return 'music'
+    case 'detect':
+      return 'detect'
+    case 'chill':
+      return 'chill'
     default:
       return 'stand'
   }
@@ -271,10 +282,19 @@ function renderCharacter(
   const { hex, accessory } = resolveColor(settings)
 
   const hop = onFloor ? s.hop : 0
-  const bob = onFloor && s.behavior === 'dance' && s.frame % 2 === 0 ? 1 : 0
+  const music = onFloor && s.mode === 'surface' && s.behavior === 'music'
+  const bob =
+    onFloor &&
+    ((s.behavior === 'dance' && s.frame % 2 === 0) ||
+      (music && s.frame % 4 < 2))
+      ? 1
+      : 0
+  const sway = music ? (s.frame % 8 < 4 ? -4 : 4) : 0
   const left = Math.round(pl.cx - S / 2)
   const top = Math.round(pl.cy - S / 2 - hop - bob * u)
-  const airborne = s.mode === 'drag' || s.hop > 3
+  const airborne = s.mode === 'drag' || s.chute || s.hop > 3
+  const casting = onFloor && s.mode === 'surface' && s.behavior === 'magic'
+  const wizard = accessory === 12 && s.mode !== 'drag'
 
   return (
     <>
@@ -286,11 +306,37 @@ function renderCharacter(
           top,
           width: S,
           height: S,
-          transform: [{ rotate: `${pl.rot}deg` }, { scaleX: s.dir }],
+          transform: [{ rotate: `${pl.rot + sway}deg` }, { scaleX: s.dir }],
         }}
       >
-        <Pixels rects={buildSprite(pose, s.frame, hex, accessory, airborne)} u={u} />
+        <Pixels
+          rects={
+            s.mode === 'air' && s.chute
+              ? [
+                  ...buildParachute(),
+                  ...buildSprite(pose, s.frame, hex, accessory, airborne),
+                ]
+              : buildSprite(pose, s.frame, hex, accessory, airborne)
+          }
+          u={u}
+        />
       </RCTView>
+      {music ? (
+        <RCTView
+          pointerEvents="none"
+          style={{ position: 'absolute', left: left + 2 * u, top: top - 1 * u, width: 1, height: 1 }}
+        >
+          <Pixels rects={buildNotes(s.frame)} u={u} />
+        </RCTView>
+      ) : null}
+      {casting || wizard ? (
+        <RCTView
+          pointerEvents="none"
+          style={{ position: 'absolute', left, top, width: 1, height: 1 }}
+        >
+          <Pixels rects={buildSparkles(s.frame, casting ? 8 : 4)} u={u} />
+        </RCTView>
+      ) : null}
       {onFloor && s.mode === 'surface' && s.behavior === 'think' ? (
         <RCTView
           pointerEvents="none"
