@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "hirotakammi.claude-widget",
+  "name": "Claude Widget",
+  "description": "A tiny pixel Claude character that walks, crawls, climbs, sleeps, reads and more on top of Discord. 120 styles. Never blocks touches.",
+  "author": "hirotakammi-dotcom",
+  "version": "1.0.0",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
