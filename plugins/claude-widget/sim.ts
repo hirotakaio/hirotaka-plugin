@@ -21,6 +21,10 @@ export type Behavior =
   | 'type'
   | 'stretch'
   | 'dizzy'
+  | 'magic'
+  | 'music'
+  | 'detect'
+  | 'chill'
 
 /** surface = on the edge loop, air = flying/bouncing, drag = held by a finger. */
 export type Mode = 'surface' | 'air' | 'drag'
@@ -52,6 +56,8 @@ export interface SimState {
   hop: number
   hopV: number
   hopWait: number
+  /** Parachute is open (falling slowly from a high drop). */
+  chute: boolean
   /** Hardest floor impact since the throw (decides if it gets dizzy). */
   hit: number
   /** A finger is on the character. */
@@ -109,6 +115,7 @@ export function newSim(): SimState {
     hop: 0,
     hopV: 0,
     hopWait: 0,
+    chute: false,
     hit: 0,
     touch: false,
     tx: 0,
@@ -135,6 +142,8 @@ const LAND_V = 0.14
 /** Floor impact harder than this makes it dizzy. */
 const HARD_HIT = 1.3
 const DRAG_SLOP = 8
+/** Falling speed under the parachute, px per ms. */
+const CHUTE_V = 0.13
 
 const BEHAVIORS: Behavior[] = [
   'walk',
@@ -150,6 +159,10 @@ const BEHAVIORS: Behavior[] = [
   'type',
   'stretch',
   'dizzy',
+  'magic',
+  'music',
+  'detect',
+  'chill',
 ]
 
 // [calm, normal, energetic]
@@ -167,6 +180,10 @@ const WEIGHTS: Record<Behavior, [number, number, number]> = {
   type: [1, 2, 1.5],
   stretch: [1.5, 1, 0.5],
   dizzy: [0, 0, 0], // only after a hard landing
+  magic: [0.5, 1, 1.5],
+  music: [1.5, 1.5, 1],
+  detect: [1.5, 1.5, 1],
+  chill: [3, 2, 1],
 }
 
 const DURATION: Record<Behavior, [number, number]> = {
@@ -183,6 +200,10 @@ const DURATION: Record<Behavior, [number, number]> = {
   type: [40, 80],
   stretch: [14, 22],
   dizzy: [22, 22],
+  magic: [30, 50],
+  music: [50, 90],
+  detect: [40, 80],
+  chill: [60, 110],
 }
 
 const SPEED: Record<Behavior, number> = {
@@ -199,6 +220,10 @@ const SPEED: Record<Behavior, number> = {
   type: 0,
   stretch: 0,
   dizzy: 0,
+  magic: 0,
+  music: 0,
+  detect: 0,
+  chill: 0,
 }
 
 const ACTIVITY_SPEED = [0.7, 1, 1.4]
@@ -270,6 +295,7 @@ function toAir(s: SimState, vx: number, vy: number) {
   s.vx = vx
   s.vy = vy
   s.hit = 0
+  s.chute = false
   s.hop = 0
   s.hopV = 0
   s.sp = 0
@@ -283,6 +309,7 @@ function land(s: SimState, L: Lengths, half: number) {
   s.vx = 0
   s.vy = 0
   s.lean = 0
+  s.chute = false
   s.hop = 0
   s.hopV = 0
   if (s.hit > HARD_HIT) setBehavior(s, 'dizzy', 22)
@@ -312,6 +339,7 @@ function attach(
   s.hopV = 0
   s.sp = 0
   s.hit = 0
+  s.chute = false
   s.dir = Math.random() < 0.5 ? 1 : -1
   setBehavior(s, 'explore', 40)
 }
@@ -329,14 +357,38 @@ function stepAir(
   const minY = TOP_INSET + half
   const floorY = Math.max(minY, g.hs - FLOOR_OFFSET - half)
 
-  s.vy = Math.min(MAX_V, s.vy + GRAV * ms)
+  // A gentle drop from the upper part of the screen opens the parachute.
+  if (
+    !s.chute &&
+    s.vy >= 0 &&
+    s.y < minY + (floorY - minY) * 0.4 &&
+    Math.hypot(s.vx, s.vy) < 1.3
+  ) {
+    s.chute = true
+  }
+
+  if (s.chute) {
+    s.vy += (CHUTE_V - s.vy) * Math.min(1, ms / 160)
+    s.vx +=
+      Math.cos(s.y * 0.03) * 0.00012 * ms - s.vx * Math.min(1, ms / 400)
+  } else {
+    s.vy = Math.min(MAX_V, s.vy + GRAV * ms)
+  }
   s.x += s.vx * ms
   s.y += s.vy * ms
-  s.lean += (clamp(s.vx * 40, -35, 35) - s.lean) * Math.min(1, ms / 90)
+  const leanTarget = s.chute
+    ? clamp(s.vx * 150, -12, 12)
+    : clamp(s.vx * 40, -35, 35)
+  s.lean += (leanTarget - s.lean) * Math.min(1, ms / 90)
 
   // Floor
   if (s.y >= floorY && s.vy >= 0) {
     s.y = floorY
+    if (s.chute) {
+      s.hit = 0
+      land(s, L, half)
+      return
+    }
     const impact = s.vy
     if (impact > s.hit) s.hit = impact
     s.vy = -impact * REST_FLOOR
@@ -350,31 +402,30 @@ function stepAir(
   // Walls
   if (s.x <= minX) {
     s.x = minX
-    if (canClimb && Math.abs(s.vx) < STICK_V) {
+    if (s.chute) {
+      if (s.vx < 0) s.vx = 0
+    } else if (canClimb && Math.abs(s.vx) < STICK_V) {
       attach(s, g, L, 'left')
       return
-    }
-    if (s.vx < 0) s.vx = -s.vx * REST_WALL
+    } else if (s.vx < 0) s.vx = -s.vx * REST_WALL
   } else if (s.x >= maxX) {
     s.x = maxX
-    if (canClimb && Math.abs(s.vx) < STICK_V) {
+    if (s.chute) {
+      if (s.vx > 0) s.vx = 0
+    } else if (canClimb && Math.abs(s.vx) < STICK_V) {
       attach(s, g, L, 'right')
       return
-    }
-    if (s.vx > 0) s.vx = -s.vx * REST_WALL
+    } else if (s.vx > 0) s.vx = -s.vx * REST_WALL
   }
 
-  // Ceiling
-  if (s.y <= minY) {
+  // Ceiling: only when thrown upwards (a drop at the top opens the parachute)
+  if (s.y <= minY && s.vy < 0) {
+    s.y = minY
     if (canClimb && Math.abs(s.vy) < STICK_V) {
-      s.y = minY
       attach(s, g, L, 'ceiling')
       return
     }
-    if (s.vy < 0) {
-      s.y = minY
-      s.vy = -s.vy * REST_CEIL
-    }
+    s.vy = -s.vy * REST_CEIL
   }
 }
 
@@ -411,10 +462,13 @@ export function touchMove(
     s.hopV = 0
     s.sp = 0
     s.lean = 0
+    s.chute = false
   }
   const half = (SPRITE_SIZE * g.u) / 2
   const nx = clamp(px + s.ox, half, Math.max(half, g.ws - half))
-  const ny = clamp(py + s.oy, half, Math.max(half, g.hs - half))
+  // Keep room above the head for the parachute canopy.
+  const topY = half + 9 * g.u
+  const ny = clamp(py + s.oy, topY, Math.max(topY, g.hs - half))
   const dt = Math.max(8, now - s.lt)
   s.vx = clamp(s.vx * 0.5 + ((nx - s.lx) / dt) * 0.5, -MAX_V, MAX_V)
   s.vy = clamp(s.vy * 0.5 + ((ny - s.ly) / dt) * 0.5, -MAX_V, MAX_V)
