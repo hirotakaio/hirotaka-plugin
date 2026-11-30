@@ -16,6 +16,7 @@ Then browse and install the plugin or theme you want.
 |---|---|---|---|
 | Tsundere Mode | `hirotakammi.tsundere` | dxckie, hirotakammi-dotcom | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
 | Smooth Discord | `hirotakammi.smooth-discord` | hirotakammi-dotcom | Makes Discord feel smoother by shortening long animations, skipping layout animations, and adding a manual memory cleanup button. Every option can be toggled in settings. |
+| Claude Widget | `hirotakammi.claude-widget` | hirotakammi-dotcom | A tiny pixel Claude character that walks, crawls, climbs the screen edges, sleeps, reads and more on top of Discord. 120 styles (12 colors x 10 accessories). Touches always pass through it. |
 
 ## Themes
 
@@ -32,6 +33,15 @@ Then browse and install the plugin or theme you want.
 - **Clean memory now**: frees unused memory once. Only works if your Discord build supports it.
 
 If anything feels wrong, switch the options off one at a time or turn the plugin off.
+
+### Claude Widget options
+
+- **Style**: 12 colors and 10 accessories (beanie, crown, headphones, glasses, bow, sprout, antenna, party hat, cat ears) make 120 styles. You can also roll a random style, or get a new one on every launch.
+- **Behaviors**: walking, crawling, climbing the screen edges, walking upside down on the top, sleeping, reading, thinking, jumping, waving and dancing.
+- **Size and activity**: Small, Medium or Large; Calm, Normal or Energetic.
+- **Climb walls and ceiling**: turn off to keep it on the floor.
+
+The character never blocks touches. If it doesn't show up, restart Discord once after enabling the plugin.
 
 ### Minecraft Fonts attribution
 
