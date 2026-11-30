@@ -15,6 +15,7 @@ Then browse and install the plugin or theme you want.
 | Plugin | ID | Authors | What it does |
 |---|---|---|---|
 | Tsundere Mode | `hirotakammi.tsundere` | dxckie, hirotakammi-dotcom | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
+| Smooth Discord | `hirotakammi.smooth-discord` | hirotakammi-dotcom | Makes Discord feel smoother by shortening long animations, skipping layout animations, and adding a manual memory cleanup button. Every option can be toggled in settings. |
 
 ## Themes
 
@@ -22,6 +23,15 @@ Then browse and install the plugin or theme you want.
 |---|---|---|
 | Minecraft Fonts | `hirotakammi.minecraft-fonts` | Replaces Discord's standard sans-serif font families with a compact pixel-style font inspired by Minecraft's classic UI. |
 | Mint Green | `hirotakammi.mint-green` | Soft mint surfaces, gentle green accents, and readable contrast in all four Discord base themes. |
+
+### Smooth Discord options
+
+- **Faster animations**: shortens long standard animations to 120 ms or less. Short ones are left alone, and nothing is ever made instant.
+- **Faster motion (experimental)**: the same for Reanimated animations. Off by default.
+- **No layout animations**: stops lists and views from sliding around when content changes.
+- **Clean memory now**: frees unused memory once. Only works if your Discord build supports it.
+
+If anything feels wrong, switch the options off one at a time or turn the plugin off.
 
 ### Minecraft Fonts attribution
 
