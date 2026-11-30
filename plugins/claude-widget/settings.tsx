@@ -110,12 +110,6 @@ export default function SettingsComponent({
             value={settings.draggable}
             onValueChange={(value: boolean) => update({ draggable: value })}
           />
-          <TableSwitchRow
-            label="Activity status"
-            subLabel="A small Discord-style bubble that always shows what it is doing (Typing, Sleeping, Reading...)."
-            value={settings.showStatus}
-            onValueChange={(value: boolean) => update({ showStatus: value })}
-          />
         </TableRowGroup>
       </Stack>
     </Page>
