@@ -54,7 +54,7 @@ export default function SettingsComponent({
         <TableRowGroup title="General">
           <TableSwitchRow
             label="Claude Widget"
-            subLabel="Show the little character on top of Discord. Touches always pass through it."
+            subLabel="Show the little character on top of Discord. Touches pass through it unless Draggable is on."
             value={settings.enabled}
             onValueChange={(value: boolean) => update({ enabled: value })}
           />
@@ -100,6 +100,21 @@ export default function SettingsComponent({
             subLabel="Let it climb the screen edges and crawl upside down along the top."
             value={settings.climb}
             onValueChange={(value: boolean) => update({ climb: value })}
+          />
+        </TableRowGroup>
+
+        <TableRowGroup title="Interaction">
+          <TableSwitchRow
+            label="Draggable"
+            subLabel="Pick it up, throw it and drop it. It falls, bounces and can grab onto the walls. Tap it to say hi. Only the character itself catches touches."
+            value={settings.draggable}
+            onValueChange={(value: boolean) => update({ draggable: value })}
+          />
+          <TableSwitchRow
+            label="Activity status"
+            subLabel="A small Discord-style bubble that always shows what it is doing (Typing, Sleeping, Reading...)."
+            value={settings.showStatus}
+            onValueChange={(value: boolean) => update({ showStatus: value })}
           />
         </TableRowGroup>
       </Stack>
