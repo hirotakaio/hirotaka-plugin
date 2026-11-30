@@ -13,8 +13,8 @@
       "versions": {
         "1.1.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.0.zip",
-          "sha256": "4ff489ff994728ce38f1301cd620849d8ebb5f0f9076385bc1f26502e81b1c77",
-          "size": 7760,
+          "sha256": "43cfcaefb84316db138219540a8bc6ff8ed297f98d6b0304af51f8f46e389348",
+          "size": 7959,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -36,7 +36,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "ec80e27b17441b705eec2a0a9fff916cbafd37c8d7ef7edf67b9617e2c1c632a",
+          "sha256": "b4e81140a28b805d41c8b3b589548feea1907f01dec186faf6680bd18a336f07",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -62,7 +62,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "5c4a54eb9b2a9ad4f48c5516b1b12980e36d3e68948202653b64481a4ae85541",
+          "sha256": "53d9bfeb3d37ae7d01ebf4ed7b7a641104ae09e88d684fec6f2b27aa3e28669a",
           "size": 2043,
           "dependencies": {
             "valenced.api": {
@@ -88,7 +88,7 @@
       "versions": {
         "1.1.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
-          "sha256": "0bc08e741fbbc2b6f68d77aaa9d20c96654cc7d64220a7c15918a425f6341438",
+          "sha256": "dc8b299cc686a1a1a950f01f0701f89b759311991331f91868a4f8f302c9e921",
           "size": 1743,
           "dependencies": {
             "valenced.api": {
@@ -111,7 +111,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "36bef99af273f15f33231f60ee4d9b3c326e47bc7d39ec9bd4a2b3ffef214397",
+          "sha256": "b5af3402a912b910c36a7e3df2dd2afedaef5c5e39211a01c51ad7718ae84ac8",
           "size": 9964,
           "dependencies": {
             "valenced.api": {
