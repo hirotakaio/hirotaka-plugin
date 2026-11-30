@@ -13,7 +13,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "012d0e655afd85a58022313d2751e080e64fcd36d80abd60b84bca7108f43c24",
+          "sha256": "e34cb12333a1616090d3c35fb22fd69da2c99cffec2e5498e4669a17a4d8a792",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -39,7 +39,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "07babfa8a4c1fe8628643d12da3cb2d3d34b3c7277bc4615921b9ab36363f240",
+          "sha256": "7a71158465eb8827758833c2539997f12ebff87f8b3f3d7315e003f566320bab",
           "size": 2043,
           "dependencies": {
             "valenced.api": {
@@ -49,6 +49,29 @@
               "version": "*"
             },
             "valenced.api.themes": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
+    "hirotakammi.smooth-discord": {
+      "name": "Smooth Discord",
+      "description": "Makes Discord feel faster and smoother: instant animations, no layout animations, and optional memory cleanup for less lag.",
+      "author": "hirotakammi-dotcom",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.0.0.zip",
+          "sha256": "891e16e80c4a4d89e5185709411f23ce40d9b6bcfd77f78813c7f79cd32a893e",
+          "size": 1886,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
               "version": "*"
             }
           }
@@ -65,7 +88,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "118c52af14cc15afe9bd50d58aa1af1050f5771bfc3d9f3abe25a8a502a8fcc7",
+          "sha256": "083b909d988eefaf34603f16906579d555db75e9960be1188281a7181c7e5f16",
           "size": 9964,
           "dependencies": {
             "valenced.api": {
