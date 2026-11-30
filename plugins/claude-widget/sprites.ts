@@ -13,6 +13,10 @@ export type Pose =
   | 'stretch'
   | 'dizzy'
   | 'flail'
+  | 'magic'
+  | 'music'
+  | 'detect'
+  | 'chill'
 
 export interface Rect {
   x: number
@@ -149,6 +153,16 @@ const ACCESSORY_PARTS: Part[][] = [
   ],
 ]
 
+/** Deerstalker hat worn while investigating. */
+const DETECTIVE_PARTS: Part[] = [
+  [3, -4, 2, 1, '#2B2B2B'],
+  [7, -4, 2, 1, '#2B2B2B'],
+  [3, -3, 6, 1, '#6B5B4B'],
+  [2, -2, 8, 1, '#6B5B4B'],
+  [5, -2, 2, 1, '#4A3F35'],
+  [1, -1, 10, 1, '#2B2B2B'],
+]
+
 /** Builds one frame of the character. Colors are final hex strings. */
 export function buildSprite(
   pose: Pose,
@@ -215,6 +229,20 @@ export function buildSprite(
         armR = frame % 2 ? 3 : 0
         lifts = [true, true, true, true]
         break
+      case 'magic':
+        armR = 0
+        break
+      case 'music':
+        armL = 3
+        armR = 3
+        break
+      case 'detect':
+        armR = 1
+        break
+      case 'chill':
+        armL = 2
+        armR = 3
+        break
     }
     out.push(r(2, by, 8, 6, B))
     out.push(r(0, by + armL, 2, 2, B))
@@ -227,6 +255,20 @@ export function buildSprite(
           r(ex + 1, by + 3, 1, 1, EYE),
           r(ex, by + 4, 1, 1, EYE),
           r(ex + 2, by + 4, 1, 1, EYE),
+        )
+      }
+    } else if (pose === 'magic' || pose === 'detect') {
+      // one eye open, one winking
+      out.push(r(3, by + 2, 1, 2, EYE), r(8, by + 3, 1, 1, EYE))
+    } else if (pose === 'music') {
+      out.push(r(3, by + 3, 2, 1, EYE), r(7, by + 3, 2, 1, EYE))
+    } else if (pose === 'chill') {
+      // happy closed eyes
+      for (const ex of [3, 7]) {
+        out.push(
+          r(ex, by + 3, 1, 1, EYE),
+          r(ex + 1, by + 2, 1, 1, EYE),
+          r(ex + 2, by + 3, 1, 1, EYE),
         )
       }
     } else if (blink) {
@@ -242,6 +284,40 @@ export function buildSprite(
       for (let i = 0; i < 5; i++) {
         if ((i + frame) % 2 === 0) out.push(r(1 + i * 2, by + 6, 1, 1, '#CED4DA'))
       }
+    }
+    if (pose === 'magic') {
+      // wand in the raised hand, with a twinkling tip
+      out.push(r(11, by - 3, 1, 3, '#5C3D2E'))
+      if (frame % 2 === 0) {
+        out.push(r(11, by - 5, 1, 3, '#FFD43B'), r(10, by - 4, 3, 1, '#FFD43B'))
+      } else {
+        out.push(r(11, by - 4, 1, 1, '#FFF3BF'))
+      }
+    }
+    if (pose === 'detect') {
+      // magnifying glass that scans up and down
+      const ly = by + 2 + (Math.floor(frame / 4) % 2)
+      out.push(
+        r(8, ly, 2, 1, '#2D2D2D'),
+        r(8, ly + 3, 2, 1, '#2D2D2D'),
+        r(7, ly + 1, 1, 2, '#2D2D2D'),
+        r(10, ly + 1, 1, 2, '#2D2D2D'),
+        r(8, ly + 1, 2, 2, '#DEE2E6'),
+        r(8, ly + 1, 1, 1, '#FFFFFF'),
+        r(10, ly + 4, 1, 1, '#2D2D2D'),
+      )
+    }
+    if (pose === 'chill') {
+      // coffee cup with steam, laptop on the other side
+      out.push(r(0, by + 2, 4, 4, '#F5E6C8'), r(0, by + 2, 4, 1, '#3B2418'))
+      for (let i = 0; i < 2; i++) {
+        out.push(r(1 + i * 2, by + 1 - ((Math.floor(frame / 2) + i * 2) % 4), 1, 1, '#F5E6C8'))
+      }
+      out.push(
+        r(8, by + 2, 4, 3, '#2B2B2B'),
+        r(9, by + 3, 1, 1, frame % 6 < 3 ? '#E9ECEF' : '#868E96'),
+        r(7, by + 5, 5, 1, '#111111'),
+      )
     }
   } else {
     const breath = pose === 'sleep' && frame % 12 >= 6 ? 1 : 0
@@ -264,7 +340,11 @@ export function buildSprite(
   }
 
   if (pose !== 'read') {
-    for (const [x, y, w, h, c] of ACCESSORY_PARTS[accessory] ?? []) {
+    const parts =
+      pose === 'detect'
+        ? DETECTIVE_PARTS
+        : (ACCESSORY_PARTS[pose === 'music' ? 3 : accessory] ?? [])
+    for (const [x, y, w, h, c] of parts) {
       if (low && y >= 0) continue
       out.push(r(x, by + y, w, h, c === 'B' ? B : c))
     }
@@ -357,6 +437,79 @@ export function buildStars(frame: number): Rect[] {
   for (let k = 0; k < 3; k++) {
     const [x, y] = STAR_POS[(Math.floor(frame / 2) + k * 2) % STAR_POS.length]
     out.push(r(x, y, 2, 2, '#FFD43B'))
+  }
+  return out
+}
+
+const NOTE = [' ##', ' # ', ' # ', '## ']
+
+/** Music notes drifting up (listening to music). Origin is above the head. */
+export function buildNotes(frame: number): Rect[] {
+  const out: Rect[] = []
+  for (let k = 0; k < 3; k++) {
+    const phase = (Math.floor(frame / 2) + k * 8) % 24
+    if (phase > 20) continue
+    out.push(
+      ...grid(
+        NOTE,
+        { '#': '#FFD166' },
+        k * 5 + Math.round(Math.sin(phase * 0.5) * 1.5),
+        -Math.round(phase * 0.4),
+      ),
+    )
+  }
+  return out
+}
+
+const SPARK_POS: [number, number][] = [
+  [-2, 3],
+  [13, 2],
+  [-1, 10],
+  [14, 8],
+  [4, -4],
+  [10, -3],
+  [7, -6],
+  [-3, 6],
+]
+
+/** Twinkling magic sparkles around the sprite. Origin is the sprite's top-left. */
+export function buildSparkles(frame: number, count: number): Rect[] {
+  const out: Rect[] = []
+  for (let i = 0; i < count; i++) {
+    const phase = (frame + i * 3) % 6
+    if (phase > 3) continue
+    const [x, y] = SPARK_POS[i % SPARK_POS.length]
+    const c = i % 2 === 0 ? '#FFD43B' : '#FFF3BF'
+    out.push(r(x, y, 1, 1, c))
+    if (phase < 2) out.push(r(x - 1, y, 3, 1, c), r(x, y - 1, 1, 3, c))
+  }
+  return out
+}
+
+/** Parachute canopy and lines, drawn around the sprite (arms up). */
+const CANOPY: string[] = [9, 13, 17, 19]
+  .map((w, i) => {
+    const pad = ' '.repeat((19 - w) / 2)
+    let row = 'b'.repeat(w)
+    if (i === 1) row = 'b'.repeat(4) + 'c'.repeat(5) + 'b'.repeat(4)
+    if (i === 2) row = 'b'.repeat(3) + 'c'.repeat(11) + 'b'.repeat(3)
+    return pad + row + pad
+  })
+  .concat(['d'.repeat(19)])
+
+export function buildParachute(): Rect[] {
+  const out = grid(CANOPY, { b: '#3B5BDB', c: '#FDE8C8', d: '#1E3A8A' }, -3, -9)
+  // lines from the canopy edge and middle down to the shoulders and hands
+  const ends: [number, number][] = [
+    [-2, 1],
+    [3, 3],
+    [9, 8],
+    [14, 10],
+  ]
+  for (const [x0, x1] of ends) {
+    for (let k = 0; k < 8; k++) {
+      out.push(r(Math.round(x0 + ((x1 - x0) * k) / 7), -4 + k, 1, 1, EYE))
+    }
   }
   return out
 }
