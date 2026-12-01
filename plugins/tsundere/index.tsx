@@ -30,7 +30,7 @@ export default plugin<{ jsonStorage: Settings }>({
     default: { enabled: false, ...DEFAULT_OPTIONS },
   },
 
-  start({ cleanup, jsonStorage, logger }) {
+  start({ cleanup, jsonStorage }) {
     cleanup(
       getModules(withProps<MessageActions>('sendMessage'), module => {
         cleanup(
@@ -60,8 +60,6 @@ export default plugin<{ jsonStorage: Settings }>({
         )
       }),
     )
-
-    logger.log('Tsundere Mode loaded. Configure it in plugin settings.')
   },
 
   SettingsComponent,
