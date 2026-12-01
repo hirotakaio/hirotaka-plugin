@@ -3,6 +3,32 @@
   "name": "Hirotaka Plugins",
   "description": "Personal Valenced plugin repository.",
   "plugins": {
+    "com.hirotakammi.tsundere": {
+      "name": "Tsundere Mode",
+      "description": "Tsundere-style message rewriting with style toggles (stuttering, openings, asides, endings, special replies) and protected Discord formatting.",
+      "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
+      "contributors": [
+        "dxckie (https://github.com/dxckie-cell \"GitHub\")"
+      ],
+      "channels": {
+        "latest": "1.1.1"
+      },
+      "versions": {
+        "1.1.1": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
+          "sha256": "b89b562f7a5852d6912c56168aca7e1cc74a38207619d899fcf294b5c4a6e60c",
+          "size": 9835,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "hirotakammi.claude-widget": {
       "name": "Claude Widget",
       "description": "A tiny pixel Claude character that walks, climbs, types, listens to music, casts spells, investigates, chills and more on top of Discord. 168 styles. Draggable with physics.",
@@ -13,7 +39,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
-          "sha256": "a8cadc5a347f5c4cb46192b88c62409017f93f594a6c5da4b896c14c57cc0b39",
+          "sha256": "a1e442f3a3af454c6347b0987a49aea82fdb8d79d4205ab10bc973a187e44de9",
           "size": 8411,
           "dependencies": {
             "valenced.api": {
@@ -36,7 +62,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "f5648f18754f9a572528e56ef2d87776cd8c9292ede4c9a45774f66cadeef24d",
+          "sha256": "83f2ac79d808247f2ddb00265af81dee98257bdeaa1858e8d7568315909de748",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -62,7 +88,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "7dac7824735d8746b0ffc34c7a2c110df39a415e072b3129e60f17ddc6c60df2",
+          "sha256": "1b2a466ba80e5a810714c96786f377761cddd91ab78f8709075a1964bd196e93",
           "size": 2043,
           "dependencies": {
             "valenced.api": {
@@ -88,31 +114,8 @@
       "versions": {
         "1.1.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
-          "sha256": "470fc4d71ff1adfb81ca47a62f17d93dcd1b616749a0e75079fb341229564046",
+          "sha256": "69328dd018a5b841fc12969097c15d55a46268cd74a52401157539412cc61c58",
           "size": 1743,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        }
-      }
-    },
-    "hirotakammi.tsundere": {
-      "name": "Tsundere Mode",
-      "description": "Tsundere-style message rewriting with style toggles (stuttering, openings, asides, endings, special replies) and protected Discord formatting.",
-      "author": "dxckie, hirotakammi-dotcom",
-      "channels": {
-        "latest": "1.1.1"
-      },
-      "versions": {
-        "1.1.1": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "aa04adab19495491d7764bcc837be318f1b26d96b2db71a1acd385c69d7a7e4b",
-          "size": 9964,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
