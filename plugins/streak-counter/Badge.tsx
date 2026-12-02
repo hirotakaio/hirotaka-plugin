@@ -1,5 +1,6 @@
 import { React, ReactNative } from '@valenced/react'
 import type { BadgeStyle } from './config'
+import { Flame, Particle, Snowflake } from './Flame'
 import { lookFor } from './styles'
 import type { VisualStage } from './styles'
 
@@ -13,11 +14,11 @@ export interface BadgeProps {
   light: boolean
   cooling: boolean
   animate: boolean
-  /** Counter that flips every second while animations are running. */
+  /** Counter that flips every second while animations are running. Drives the critical warning only. */
   frame: number
 }
 
-/** Re-renders every `intervalMs` while `enabled`. Used for the two-frame animations only. */
+/** Re-renders every `intervalMs` while `enabled`. */
 export function useTicker(intervalMs: number, enabled: boolean): number {
   const [tick, setTick] = React.useState(0)
   React.useEffect(() => {
@@ -28,12 +29,12 @@ export function useTicker(intervalMs: number, enabled: boolean): number {
   return tick
 }
 
+const ICON = 15
+
 export function Badge(props: BadgeProps) {
   const { View, Text } = ReactNative
   const look = lookFor(props.style, props.stage, props.light, props.cooling)
-  const odd = props.animate && props.frame % 2 === 1
-  const scale = look.flameScale * (look.breathes && odd ? 1.14 : 1)
-  const dimmed = look.warns && odd
+  const dimmed = look.warns && props.animate && props.frame % 2 === 1
   const glow = look.glow
     ? { textShadowColor: look.glow, textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } }
     : null
@@ -59,21 +60,42 @@ export function Badge(props: BadgeProps) {
         opacity: dimmed ? 0.7 : 1,
       }}
     >
-      <Text
+      <View
         style={{
-          fontSize: 13,
+          width: ICON + 3,
+          height: ICON + 3,
+          alignItems: 'center',
+          justifyContent: 'flex-end',
           opacity: look.flameOpacity,
-          transform: [{ scale }],
-          ...(glow ?? {}),
+          transform: [{ scale: look.flameScale }],
         }}
       >
-        {look.flame}
-      </Text>
-      {look.frost || look.particles ? (
-        <Text style={{ fontSize: 9, marginLeft: 1, color: look.text, opacity: 0.8 }}>
-          {look.frost || look.particles}
-        </Text>
-      ) : null}
+        {look.glow ? (
+          <View
+            style={{
+              position: 'absolute',
+              width: ICON * 1.3,
+              height: ICON * 1.3,
+              borderRadius: ICON,
+              backgroundColor: look.glow,
+              opacity: 0.22,
+            }}
+          />
+        ) : null}
+        {look.kind === 'snow' ? (
+          <View style={{ flex: 1, justifyContent: 'center' }}>
+            <Snowflake size={ICON} color={look.colors.outer} animate={props.animate} />
+          </View>
+        ) : (
+          <Flame size={ICON} colors={look.colors} animate={props.animate} speed={look.speed} amp={look.amp} />
+        )}
+      </View>
+      {look.particles ? <Particle color={look.colors.mid} animate={props.animate} /> : null}
+      {Array.from({ length: look.frost }, (_, n) => (
+        <View key={n} style={{ marginLeft: 2 }}>
+          <Snowflake size={8} color={look.colors.inner} animate={props.animate} />
+        </View>
+      ))}
       {props.showCount ? (
         <Text style={{ marginLeft: 4, fontSize: 12, fontWeight: '700', color: look.text, ...(glow ?? {}) }}>
           {props.count}
