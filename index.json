@@ -126,29 +126,6 @@
           }
         }
       }
-    },
-    "hirotakammi.streak-counter": {
-      "name": "Streak Counter",
-      "description": "Daily message streaks and friend streaks as small badges, with five badge styles and a flame-to-frost cooling effect. Everything stays on your device.",
-      "author": "Hirotaka (https://github.com/hirotakaio \"GitHub\") (https://discord.com/users/958675374223532062 \"Discord\")",
-      "channels": {
-        "latest": "2.4.8"
-      },
-      "versions": {
-        "2.4.8": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.streak-counter@2.4.8.zip",
-          "sha256": "9ebf79548058cffb75ebadc153b7e657ad7e1706ec5ac930f5ef5c13ab3ddbe4",
-          "size": 8725,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        }
-      }
     }
   }
 }
