@@ -6,7 +6,7 @@
     "com.hirotakammi.tsundere": {
       "name": "Tsundere Mode",
       "description": "Tsundere-style message rewriting with style toggles (stuttering, openings, asides, endings, special replies) and protected Discord formatting.",
-      "author": "hirotakammi-dotcom (https://github.com/hirotakaio \"GitHub\")",
+      "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
       "contributors": [
         "dxckie (https://github.com/dxckie-cell \"GitHub\")"
       ],
@@ -15,8 +15,8 @@
       },
       "versions": {
         "1.1.1": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "22c9cf6171cea8270e51a291ff17b5c7485a9711921e2117565a9f98a7ef8cc6",
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
+          "sha256": "f47678f917bb807588a5ce2ecba24db78302b2f01d1025d9f2ab9210e9722971",
           "size": 9835,
           "dependencies": {
             "valenced.api": {
@@ -38,8 +38,8 @@
       },
       "versions": {
         "1.1.2": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
-          "sha256": "1df48fbc5f8abcf4221c40ac503b2c8f2bd216ba36dbc9fdc4899518556e583b",
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
+          "sha256": "2c70f835ee66e71c9ef54f288b36f237f2367dbcf07ac677b72bbb4afbac99b5",
           "size": 8411,
           "dependencies": {
             "valenced.api": {
@@ -61,8 +61,8 @@
       },
       "versions": {
         "1.0.1": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "99cd0d77ad226817252ce9b8907d2aaf781af38a3a6fe2b5a165422959d61a9d",
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
+          "sha256": "388e32317eae7e2a72951ec499db786ac874a6185c0231748d98b9971abb2ef4",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -87,8 +87,8 @@
       },
       "versions": {
         "1.0.5": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "c09a68f8f8e2d065b6d0d22b569de1cace19160e374cdaf735f76ed57530652a",
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
+          "sha256": "3dda99ca532d0f5eb70d55b9085b547df3690fd6f8394e0fef0896885bc5c34e",
           "size": 2043,
           "dependencies": {
             "valenced.api": {
@@ -113,8 +113,8 @@
       },
       "versions": {
         "1.1.0": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
-          "sha256": "f264fb1b443058ea75b2e2c8b350b6106080a2e48126235e433f64a189329618",
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
+          "sha256": "ceb07a3ef8954766c0475bab693cdade4527bd73193d2b338be42508bf4cd46e",
           "size": 1743,
           "dependencies": {
             "valenced.api": {
