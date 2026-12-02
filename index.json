@@ -16,7 +16,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "598ffa6081c5bad7aa551a4e28d0e36b69cd480c05bc7eee6054b925f4a07bff",
+          "sha256": "22c9cf6171cea8270e51a291ff17b5c7485a9711921e2117565a9f98a7ef8cc6",
           "size": 9835,
           "dependencies": {
             "valenced.api": {
@@ -39,7 +39,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
-          "sha256": "a4b49587a84279648d23e134b101d178572fe89191c7d9cf9e19a9321dca8f5b",
+          "sha256": "1df48fbc5f8abcf4221c40ac503b2c8f2bd216ba36dbc9fdc4899518556e583b",
           "size": 8411,
           "dependencies": {
             "valenced.api": {
@@ -62,7 +62,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "c568540c0516586bc0c76d4ca6c45a7aef513aa3ec98aee699f626dfb4c9121c",
+          "sha256": "99cd0d77ad226817252ce9b8907d2aaf781af38a3a6fe2b5a165422959d61a9d",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -88,7 +88,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "64f91487f6f3ef17c9d9e537bdc5201312fde60e9f1ec9656db94f4925870a1c",
+          "sha256": "c09a68f8f8e2d065b6d0d22b569de1cace19160e374cdaf735f76ed57530652a",
           "size": 2043,
           "dependencies": {
             "valenced.api": {
@@ -114,7 +114,7 @@
       "versions": {
         "1.1.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
-          "sha256": "9c7830cec78db80f53c346682aa178e9a8ab8090c7c869b1315734c2fc51dc63",
+          "sha256": "f264fb1b443058ea75b2e2c8b350b6106080a2e48126235e433f64a189329618",
           "size": 1743,
           "dependencies": {
             "valenced.api": {
@@ -132,13 +132,13 @@
       "description": "Daily message streaks and friend streaks as small badges, with five badge styles and a flame-to-frost cooling effect. Everything stays on your device.",
       "author": "Hirotaka (https://github.com/hirotakammi-dotcom \"GitHub\") (https://discord.com/users/958675374223532062 \"Discord\")",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "2.4.8"
       },
       "versions": {
-        "1.0.0": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.streak-counter@1.0.0.zip",
-          "sha256": "bb77d5dae28138790aa58768f9f78bc07cd2654b95e2e7ea2e62cfdd14fdb257",
-          "size": 8726,
+        "2.4.8": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.streak-counter@2.4.8.zip",
+          "sha256": "9ebf79548058cffb75ebadc153b7e657ad7e1706ec5ac930f5ef5c13ab3ddbe4",
+          "size": 8725,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
