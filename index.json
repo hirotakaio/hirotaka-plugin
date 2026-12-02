@@ -16,7 +16,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "202184d39e1f97ad5cda3b276d1f853a59f7ba29ab1352aac9bd10f4438bbd8e",
+          "sha256": "158a9f8b8d30758a98af82b9db4c7f7ad4e844ac082d9860add5f864630055bc",
           "size": 9835,
           "dependencies": {
             "valenced.api": {
@@ -39,7 +39,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
-          "sha256": "856aec4da51a5f336fa325262566f5da3aca81cd946c82a7c1dfbe3a61e1c2c8",
+          "sha256": "069f9f259f94147edd1aaea18df7bfe74cb867b0e2e154fa7ed932f04b451abc",
           "size": 8411,
           "dependencies": {
             "valenced.api": {
@@ -62,7 +62,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "b6129fa1128bde61d2f47dfd96a53cf5b6df40d206de9590b5b41b7cfcf485c5",
+          "sha256": "9b03a5cd13ef728da1c94915354d6a694c49db57cde60b2647e0fd5488126f95",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -88,7 +88,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "128fa40b0e989941b1e4d3865d185c9f13dfd429ec7c4c8cd7687fe0b86b2aaf",
+          "sha256": "2bf08c99e18cc9322c919ccf898629c496cc2ea9a45f7cc62014b62c2bd219e4",
           "size": 2043,
           "dependencies": {
             "valenced.api": {
@@ -114,7 +114,7 @@
       "versions": {
         "1.1.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
-          "sha256": "e3adbf1cdf6cbf1e1d8ffb2d3ae110fbd1e1bd6d56eab611ba8d6a984c659337",
+          "sha256": "1f9bc1a7f7c2c37ce5e9d052d70f5b413fbe674a634c47dbba4285d2c34ba7ee",
           "size": 1743,
           "dependencies": {
             "valenced.api": {
@@ -137,8 +137,8 @@
       "versions": {
         "1.0.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.streak-counter@1.0.0.zip",
-          "sha256": "dea88c30816c0b684f2670275af3d86aa658316f79c2627144cec692ef83114f",
-          "size": 7783,
+          "sha256": "e95c9326101cf4eaecb4d82c8eeff25376963f23b2927a7829de64c914f7a356",
+          "size": 8631,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
