@@ -25,6 +25,7 @@ import {
   buildZ,
 } from './sprites'
 import type { Pose, Rect } from './sprites'
+import { buildLabel, statusText } from './status'
 
 interface Storage {
   use(): WidgetSettings
@@ -296,6 +297,14 @@ function renderCharacter(
   const casting = onFloor && s.mode === 'surface' && s.behavior === 'magic'
   const wizard = accessory === 12 && s.mode !== 'drag'
 
+  // Status label: drawn at a fixed, smaller scale and kept inside the screen.
+  const label = settings.showStatus ? buildLabel(statusText(s, onFloor)) : null
+  const lu = Math.max(2, Math.round(u / 2))
+  const labelW = label ? label.width * lu : 0
+  const labelH = label ? label.height * lu : 0
+  const labelLeft = Math.max(4, Math.min(w - labelW - 4, Math.round(pl.cx - labelW / 2)))
+  const labelTop = Math.max(4, top - labelH - 2 * u)
+
   return (
     <>
       <RCTView
@@ -359,6 +368,14 @@ function renderCharacter(
           style={{ position: 'absolute', left, top: top - 2 * u, width: 1, height: 1 }}
         >
           <Pixels rects={buildStars(s.frame)} u={u} />
+        </RCTView>
+      ) : null}
+      {label ? (
+        <RCTView
+          pointerEvents="none"
+          style={{ position: 'absolute', left: labelLeft, top: labelTop, width: 1, height: 1 }}
+        >
+          <Pixels rects={label.rects} u={lu} />
         </RCTView>
       ) : null}
     </>

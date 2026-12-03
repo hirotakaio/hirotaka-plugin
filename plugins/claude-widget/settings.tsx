@@ -101,6 +101,12 @@ export default function SettingsComponent({
             value={settings.climb}
             onValueChange={(value: boolean) => update({ climb: value })}
           />
+          <TableSwitchRow
+            label="Show status"
+            subLabel="Show a small label above it saying what it is doing, like Reading, Typing or Napping. Touches pass through the label."
+            value={settings.showStatus}
+            onValueChange={(value: boolean) => update({ showStatus: value })}
+          />
         </TableRowGroup>
 
         <TableRowGroup title="Interaction">

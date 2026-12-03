@@ -14,6 +14,8 @@ export interface WidgetSettings {
   climb: boolean
   /** Let the character be picked up, thrown and dropped with a finger. */
   draggable: boolean
+  /** Show a small label above the character saying what it is doing. */
+  showStatus: boolean
 }
 
 export const DEFAULT_SETTINGS: WidgetSettings = {
@@ -25,6 +27,7 @@ export const DEFAULT_SETTINGS: WidgetSettings = {
   activity: 1,
   climb: true,
   draggable: true,
+  showStatus: true,
 }
 
 export const COLORS = [
@@ -99,6 +102,7 @@ export function sanitize(raw?: Partial<WidgetSettings> | null): WidgetSettings {
     activity: index(s.activity, ACTIVITIES.length, 1),
     climb: Boolean(s.climb),
     draggable: Boolean(s.draggable),
+    showStatus: Boolean(s.showStatus),
   }
 }
 
