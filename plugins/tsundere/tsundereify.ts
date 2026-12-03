@@ -1,5 +1,5 @@
 // The phrase lists and transformation rules are adapted from Tsundere Mode by
-// hirotakammi-dotcom (https://github.com/hirotakammi-dotcom), with additional
+// Hirotaka (https://github.com/hirotakaio), with additional
 // variations and protected-content handling from Tsundereify by dxckie
 // (https://github.com/dxckie-cell).
 
