@@ -33,15 +33,7 @@ export default function SettingsComponent({
             />
           </TableRowGroup>
         ) : (
-          <TableRowGroup title="Keyboard">
-            <TableSwitchRow
-              label="Animated keyboard"
-              subLabel="This Discord experiment is available on Android only."
-              value={false}
-              disabled
-              onValueChange={() => {}}
-            />
-          </TableRowGroup>
+          <></>
         )}
       </Stack>
     </Page>
