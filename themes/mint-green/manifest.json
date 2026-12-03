@@ -3,7 +3,7 @@
   "id": "hirotakammi.mint-green",
   "name": "Mint Green",
   "description": "An original mint-green Discord theme with coordinated dark and light color palettes.",
-  "author": "Hirotaka (https://github.com/hirotakaio "GitHub")",
+  "author": "Hirotaka (https://github.com/hirotakaio)",
   "version": "1.0.5",
   "dependencies": {
     "valenced.api": {
