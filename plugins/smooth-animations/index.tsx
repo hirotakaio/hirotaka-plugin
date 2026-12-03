@@ -1,38 +1,37 @@
 import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
-import { before } from '@valenced/patcher'
-import { DEFAULT_SETTINGS, MAX_DURATION_MS } from './config'
+import { Platform } from 'react-native'
+import { DEFAULT_SETTINGS } from './config'
 import type { SmoothSettings } from './config'
 import SettingsComponent from './settings'
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Fn = (...args: any[]) => any
+const ANIMATED_KEYBOARD_EXPERIMENT = '2025-08-animated-keyboard-android'
 
-interface AnimatedApi {
-  timing: Fn
-}
-
-interface HasAnimated {
-  Animated?: AnimatedApi
-}
-
-interface Reanimated {
-  withTiming: Fn
+interface ExperimentModule {
+  overrideBucket(
+    bucket: string,
+    experiment: string,
+    override: number | null,
+  ): void
 }
 
 /**
- * Preserve every original timing option and only cap unusually long durations.
- * Invalid or unsupported configurations are returned untouched.
+ * Apply Discord's Android animated-keyboard experiment.
+ *
+ * This intentionally does not patch React Native Animated or Reanimated
+ * globally. Those functions are shared by Discord's entire interface.
  */
-function smoothTiming(config: unknown): unknown {
-  if (!config || typeof config !== 'object') return config
-
-  const duration = (config as { duration?: unknown }).duration
-  if (typeof duration !== 'number' || !Number.isFinite(duration) || duration <= MAX_DURATION_MS) {
-    return config
-  }
-
-  return { ...(config as object), duration: MAX_DURATION_MS }
+function setAnimatedKeyboard(enabled: boolean) {
+  return getModules(
+    withProps<ExperimentModule>('overrideBucket'),
+    module => {
+      module.overrideBucket(
+        'apex',
+        ANIMATED_KEYBOARD_EXPERIMENT,
+        enabled ? 1 : null,
+      )
+    },
+  )
 }
 
 export default plugin<{ jsonStorage: SmoothSettings }>({
@@ -42,61 +41,36 @@ export default plugin<{ jsonStorage: SmoothSettings }>({
   },
 
   start({ cleanup, jsonStorage, logger }) {
-    const isEnabled = (key: Exclude<keyof SmoothSettings, 'enabled'>) => {
-      const settings = { ...DEFAULT_SETTINGS, ...jsonStorage.cache }
-      return settings.enabled && settings[key] === true
+    if (Platform.OS !== 'android') {
+      logger.log('Animated keyboard support is only available on Android.')
+      return
     }
 
-    const patched = new WeakSet<object>()
-    const patchOnce = (target: object, run: () => void) => {
-      if (patched.has(target)) return
-      patched.add(target)
-      run()
+    const applySetting = (enabled: boolean) => {
+      cleanup(setAnimatedKeyboard(enabled))
     }
 
-    // React Native Animated.timing. The original easing, callbacks and driver
-    // options remain unchanged; only long durations are capped.
+    applySetting(
+      jsonStorage.cache?.animatedKeyboard ?? DEFAULT_SETTINGS.animatedKeyboard,
+    )
+
     cleanup(
-      getModules(withProps<HasAnimated>('Animated'), module => {
-        const animated = module.Animated
-        if (!animated || typeof animated.timing !== 'function') return
-
-        patchOnce(animated, () => {
-          cleanup(
-            before(animated, 'timing', args => {
-              try {
-                if (!isEnabled('fasterAnimations')) return args
-                return [args[0], smoothTiming(args[1]), ...args.slice(2)]
-              } catch {
-                return args
-              }
-            }),
-          )
-        })
+      jsonStorage.subscribe(update => {
+        if (typeof update.animatedKeyboard === 'boolean') {
+          applySetting(update.animatedKeyboard)
+        }
       }),
     )
 
-    // Reanimated is optional and disabled by default for compatibility.
-    cleanup(
-      getModules(withProps<Reanimated>('withTiming'), module => {
-        if (typeof module.withTiming !== 'function') return
-
-        patchOnce(module, () => {
-          cleanup(
-            before(module, 'withTiming', args => {
-              try {
-                if (!isEnabled('fasterMotion')) return args
-                return [args[0], smoothTiming(args[1]), ...args.slice(2)]
-              } catch {
-                return args
-              }
-            }),
-          )
-        })
-      }),
+    logger.log(
+      'Smooth Animations loaded. Android keyboard animation experiment is configured; a Discord restart may be required.',
     )
+  },
 
-    logger.log('Smooth Animations loaded. Configure motion options in plugin settings.')
+  stop() {
+    if (Platform.OS === 'android') {
+      setAnimatedKeyboard(false)
+    }
   },
 
   SettingsComponent,
