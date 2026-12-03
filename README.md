@@ -6,7 +6,7 @@ A personal collection of Valenced plugins and themes.
 
 Add this repository in Valenced's plugin repository settings:
 
-https://hirotakammi-dotcom.github.io/hirotaka-plugin/index.json
+https://hirotakaio.github.io/hirotaka-plugin/index.json
 
 Then browse and install the plugin or theme you want.
 
@@ -14,9 +14,10 @@ Then browse and install the plugin or theme you want.
 
 | Plugin | ID | Authors | What it does |
 |---|---|---|---|
-| Tsundere Mode | `hirotakammi.tsundere` | dxckie, hirotakammi-dotcom | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
-| Smooth Discord | `hirotakammi.smooth-discord` | hirotakammi-dotcom | Makes Discord feel smoother by shortening long animations, skipping layout animations, and adding a manual memory cleanup button. Every option can be toggled in settings. |
-| Claude Widget  | `hirotakammi.claude-widget`  | hirotakammi-dotcom | A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles (12 colors x 14 accessories). Drag and throw it with real physics. |
+| Tsundere Mode | `hirotakammi.tsundere` | dxckie, hirotakaio | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
+| Smooth Discord | `hirotakammi.smooth-discord` | hirotakaio | Makes Discord feel smoother by shortening long animations, skipping layout animations, and adding a manual memory cleanup button. Every option can be toggled in settings. |
+| Claude Widget  | `hirotakammi.claude-widget`  | hirotakaio | A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles (12 colors x 14 accessories). Drag and throw it with real physics. |
+| Remove Embed | `com.hirotakammi.remove-embed` | hirotakaio | Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept. |
 
 ## Themes
 
@@ -24,6 +25,13 @@ Then browse and install the plugin or theme you want.
 |---|---|---|
 | Minecraft Fonts | `hirotakammi.minecraft-fonts` | Replaces Discord's standard sans-serif font families with a compact pixel-style font inspired by Minecraft's classic UI. |
 | Mint Green | `hirotakammi.mint-green` | Soft mint surfaces, gentle green accents, and readable contrast in all four Discord base themes. |
+
+### Remove Embed options
+
+- **Remove embeds**: wraps links in your outgoing messages in `<...>` so Discord shows no embed preview. Only affects messages you send.
+- **Keep GIFs**: leaves Tenor, Giphy and `.gif` links alone so GIFs still play. On by default.
+
+Links inside code and links that are already wrapped are never changed.
 
 ### Smooth Discord options
 
