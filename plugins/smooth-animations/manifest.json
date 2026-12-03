@@ -3,7 +3,7 @@
   "id": "hirotakammi.smooth-discord",
   "name": "Smooth Animations",
   "description": "Caps unusually long supported animation timings while preserving the original easing, callbacks, and transition behavior.",
-  "author": "Hirotaka (https://github.com/hirotakaio "GitHub")",
+  "author": "Hirotaka (https://github.com/hirotakaio)",
   "version": "2.1.0",
   "dependencies": {
     "valenced.api": {
