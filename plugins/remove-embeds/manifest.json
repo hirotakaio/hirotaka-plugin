@@ -3,7 +3,7 @@
   "id": "com.hirotakammi.remove-embed",
   "name": "Remove Embed",
   "description": "Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept.",
-  "author": "Hirotaka (https://github.com/hirotakaio "GitHub")",
+  "author": "Hirotaka (https://github.com/hirotakaio)",
   "version": "1.0.1",
   "dependencies": {
     "valenced.api": {
