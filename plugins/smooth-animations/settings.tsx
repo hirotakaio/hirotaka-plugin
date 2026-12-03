@@ -1,5 +1,6 @@
 import Page from '@valenced/components/Page'
 import { Design } from '@valenced/discord/design'
+import { ReactNative } from '@valenced/react'
 import type { PluginSettingsComponent } from '@valenced/plugins/types'
 import type { ComponentProps } from 'react'
 import { DEFAULT_SETTINGS } from './config'
@@ -10,39 +11,30 @@ type SettingComponentProps = ComponentProps<
 >
 
 const { Stack, TableRowGroup, TableSwitchRow } = Design
+const { Platform } = ReactNative
 
 export default function SettingsComponent({
   api: { jsonStorage: storage },
 }: SettingComponentProps) {
   const settings = { ...DEFAULT_SETTINGS, ...storage.use() }
-  const toggle = (key: keyof SmoothSettings) => (value: boolean) =>
-    storage.set({ ...settings, [key]: value })
 
   return (
     <Page>
       <Stack spacing={24}>
-        <TableRowGroup title="General">
-          <TableSwitchRow
-            label="Enable Smooth Animations"
-            subLabel="Turn supported animation adjustments on or off."
-            value={settings.enabled}
-            onValueChange={toggle('enabled')}
-          />
-        </TableRowGroup>
-        <TableRowGroup title="Motion">
-          <TableSwitchRow
-            label="Standard animations"
-            subLabel="Gently cap unusually long React Native animations without removing transitions."
-            value={settings.fasterAnimations}
-            onValueChange={toggle('fasterAnimations')}
-          />
-          <TableSwitchRow
-            label="Reanimated transitions (experimental)"
-            subLabel="Apply the same timing adjustment to supported Reanimated transitions. Off by default."
-            value={settings.fasterMotion}
-            onValueChange={toggle('fasterMotion')}
-          />
-        </TableRowGroup>
+        {Platform.OS === 'android' ? (
+          <TableRowGroup title="Keyboard">
+            <TableSwitchRow
+              label="Animated keyboard"
+              subLabel="Enables Discord's Android keyboard slide animation. A restart may be required."
+              value={settings.animatedKeyboard}
+              onValueChange={animatedKeyboard =>
+                storage.set({ ...settings, animatedKeyboard })
+              }
+            />
+          </TableRowGroup>
+        ) : (
+          <></>
+        )}
       </Stack>
     </Page>
   )
