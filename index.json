@@ -6,15 +6,15 @@
     "com.hirotakammi.remove-embed": {
       "name": "Remove Embed",
       "description": "Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept.",
-      "author": "Hirotaka <958675374223532062> (https://github.com/hirotakaio \"GitHub\")",
+      "author": "Hirotaka (https://github.com/hirotakaio)",
       "channels": {
         "latest": "1.0.1"
       },
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.remove-embed@1.0.1.zip",
-          "sha256": "52a43ce4ad536f66405413c9201ba249ca45bbafb6fd75b4f53b2c8ecbbaf101",
-          "size": 1705,
+          "sha256": "c83b5029a5ed2485632e93335839c3ff168dfea0d8486f0dd25dc3c7c9f16dd7",
+          "size": 1673,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -29,7 +29,7 @@
     "com.hirotakammi.tsundere": {
       "name": "Tsundere Mode",
       "description": "Tsundere-style message rewriting with style toggles (stuttering, openings, asides, endings, special replies) and protected Discord formatting.",
-      "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
+      "author": "Hirotaka (https://github.com/hirotakaio)",
       "contributors": [
         "dxckie (https://github.com/dxckie-cell \"GitHub\")"
       ],
@@ -39,8 +39,8 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "ffc2a13154d0f2f320961b273d43b176fd4783838f2f68402d5286f2cb4e96b1",
-          "size": 9835,
+          "sha256": "8dc6bd59e34063d924ce548d3aec9eb1d8ebe02c67687de324d128c26d09fbe8",
+          "size": 9832,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -55,15 +55,15 @@
     "hirotakammi.claude-widget": {
       "name": "Claude Widget",
       "description": "A tiny pixel Claude character that walks, climbs, types, listens to music, casts spells, investigates, chills and more on top of Discord. 168 styles. Draggable with physics.",
-      "author": "hirotakammi-dotcom",
+      "author": "Hirotaka (https://github.com/hirotakaio)",
       "channels": {
         "latest": "1.1.2"
       },
       "versions": {
         "1.1.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
-          "sha256": "7177eef7cde14c0a46534d9c70528869bdc6b3a0d3de9a7c3a392e7fc1425c91",
-          "size": 8411,
+          "sha256": "bfdc3b71a157ec4b08f2bbfe3ecc90315297e58df275e71017dc5fb4b633bc40",
+          "size": 8432,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -78,15 +78,15 @@
     "hirotakammi.minecraft-fonts": {
       "name": "Minecraft Fonts",
       "description": "A pixel-style font pack for Discord inspired by classic Minecraft UI typography. Uses Silkscreen, an open-licensed pixel font.",
-      "author": "hirotakammi-dotcom",
+      "author": "Hirotaka (https://github.com/hirotakaio)",
       "channels": {
         "latest": "1.0.1"
       },
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "f4aeef28d2e60beb404a9cfd62fe6ddb290feb28af676702674931d8ee150f8c",
-          "size": 25803,
+          "sha256": "de7436dfbd411b8932ba879a27a2a7515691b8a09a1cbb0e7cd64b2c8d15d070",
+          "size": 25823,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -104,15 +104,15 @@
     "hirotakammi.mint-green": {
       "name": "Mint Green",
       "description": "An original mint-green Discord theme with coordinated dark and light color palettes.",
-      "author": "hirotakammi-dotcom",
+      "author": "Hirotaka (https://github.com/hirotakaio)",
       "channels": {
         "latest": "1.0.5"
       },
       "versions": {
         "1.0.5": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "6623f42ed4fc8861619c9bc9da04a020688136c735e191c0710dbddaf0211e14",
-          "size": 2043,
+          "sha256": "aaa8c6f44a01e2ade9731cb79cc28702fdbf3ac9dc68a34ad22235ff25ae11d9",
+          "size": 2060,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -129,16 +129,16 @@
     },
     "hirotakammi.smooth-discord": {
       "name": "Smooth Animations",
-      "description": "Refines supported Discord interface motion with consistent animation timing while preserving layout transitions.",
-      "author": "hirotakammi-dotcom",
+      "description": "Caps unusually long supported animation timings while preserving the original easing, callbacks, and transition behavior.",
+      "author": "Hirotaka (https://github.com/hirotakaio)",
       "channels": {
-        "latest": "2.0.0"
+        "latest": "2.1.0"
       },
       "versions": {
-        "2.0.0": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@2.0.0.zip",
-          "sha256": "db61630615aa56f66150e1f1520343f79853379b387679ee8fdb595ee84692de",
-          "size": 1537,
+        "2.1.0": {
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@2.1.0.zip",
+          "sha256": "03fcaa65190b66c930fed30f0dc9d8934e2dc3185dd0680a64e2ef4ac56d4b74",
+          "size": 1565,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
