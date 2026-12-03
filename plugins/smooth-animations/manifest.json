@@ -2,9 +2,9 @@
   "format": 1,
   "id": "hirotakammi.smooth-discord",
   "name": "Smooth Animations",
-  "description": "Refines supported Discord interface motion with consistent animation timing while preserving layout transitions.",
-  "author": "hirotakammi-dotcom",
-  "version": "2.0.0",
+  "description": "Improves supported Discord interface motion and navigation transitions while preserving native animation behavior.",
+  "author": "Hirotaka (https://github.com/hirotakaio "GitHub")",
+  "version": "2.1.0",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
