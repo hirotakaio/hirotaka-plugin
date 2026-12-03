@@ -15,7 +15,6 @@ Then browse and install the plugin or theme you want.
 | Plugin | ID | Authors | What it does |
 |---|---|---|---|
 | Tsundere Mode | `com.hirotakammi.tsundere` | Hirotaka, dxckie | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
-| Smooth Animations | `hirotakammi.smooth-discord` | Hirotaka | Enables Discord's supported Android keyboard slide animation without globally overriding shared UI animation functions. Version 2.2.0. |
 | Claude Widget | `hirotakammi.claude-widget` | Hirotaka | A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles. Drag and throw it with real physics. |
 | Remove Embed | `com.hirotakammi.remove-embed` | Hirotaka | Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept. |
 
@@ -34,14 +33,6 @@ The older plugin IDs are intentionally retained so existing installations can re
 - **Keep GIFs**: leaves Tenor, Giphy and `.gif` links alone so GIFs still play. On by default.
 
 Links inside code and links that are already wrapped are never changed.
-
-### Smooth Animations — Android keyboard
-
-Version 2.2.0 exposes Discord's Android animated-keyboard experiment as a setting. Enable **Animated keyboard** in the plugin settings; Discord may need to be restarted before the change takes effect.
-
-This version does not globally patch React Native `Animated.timing` or Reanimated `withTiming`. Those APIs are shared across Discord's interface, and changing them globally can affect unrelated screens or add work to transitions.
-
-The keyboard option does not change server/channel navigation animations or fix freezes caused by Discord rendering, device load, network activity, or other plugins. Valenced's public plugin API does not currently provide a supported, stable hook for replacing those navigation transitions. The plugin leaves them untouched rather than guessing at internal modules.
 
 ### Claude Widget options
 
