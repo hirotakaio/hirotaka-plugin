@@ -13,7 +13,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.remove-embed@1.0.1.zip",
-          "sha256": "e92146b60c7a8df6d844318e9e5771402cb31cedb4766b8b8c0bd666b1c526b2",
+          "sha256": "30c8b6a621588e102f5363d9e208fdaa06ec07decdacca38a5ef6e848288b334",
           "size": 1673,
           "dependencies": {
             "valenced.api": {
@@ -39,7 +39,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "507035e821831eaf7dea7cd6464a7a048c7729a5c205847a4b48f9c7b4dec4b9",
+          "sha256": "9b0bc1b72b2d19a5a264c27cfe0de76aa5f858e1df33fad1c280811f9679334b",
           "size": 9832,
           "dependencies": {
             "valenced.api": {
@@ -62,7 +62,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
-          "sha256": "02757e3bf51b54bf0c9e56a51e1e74bab7996616341961b88397faf42053d3d3",
+          "sha256": "132e364f3bcfdff10ffa6549f0260eb3093b03d7bc715bf39e10795aa39ddce9",
           "size": 8432,
           "dependencies": {
             "valenced.api": {
@@ -85,7 +85,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "a5ae4a7971db6cd5db04446128a8ea6ad7802b3b2cc42971d92ac621949bd391",
+          "sha256": "ec2250df15d69e37c64b98ee4c9347f60ce2ea56dd4a7e40d2611c000ef663bd",
           "size": 25823,
           "dependencies": {
             "valenced.api": {
@@ -111,7 +111,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "d20f005d2ad95cd8c620fc5aba6a84f09b59dbf46ff801a3b1c3e20f03bce918",
+          "sha256": "fca5559ec715d745eea6d855552443a47c562fc4018c5bd177322a8c9941fef7",
           "size": 2060,
           "dependencies": {
             "valenced.api": {
@@ -121,29 +121,6 @@
               "version": "*"
             },
             "valenced.api.themes": {
-              "version": "*"
-            }
-          }
-        }
-      }
-    },
-    "hirotakammi.smooth-discord": {
-      "name": "Smooth Animations",
-      "description": "Enables Discord's supported Android keyboard slide animation without globally overriding shared UI animation functions.",
-      "author": "Hirotaka (https://github.com/hirotakaio)",
-      "channels": {
-        "latest": "2.2.0"
-      },
-      "versions": {
-        "2.2.0": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@2.2.0.zip",
-          "sha256": "0797fa2a94f0bdcee4831ca583968fea358e4e7244f076e6b24710da70c24479",
-          "size": 1331,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
               "version": "*"
             }
           }
