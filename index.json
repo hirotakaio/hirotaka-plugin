@@ -12,8 +12,8 @@
       },
       "versions": {
         "1.0.1": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/com.hirotakammi.remove-embed@1.0.1.zip",
-          "sha256": "083df56958ce30f1b6904fb54d894127895f4ffc4254a84dd6b4a68b1659766b",
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.remove-embed@1.0.1.zip",
+          "sha256": "48c6fc911add3785b2a680136780eec06cf905ff00a488bb196bedbf934963eb",
           "size": 1705,
           "dependencies": {
             "valenced.api": {
@@ -38,8 +38,8 @@
       },
       "versions": {
         "1.1.1": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "5b7630a2999423b8605cf462e29d0c5bcf94744d2a775480f9916fbd60c3bc9b",
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
+          "sha256": "a920dd869e6d769d9c77bf405c50d4acbe3b72bce42dc92e56d3c40f4df4783c",
           "size": 9835,
           "dependencies": {
             "valenced.api": {
@@ -61,8 +61,8 @@
       },
       "versions": {
         "1.1.2": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
-          "sha256": "cf473baf0bd2f42a623ac2b20f3aabee998fbd199ccf5726a5771e1f7e6f2711",
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
+          "sha256": "925708d537e994fdcb57f3e72e68549654677acd3fef1730bca9d6d8b4e9e554",
           "size": 8411,
           "dependencies": {
             "valenced.api": {
@@ -84,8 +84,8 @@
       },
       "versions": {
         "1.0.1": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "1049d2d3665da7597302a31dcc4ee6e96126760358c1bf21646cc34e21027c3f",
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
+          "sha256": "61c05d2b14cd38b6c7be4adba31e830636f40d91c34bd515ffa6e444bec27d5c",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -110,8 +110,8 @@
       },
       "versions": {
         "1.0.5": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "bbb1aadc527a88aed98657b0e02e50ef5292070c0480997dca160ef45f8d9f11",
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
+          "sha256": "f681e5dd0dab284852eae2a910e9a074cd849aa3d01c4f7834a6b6c33c05d235",
           "size": 2043,
           "dependencies": {
             "valenced.api": {
@@ -136,8 +136,8 @@
       },
       "versions": {
         "1.1.0": {
-          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
-          "sha256": "6c89eb9107175478e639cbda06cb38701ccfb02087fa5ef14ef2a8aaa9101763",
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
+          "sha256": "14135ac761680086a126fae8cef24316913bd7f41d8c99608ef34c5a6b297b44",
           "size": 1743,
           "dependencies": {
             "valenced.api": {
