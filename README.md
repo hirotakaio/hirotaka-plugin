@@ -15,7 +15,7 @@ Then browse and install the plugin or theme you want.
 | Plugin | ID | Authors | What it does |
 |---|---|---|---|
 | Tsundere Mode | `hirotakammi.tsundere` | dxckie, hirotakaio | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
-| Smooth Discord | `hirotakammi.smooth-discord` | hirotakaio | Makes Discord feel smoother by shortening long animations, skipping layout animations, and adding a manual memory cleanup button. Every option can be toggled in settings. |
+| Smooth Animations | `hirotakammi.smooth-discord` | hirotakaio | Refines supported Discord motion by gently capping unusually long animation timings while preserving transitions. Version 2.0.0. |
 | Claude Widget  | `hirotakammi.claude-widget`  | hirotakaio | A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles (12 colors x 14 accessories). Drag and throw it with real physics. |
 | Remove Embed | `com.hirotakammi.remove-embed` | hirotakaio | Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept. |
 
@@ -33,17 +33,17 @@ Then browse and install the plugin or theme you want.
 
 Links inside code and links that are already wrapped are never changed.
 
-### Smooth Discord options
+### Smooth Animations options
 
-- **Faster animations**: shortens long standard animations to 120 ms or less. Short ones are left alone, and nothing is ever made instant.
-- **Faster motion (experimental)**: the same for Reanimated animations. Off by default.
-- **No layout animations**: stops lists and views from sliding around when content changes.
-- **Clean memory now**: frees unused memory once. Only works if your Discord build supports it.
+- **Enable Smooth Animations**: turns supported timing adjustments on or off.
+- **Standard animations**: caps unusually long React Native animation durations at 180 ms while preserving the original easing, callbacks, and other options.
+- **Reanimated transitions**: optional experimental timing adjustment for supported Reanimated animations. Off by default.
 
-If anything feels wrong, switch the options off one at a time or turn the plugin off.
+The plugin does not disable layout transitions or force animations to zero duration. It only changes timing configurations it can safely recognize. Android's system keyboard animation is controlled by the operating system, so the plugin cannot replace or directly control it; app-side keyboard/composer transitions depend on Discord's implementation and may not be exposed to plugins.
+
+If an animation behaves unexpectedly, disable the relevant option or turn the plugin off.
 
 ### Claude Widget options
-
 - **Style**: 12 colors and 10 accessories (beanie, crown, headphones, glasses, bow, sprout, antenna, party hat, cat ears) make 120 styles. You can also roll a random style, or get a new one on every launch.
 - **Behaviors**: walking, crawling, climbing the screen edges, walking upside down on the top, sleeping, reading, thinking, jumping, waving and dancing.
 - **Size and activity**: Small, Medium or Large; Calm, Normal or Energetic.
