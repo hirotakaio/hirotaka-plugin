@@ -3,6 +3,8 @@ name: Build and Publish Valenced Plugins and Themes
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +15,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate-pull-request:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build plugin bundles
+        run: bun run build
+
+      - name: Build theme bundles
+        run: bun run build --plugins-dir themes
+
   build-and-publish:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
