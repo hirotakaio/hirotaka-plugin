@@ -2,9 +2,9 @@
   "format": 1,
   "id": "hirotakammi.smooth-discord",
   "name": "Smooth Animations",
-  "description": "Caps unusually long supported animation timings while preserving the original easing, callbacks, and transition behavior.",
+  "description": "Navigation-safe release: avoids global animation overrides that can interfere with Discord's shared UI transitions.",
   "author": "Hirotaka (https://github.com/hirotakaio)",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
