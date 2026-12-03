@@ -15,7 +15,7 @@ Then browse and install the plugin or theme you want.
 | Plugin | ID | Authors | What it does |
 |---|---|---|---|
 | Tsundere Mode | `com.hirotakammi.tsundere` | Hirotaka, dxckie | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
-| Smooth Animations | `hirotakammi.smooth-discord` | Hirotaka | Refines supported Discord motion by gently capping unusually long animation timings while preserving transitions. Version 2.1.0. |
+| Smooth Animations | `hirotakammi.smooth-discord` | Hirotaka | Navigation-safe release that leaves Discord's native animation pipeline untouched instead of globally overriding every animation. Version 2.2.0. |
 | Claude Widget | `hirotakammi.claude-widget` | Hirotaka | A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles. Drag and throw it with real physics. |
 | Remove Embed | `com.hirotakammi.remove-embed` | Hirotaka | Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept. |
 
@@ -35,15 +35,13 @@ The older plugin IDs are intentionally retained so existing installations can re
 
 Links inside code and links that are already wrapped are never changed.
 
-### Smooth Animations options
+### Smooth Animations — navigation-safe mode
 
-- **Enable Smooth Animations**: turns supported timing adjustments on or off.
-- **Standard animations**: caps unusually long React Native animation durations at 180 ms while preserving the original easing, callbacks, and other options.
-- **Reanimated transitions**: optional experimental timing adjustment for supported Reanimated animations. Off by default.
+Version 2.2.0 deliberately does not patch React Native `Animated.timing` or Reanimated `withTiming` globally. Those functions are shared across Discord's interface, so changing their timing affects unrelated screens and does not fix server/channel data loading or expensive rendering.
 
-The plugin does not disable layout transitions or force animations to zero duration. It only changes timing configurations it can safely recognize. Android's system keyboard animation is controlled by the operating system, so the plugin cannot replace or directly control it; app-side keyboard/composer transitions depend on Discord's implementation and may not be exposed to plugins.
+This release leaves Discord's own transitions and navigation behavior unchanged. It is a stability baseline, not a promise to remove freezes caused by Discord, the device, network activity, or other plugins.
 
-If an animation behaves unexpectedly, disable the relevant option or turn the plugin off.
+**Troubleshooting:** if server or channel taps still freeze, temporarily disable Smooth Animations and restart Discord to compare. If the freeze remains with this plugin disabled, the cause is outside this plugin. If it only occurs while enabled, report the Valenced debug log and device/app version before attempting another patch.
 
 ### Claude Widget options
 
