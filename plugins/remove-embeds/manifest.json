@@ -3,8 +3,8 @@
   "id": "com.hirotakammi.remove-embed",
   "name": "Remove Embed",
   "description": "Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept.",
-  "author": "Hirotaka (https://github.com/hirotakaio \"GitHub\") (https://discord.com/users/958675374223532062 \"Discord\")",
-  "version": "1.0.0",
+  "author": "Hirotaka <958675374223532062> (https://github.com/hirotakaio \"GitHub\")",
+  "version": "1.0.1",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
