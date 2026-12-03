@@ -3,6 +3,29 @@
   "name": "Hirotaka Plugins",
   "description": "Personal Valenced plugin repository.",
   "plugins": {
+    "com.hirotakammi.remove-embed": {
+      "name": "Remove Embed",
+      "description": "Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept.",
+      "author": "Hirotaka (https://github.com/hirotakaio \"GitHub\") (https://discord.com/users/958675374223532062 \"Discord\")",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/com.hirotakammi.remove-embed@1.0.0.zip",
+          "sha256": "4d68adf810a479c13fe003dafe18603dbbdc121a894e20af59efeb0202efd14c",
+          "size": 1718,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "com.hirotakammi.tsundere": {
       "name": "Tsundere Mode",
       "description": "Tsundere-style message rewriting with style toggles (stuttering, openings, asides, endings, special replies) and protected Discord formatting.",
@@ -16,7 +39,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "5b37ebb4c64c10729a0989ce0c35b3b13db97e59a344c8c89d44e375e8756706",
+          "sha256": "eb9daf135b44dc21348e3b41d64d08f894043032dc9edfe3272bf2156f60e260",
           "size": 9835,
           "dependencies": {
             "valenced.api": {
@@ -39,7 +62,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
-          "sha256": "b6810b42009324fe5aa733b8e1fec548bf8ec0f08e4c0bfaf671eb0b0800d6fa",
+          "sha256": "56128d696f9f6ac6e8b384397c261ddfdd170d5f9a41aaef542233814911cb72",
           "size": 8411,
           "dependencies": {
             "valenced.api": {
@@ -62,7 +85,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "1d8a5acbdbbb839e6f26d703fab6e08f8288c95c73564db4c62056d5141195c4",
+          "sha256": "36e870b863610495fcffcba7ae61d9accf7f55f52fbae99d3a0a396cc8e3bf5f",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -88,7 +111,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "7cad86434070b538d5cd9335db30c5e81f316512dc7abb77749810ef8212e81b",
+          "sha256": "03f64bba575ffa7a5b31038fe809247ac3e6e615bad920b5115a1b4f3a8e66ce",
           "size": 2043,
           "dependencies": {
             "valenced.api": {
@@ -114,7 +137,7 @@
       "versions": {
         "1.1.0": {
           "url": "https://hirotakammi-dotcom.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
-          "sha256": "80d8012ac121e63727f5e321d41d2803809e6b6651895b2518be0c9735e6a501",
+          "sha256": "ec982a7b7abdc965a3ba06ee99a326c40e5f149d6a3a86243e65007d365d3a05",
           "size": 1743,
           "dependencies": {
             "valenced.api": {
