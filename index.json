@@ -13,7 +13,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.remove-embed@1.0.1.zip",
-          "sha256": "fb7d299db760d878ea724772baa1d8028d2f90abd7406660e9ca89292c1504db",
+          "sha256": "52a43ce4ad536f66405413c9201ba249ca45bbafb6fd75b4f53b2c8ecbbaf101",
           "size": 1705,
           "dependencies": {
             "valenced.api": {
@@ -39,7 +39,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "9181d0a5e59ee7cfed7870551960cdd59482e6723976f58add79f430115883ce",
+          "sha256": "ffc2a13154d0f2f320961b273d43b176fd4783838f2f68402d5286f2cb4e96b1",
           "size": 9835,
           "dependencies": {
             "valenced.api": {
@@ -62,7 +62,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
-          "sha256": "d39ad7984dfd20e042e5f4769504aa45a1815b53f68b85b592db99ddced1a47a",
+          "sha256": "7177eef7cde14c0a46534d9c70528869bdc6b3a0d3de9a7c3a392e7fc1425c91",
           "size": 8411,
           "dependencies": {
             "valenced.api": {
@@ -85,7 +85,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "6cf34bb0268a0cca956531ae835177d8ec85ce5384b72a1887022fd7eb6b65c6",
+          "sha256": "f4aeef28d2e60beb404a9cfd62fe6ddb290feb28af676702674931d8ee150f8c",
           "size": 25803,
           "dependencies": {
             "valenced.api": {
@@ -111,7 +111,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "37db8c8bd2a942bdc096a342804c93a7c20192ff1a927df1d141719e0be53619",
+          "sha256": "6623f42ed4fc8861619c9bc9da04a020688136c735e191c0710dbddaf0211e14",
           "size": 2043,
           "dependencies": {
             "valenced.api": {
@@ -128,17 +128,17 @@
       }
     },
     "hirotakammi.smooth-discord": {
-      "name": "Smooth Discord",
-      "description": "Makes Discord feel faster and smoother: faster animations, no layout animations, and a manual memory cleanup button.",
+      "name": "Smooth Animations",
+      "description": "Refines supported Discord interface motion with consistent animation timing while preserving layout transitions.",
       "author": "hirotakammi-dotcom",
       "channels": {
-        "latest": "1.1.0"
+        "latest": "2.0.0"
       },
       "versions": {
-        "1.1.0": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@1.1.0.zip",
-          "sha256": "25a73be81ebc21d586105c3172f8bb589f90d3274ccb4b97df156ccbe1e366de",
-          "size": 1743,
+        "2.0.0": {
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.smooth-discord@2.0.0.zip",
+          "sha256": "db61630615aa56f66150e1f1520343f79853379b387679ee8fdb595ee84692de",
+          "size": 1537,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
