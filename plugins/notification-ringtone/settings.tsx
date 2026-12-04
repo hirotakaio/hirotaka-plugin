@@ -15,12 +15,9 @@ export default function SettingsScreen() {
             including a supported local audio file.
           </Text>
           <Button
-            title="Open Discord notification settings"
+            text="Open Discord notification settings"
+            variant="primary"
             onPress={() => callNativeMethod('com.hirotakaio.notification-ringtone.openAppSettings', [])}
-          />
-          <Button
-            title="Open notification channel settings"
-            onPress={() => callNativeMethod('com.hirotakaio.notification-ringtone.openChannelSettings', [])}
           />
         </TableRowGroup>
 
