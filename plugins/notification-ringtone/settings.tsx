@@ -1,39 +1,47 @@
+import { callNativeMethod } from '@valenced/modules/native'
 import Page from '@valenced/components/Page'
 import { Design } from '@valenced/discord/design'
 
-const { Stack, TableRowGroup, Text } = Design
+const { Stack, TableRowGroup, Text, Button } = Design
 
 export default function SettingsScreen() {
   return (
     <Page>
-      <Stack spacing={24}>
-        <TableRowGroup title="Notification Ringtone">
+      <Stack spacing={20}>
+        <TableRowGroup title="Notification sounds">
           <Text>
-            This plugin is the settings entry point for custom Discord
-            notification sounds.
+            Android controls sounds for notifications delivered while Discord
+            is in the background. Open system settings to choose a sound,
+            including a supported local audio file.
           </Text>
-          <Text>
-            The current repository uses JavaScript-only plugins. Replacing
-            Android notification-channel sounds while Discord is in the
-            background requires a native Android component; a JavaScript
-            settings page cannot make that system-level change by itself.
-          </Text>
+          <Button
+            title="Open Discord notification settings"
+            onPress={() => callNativeMethod('com.hirotakaio.notification-ringtone.openAppSettings', [])}
+          />
+          <Button
+            title="Open notification channel settings"
+            onPress={() => callNativeMethod('com.hirotakaio.notification-ringtone.openChannelSettings', [])}
+          />
         </TableRowGroup>
 
-        <TableRowGroup title="Planned features">
-          <Text>• Import audio files from device storage</Text>
-          <Text>• Browse and search the included sound library</Text>
-          <Text>• Preview sounds before selecting them</Text>
-          <Text>• Assign separate sounds to DMs, group chats, servers and mentions</Text>
-          <Text>• Restore the original Discord notification sound</Text>
+        <TableRowGroup title="Available controls">
+          <Text>• Set Discord's notification sound in Android settings.</Text>
+          <Text>• Configure individual notification categories when Android exposes them.</Text>
+          <Text>• Choose a local sound file through Android's sound picker when supported.</Text>
+          <Text>• Preview and confirm sounds in Android's own settings interface.</Text>
         </TableRowGroup>
 
-        <TableRowGroup title="Current status">
+        <TableRowGroup title="Android limitation">
           <Text>
-            Settings category and page registration are implemented. Sound
-            importing, playback, searching and Android notification-channel
-            updates are not enabled yet, so this version does not claim to
-            change notification sounds.
+            Android owns notification-channel sounds. A channel's sound can
+            only be set before the channel is first created. Existing channels
+            cannot be silently reconfigured by this plugin. Use Android
+            Settings to make changes supported by your device.
+          </Text>
+          <Text>
+            This plugin does not intercept Discord notifications or play a
+            second sound over them. Its buttons open real Android settings
+            pages; they do not claim to apply changes automatically.
           </Text>
         </TableRowGroup>
       </Stack>
