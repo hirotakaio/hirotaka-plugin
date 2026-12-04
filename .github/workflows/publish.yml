@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  packages: read
 
 concurrency:
   group: publish-gh-pages
@@ -22,11 +23,29 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
         run: bun install
+
+      - name: Build native plugin components
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gradle :plugins:notification-ringtone:dexJar
 
       - name: Build plugin bundles
         run: bun run build
@@ -68,6 +87,11 @@ jobs:
             mkdir -p /tmp/valenced-plugin-package
             cp "$manifest" /tmp/valenced-plugin-package/manifest.json
             cp "$source_dir/build/js/index.js" /tmp/valenced-plugin-package/index.js
+
+            if [ "$source_dir" = "plugins/notification-ringtone" ]; then
+              test -f "$source_dir/build/outputs/plugin/plugin.jar"
+              cp "$source_dir/build/outputs/plugin/plugin.jar" /tmp/valenced-plugin-package/plugin.jar
+            fi
 
             if [ -d "$source_dir/assets/fonts" ]; then
               mkdir -p /tmp/valenced-plugin-package/assets/fonts
