@@ -13,7 +13,7 @@
       "versions": {
         "1.0.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.auto-remove-embed@1.0.2.zip",
-          "sha256": "feeefcc509bedf7b17c569607519e019a727815e363eec6b478eb341e8bdf89c",
+          "sha256": "8384591b954dced1beb7a548ead79984b2a7778449f46f23a683899257669614",
           "size": 1675,
           "dependencies": {
             "valenced.api": {
@@ -28,16 +28,16 @@
     },
     "com.hirotakaio.notification-ringtone": {
       "name": "Notification Ringtone",
-      "description": "A settings hub for customizing Discord notification sounds. Android system-sound replacement requires a native integration.",
+      "description": "Manage Discord notification sounds through Android notification settings.",
       "author": "Hirotaka (https://github.com/hirotakaio)",
       "channels": {
-        "latest": "0.1.0"
+        "latest": "0.2.0"
       },
       "versions": {
-        "0.1.0": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.notification-ringtone@0.1.0.zip",
-          "sha256": "bd361d11b9cab5451aa7f65f49d6891b6b3138f4eaa8ebbf896fb188a57e8a66",
-          "size": 1526,
+        "0.2.0": {
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.notification-ringtone@0.2.0.zip",
+          "sha256": "dc185ce7631a26e0c0d314502de434d13a59210f7867c6d6b6266cb84e914606",
+          "size": 1529,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -62,7 +62,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.tsundere@1.1.1.zip",
-          "sha256": "836d8c0778c1cf1eb92b5e419db870467a9beec820e04372e8b2556ddc414476",
+          "sha256": "df3fd7408097d35457e3c278ea51bbf40916a3c78a1cadf5efb824010e434af3",
           "size": 9830,
           "dependencies": {
             "valenced.api": {
@@ -85,7 +85,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.claude-widget@1.1.2.zip",
-          "sha256": "179f43ddc1a53428581b42e1c247b3d0919d4b7d52acc36b7a25910f12f4c463",
+          "sha256": "d6b0e18224d07cad28c44e8888ee5f930e120418e2c14dcaa8d8d099271180dc",
           "size": 8429,
           "dependencies": {
             "valenced.api": {
@@ -108,7 +108,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.minecraft-fonts@1.0.1.zip",
-          "sha256": "759b09488fda516f23c80eff31e969f6f1b51cccba60f3f5a0e6b500486ce517",
+          "sha256": "041a183a414521aca311a9cb9b66ba788d120d3c283863bebf777d33179ccfe4",
           "size": 25821,
           "dependencies": {
             "valenced.api": {
@@ -134,7 +134,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.mint-green@1.0.5.zip",
-          "sha256": "3d6b5e00b9250e6db3c7dad06af58f96ec8250fc997f50120c4e50ee7f10b124",
+          "sha256": "f32e3f24830825ef34cb21ac8039e3ddbb0051743e5e284d3b51f66a57c92733",
           "size": 2058,
           "dependencies": {
             "valenced.api": {
