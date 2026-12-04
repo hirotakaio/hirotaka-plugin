@@ -17,7 +17,6 @@ Then browse and install the plugin or theme you want.
 | Tsundere Mode | `com.hirotakaio.tsundere` | Hirotaka, dxckie | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
 | Claude Widget | `hirotakaio.claude-widget` | Hirotaka | A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles. Drag and throw it with real physics. |
 | Auto-Remove Embed | `com.hirotakaio.auto-remove-embed` | Hirotaka | Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept. |
-| Ragebait Reply | `com.hirotakaio.ragebait-reply` | Hirotaka | Generates witty, exaggerated replies with built-in templates or an optional AI-compatible endpoint. Replies are reviewed and copied manually. |
 
 ## Themes
 
@@ -26,21 +25,9 @@ Then browse and install the plugin or theme you want.
 | Minecraft Fonts | `hirotakaio.minecraft-fonts` | Replaces Discord's standard sans-serif font families with a compact pixel-style font inspired by Minecraft's classic UI. |
 | Mint Green | `hirotakaio.mint-green` | Soft mint surfaces, gentle green accents, and readable contrast in all four Discord base themes. |
 
-### Ragebait Reply
-
-Ragebait Reply generates short, exaggerated responses for lighthearted debate. Paste a message into the plugin settings, choose a tone, and generate a draft. It offers:
-
-- **Built-in mode**: local templates; works without an internet connection.
-- **AI mode**: optional OpenAI-compatible chat-completions endpoint over HTTPS.
-- **Automatic mode**: tries the configured AI endpoint, then falls back to built-in templates if the request fails.
-- **Tone and intensity**: mild, sarcastic, dramatic, overconfident, fake intellectual, or dry humor.
-- **Manual review**: copy the draft yourself. The plugin never sends messages automatically.
-
-AI mode sends the pasted text to the endpoint you configure. An optional API token is stored in the plugin's local JSON settings and is not encrypted by the plugin. Use only a service you trust. Built-in mode does not send pasted text to a remote service.
-
 ### Auto-Remove Embed options
 
-- **Remove embeds**: wraps links in your outgoing messages in `<...>` so Discord shows no embed preview. Only affects messages you send.
+- **Remove embeds**: wraps links in `<...>` so Discord shows no embed preview. Only affects messages you send.
 - **Keep GIFs**: leaves Tenor, Giphy and `.gif` links alone so GIFs still play. On by default.
 
 Links inside code and links that are already wrapped are never changed.
