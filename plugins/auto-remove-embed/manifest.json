@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "id": "com.hirotakammi.remove-embed",
+  "id": "com.hirotakaio.auto-remove-embed",
   "name": "Auto-Remove Embed",
   "description": "Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept.",
   "author": "Hirotaka (https://github.com/hirotakaio)",
