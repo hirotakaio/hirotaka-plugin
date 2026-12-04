@@ -1,31 +1,22 @@
 # Notification Ringtone
 
-A Valenced plugin for customizing Discord notification sounds on Android.
+A hybrid Valenced plugin that provides direct access to Android's notification sound controls for Discord.
 
-## Current implementation
+## Features
 
-- Registers a dedicated **Notification** category in Discord Settings.
-- Places the section immediately after the Valenced section using the settings section index.
-- Provides a settings page describing the planned sound-management features and the current platform limitation.
+- Adds a **Notification** category to Discord Settings, configured immediately after Valenced.
+- Opens Android's app-level notification settings for Discord.
+- Opens Android's notification-channel settings page.
+- Lets users use Android's own sound-selection flow, including supported local audio files.
+- Uses the system UI for sound preview and confirmation.
+- Does not silently rewrite channel configuration or play duplicate notification sounds.
 
-## Planned functionality
+## Android behavior and limitations
 
-- Import audio files from device storage.
-- Search an included sound library.
-- Preview sounds before applying them.
-- Assign different sounds to direct messages, group messages, server messages and mentions.
-- Restore the default Discord notification sound.
+Android notification channels own their sound configuration. Android documents that a channel's sound can only be set before it is first submitted to the notification manager. Existing channels cannot be silently reconfigured by this plugin. Device manufacturers may customize the settings UI and available sound-picker options.
 
-## Platform limitation
+The plugin therefore opens Android's settings screens rather than claiming it can automatically replace Discord's existing channel sounds. Users make and confirm changes in Android Settings.
 
-This repository currently builds JavaScript-only plugins. Android notification sounds delivered while Discord is in the background are controlled by Android notification channels. A JavaScript plugin settings screen cannot replace those channel sounds by itself.
+## Build
 
-A real implementation of system-level sound replacement needs a native Android plugin component, a supported audio/file-picker integration, and device testing. Until that exists, this plugin intentionally does not display fake import, preview, or apply controls.
-
-## Development
-
-Run the repository build:
-
-```sh
-bun run build notification-ringtone
-```
+This is a hybrid plugin. It needs the official Valenced plugin-template build pipeline, JDK 25+, Android SDK platform 36, and GitHub Packages read access for the Valenced API.
