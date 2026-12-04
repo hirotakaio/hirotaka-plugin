@@ -2,18 +2,18 @@
   "format": 1,
   "id": "com.hirotakaio.notification-ringtone",
   "name": "Notification Ringtone",
-  "description": "A settings hub for customizing Discord notification sounds. Android system-sound replacement requires a native integration.",
+  "description": "Manage Discord notification sounds through Android notification settings.",
   "author": "Hirotaka (https://github.com/hirotakaio)",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "dependencies": {
-    "valenced.api": {
-      "version": ">=1 <2"
-    },
-    "discord": {
-      "version": "*"
-    }
+    "valenced.api": { "version": ">=1 <2" },
+    "discord": { "version": "*" }
   },
   "dist": {
-    "script": "index.js"
+    "script": "index.js",
+    "android": {
+      "path": "plugin.jar",
+      "class": "com.hirotakaio.notificationringtone.NotificationRingtone"
+    }
   }
 }
