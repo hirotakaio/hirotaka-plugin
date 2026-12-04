@@ -24,18 +24,22 @@ export default plugin({
             parent: null,
             type: 'route',
             useTitle: () => 'Notification Ringtone',
-            useDescription: () =>
-              'Customize Discord notification sounds',
+            useDescription: () => 'Manage Android notification sounds',
             screen: {
               route: ROUTE_KEY,
               getComponent: () => SettingsScreen,
             },
           }),
-          refreshSettings,
         )
-
         refreshSettings()
       }),
     )
   },
 })
+
+declare module '@valenced/modules/native' {
+  export interface NativeMethods {
+    'com.hirotakaio.notification-ringtone.openAppSettings': [args: [], returnValue: null]
+    'com.hirotakaio.notification-ringtone.openChannelSettings': [args: [], returnValue: null]
+  }
+}
