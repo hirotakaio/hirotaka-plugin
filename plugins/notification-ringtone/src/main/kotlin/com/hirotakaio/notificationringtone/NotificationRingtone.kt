@@ -12,26 +12,15 @@ val notificationRingtone = plugin {
     start {
         val appPackage = appInfo.packageName
 
-        registerNativeMethod("${manifest.id}.openAppSettings") {
-            withAppActivity { activity ->
+        withAppActivity { activity ->
+            registerNativeMethod("${manifest.id}.openAppSettings") { _ ->
                 val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
                     putExtra(Settings.EXTRA_APP_PACKAGE, appPackage)
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
                 activity.startActivity(intent)
+                Unit
             }
-            Unit
-        }
-
-        registerNativeMethod("${manifest.id}.openChannelSettings") {
-            withAppActivity { activity ->
-                val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-                    putExtra(Settings.EXTRA_APP_PACKAGE, appPackage)
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-                activity.startActivity(intent)
-            }
-            Unit
         }
 
         log.i("Notification Ringtone native bridge ready for $appPackage")
