@@ -4,17 +4,17 @@
   "description": "Personal Valenced plugin repository.",
   "plugins": {
     "com.hirotakammi.remove-embed": {
-      "name": "Remove Embed",
+      "name": "Auto-Remove Embed",
       "description": "Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept.",
       "author": "Hirotaka (https://github.com/hirotakaio)",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
-        "1.0.1": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.remove-embed@1.0.1.zip",
-          "sha256": "cf9e8bae1c4c394cee7a56a43697e59de6c09e113e022768151f631463832706",
-          "size": 1673,
+        "1.0.2": {
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.remove-embed@1.0.2.zip",
+          "sha256": "fdf23cfb24026ea2d3f218e4b6f3ed90e8f1f9fd178b0ff9312e03a2c046237d",
+          "size": 1675,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -39,7 +39,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "8ae9eb3f2067a0f70ac9df515f39295ff6563538b7989801799792f2ed81663f",
+          "sha256": "b7f33543e88b3606bdea827f37dc2b6b600c4af0a02e44f0e9fde69e3692aef8",
           "size": 9832,
           "dependencies": {
             "valenced.api": {
@@ -62,7 +62,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
-          "sha256": "93e2583ce30f7d90c222c0374d9cde3ff5c4b1e6656f0d3740ea6f2622b397e8",
+          "sha256": "7cb36c74c550491d51c654a276a5f4b34cfe43ecc6040c91050bb9a8a0fcd3e7",
           "size": 8432,
           "dependencies": {
             "valenced.api": {
@@ -85,7 +85,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "4a88cbb549391f70a11248d33ac980a34196b32dbc7682f9bfe774fceb19fa04",
+          "sha256": "ab9a0f16364860f07958c7e0ec03d7485c49f02fd590e61c51a3fe1b83fb90ec",
           "size": 25823,
           "dependencies": {
             "valenced.api": {
@@ -111,7 +111,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "4fe535b4e71d306ecf7e4e5f433e0e55903754f9c1f510841c10a010055eb850",
+          "sha256": "622cd4e59d32771b1281b1f893f4d512dcb5e4e1028d94381f13e5b488b9537b",
           "size": 2060,
           "dependencies": {
             "valenced.api": {
