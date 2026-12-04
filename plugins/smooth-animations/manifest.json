@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "hirotakammi.smooth-discord",
+  "name": "Smooth Animations",
+  "description": "iPhone-style spring physics for Discord animations that don't set their own. Scoped, opt-in per feature, and never overrides animation durations or Reanimated.",
+  "author": "Hirotaka (https://github.com/hirotakaio)",
+  "version": "3.0.0",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
