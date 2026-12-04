@@ -13,7 +13,7 @@
       "versions": {
         "1.0.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.auto-remove-embed@1.0.2.zip",
-          "sha256": "c153ce4e3bad3986f368cffc08acb7f09ca290cfcae6a78a21d9a9dce9caacd1",
+          "sha256": "bd00d30cae9281e623c94a03db9fb42662c3eb5a34b51d0f4ebd30e2e38d4fa8",
           "size": 1675,
           "dependencies": {
             "valenced.api": {
@@ -26,7 +26,7 @@
         }
       }
     },
-    "com.hirotakammi.tsundere": {
+    "com.hirotakaio.tsundere": {
       "name": "Tsundere Mode",
       "description": "Tsundere-style message rewriting with style toggles (stuttering, openings, asides, endings, special replies) and protected Discord formatting.",
       "author": "Hirotaka (https://github.com/hirotakaio)",
@@ -38,9 +38,9 @@
       },
       "versions": {
         "1.1.1": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakammi.tsundere@1.1.1.zip",
-          "sha256": "c6307f6b25d5f0e3b86c9ed2e8077a89b49b20643c5c36e0cdfcedc6930a704b",
-          "size": 9832,
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.tsundere@1.1.1.zip",
+          "sha256": "62cc7d865e0d24551d90c5f25aeb3af3f04c56971dd321a79877e76be8031b2d",
+          "size": 9830,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -52,7 +52,7 @@
         }
       }
     },
-    "hirotakammi.claude-widget": {
+    "hirotakaio.claude-widget": {
       "name": "Claude Widget",
       "description": "A tiny pixel Claude character that walks, climbs, types, listens to music, casts spells, investigates, chills and more on top of Discord. 168 styles. Draggable with physics.",
       "author": "Hirotaka (https://github.com/hirotakaio)",
@@ -61,9 +61,9 @@
       },
       "versions": {
         "1.1.2": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.claude-widget@1.1.2.zip",
-          "sha256": "5c37e11d32b66d482bc23da92451fee95a4e4804dc02b999c041f36340f48323",
-          "size": 8432,
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.claude-widget@1.1.2.zip",
+          "sha256": "6baf731e872f41d2a4596892d4f17de64bea3b557e3b0ec421ccb95498f66b6d",
+          "size": 8429,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -75,7 +75,7 @@
         }
       }
     },
-    "hirotakammi.minecraft-fonts": {
+    "hirotakaio.minecraft-fonts": {
       "name": "Minecraft Fonts",
       "description": "A pixel-style font pack for Discord inspired by classic Minecraft UI typography. Uses Silkscreen, an open-licensed pixel font.",
       "author": "Hirotaka (https://github.com/hirotakaio)",
@@ -84,9 +84,9 @@
       },
       "versions": {
         "1.0.1": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.minecraft-fonts@1.0.1.zip",
-          "sha256": "1897d9402e82405ac6816c14993d1d8b49dbeb992053d191f7f5aa2131bff7d0",
-          "size": 25823,
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.minecraft-fonts@1.0.1.zip",
+          "sha256": "ff0d6d82c5420ce64bf6360f8288977270ad826be1b05facb6ce10b4854fb7b6",
+          "size": 25821,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -101,7 +101,7 @@
         }
       }
     },
-    "hirotakammi.mint-green": {
+    "hirotakaio.mint-green": {
       "name": "Mint Green",
       "description": "An original mint-green Discord theme with coordinated dark and light color palettes.",
       "author": "Hirotaka (https://github.com/hirotakaio)",
@@ -110,9 +110,9 @@
       },
       "versions": {
         "1.0.5": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakammi.mint-green@1.0.5.zip",
-          "sha256": "a96b848e85637528af51e1f5b0a82cc03fc05fdebad2c75c708b78d0b771d594",
-          "size": 2060,
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.mint-green@1.0.5.zip",
+          "sha256": "55016a703bb35ed6664784d52880dc2342c9924c59d33a797b231edfe3f7e345",
+          "size": 2058,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
