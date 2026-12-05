@@ -30,13 +30,18 @@ describe('isGifSource', () => {
 })
 
 describe('getStickerMaxSize', () => {
-  test('uses 30% of the original size by default', () => {
+  test('keeps 30% of the original size as the default', () => {
     expect(DEFAULT_SHRINK_PERCENT).toBe(30)
     expect(getStickerMaxSize(DEFAULT_SHRINK_PERCENT)).toBe(48)
   })
 
-  test('supports each available size preset', () => {
-    expect(SHRINK_PERCENT_OPTIONS).toEqual([30, 35, 40, 50])
+  test('supports all smaller and existing size presets', () => {
+    expect(SHRINK_PERCENT_OPTIONS).toEqual([10, 15, 20, 25, 30, 35, 40, 50])
+    expect(getStickerMaxSize(10)).toBe(16)
+    expect(getStickerMaxSize(15)).toBe(24)
+    expect(getStickerMaxSize(20)).toBe(32)
+    expect(getStickerMaxSize(25)).toBe(40)
+    expect(getStickerMaxSize(30)).toBe(48)
     expect(getStickerMaxSize(35)).toBe(56)
     expect(getStickerMaxSize(40)).toBe(64)
     expect(getStickerMaxSize(50)).toBe(80)
