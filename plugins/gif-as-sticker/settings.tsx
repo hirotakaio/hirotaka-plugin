@@ -90,7 +90,7 @@ export default function SettingsComponent({ api }: SettingsProps) {
               </View>
             </View>
             <Text style={previewLabelStyle}>
-              Original · {STICKER_MAX_SIZE}px
+              Original · up to {STICKER_MAX_SIZE}px
             </Text>
           </View>
           <View style={{ alignItems: 'center', gap: 8 }}>
@@ -118,7 +118,7 @@ export default function SettingsComponent({ api }: SettingsProps) {
               </View>
             </View>
             <Text style={{ ...previewLabelStyle, fontWeight: '600', color: '#fff' }}>
-              Selected · {selectedSize}px
+              Selected · up to {selectedSize}px
             </Text>
           </View>
         </View>
