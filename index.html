@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Plugins and themes by Hirotaka for Valenced.">
+  <title>Hirotaka Plugins</title>
+  <style>
+    :root { color-scheme: dark; --bg:#050505; --card:#0d0d0d; --border:#242424; --muted:#858585; --text:#f2f0ed; --accent:#b7e6d5; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Georgia,"Times New Roman",serif; }
+    .wrap { width:min(100% - 40px, 920px); margin:0 auto; padding:64px 0 48px; }
+    header { margin-bottom:52px; }
+    h1 { font-size:clamp(2.1rem,6vw,3rem); letter-spacing:-1.5px; margin:0 0 12px; }
+    .subtitle { color:#aaa; font-size:1.05rem; margin:0 0 28px; }
+    .count { color:var(--muted); font:12px/1.5 ui-monospace,SFMono-Regular,monospace; letter-spacing:2px; text-transform:uppercase; }
+    .section { margin:42px 0 0; }
+    .section h2 { font-size:1.15rem; margin:0 0 18px; }
+    .grid { display:grid; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:25px 24px 22px; }
+    .top { display:flex; align-items:center; gap:15px; }
+    .icon { width:52px; height:52px; flex:0 0 52px; display:grid; place-items:center; border-radius:14px; background:#171717; color:var(--accent); font:22px ui-monospace,monospace; }
+    .name { font-size:1.15rem; font-weight:bold; }
+    .version { margin-left:auto; color:var(--muted); font:14px ui-monospace,monospace; white-space:nowrap; }
+    .description { color:#c4c0bd; line-height:1.7; margin:22px 0 25px; }
+    .meta { display:flex; justify-content:space-between; gap:12px; border-top:1px solid #202020; padding-top:18px; color:var(--muted); font:12px ui-monospace,monospace; overflow-wrap:anywhere; }
+    .actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+    .actions a { color:#d7d7d7; text-decoration:none; text-align:center; border:1px solid #292929; border-radius:11px; padding:11px 8px; font:14px ui-monospace,monospace; }
+    .actions a:hover { border-color:#777; color:white; }
+    .status { color:var(--muted); padding:24px 0; font:14px ui-monospace,monospace; }
+    footer { border-top:1px solid var(--border); margin-top:54px; padding-top:22px; color:#777; font:12px ui-monospace,monospace; }
+    footer a { color:#aaa; }
+    @media (max-width:520px) { .wrap{width:min(100% - 32px,920px);padding-top:44px}.card{padding:20px 17px}.meta{font-size:11px}.icon{width:46px;height:46px;flex-basis:46px}.actions{gap:8px}.actions a{font-size:12px} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>hirotaka plugins</h1>
+      <p class="subtitle">Plugins and themes by Hirotaka for Valenced.</p>
+      <div class="count" id="count">Loading plugins…</div>
+    </header>
+    <div id="catalogue" aria-live="polite"><p class="status">Loading catalogue…</p></div>
+    <footer>Made by Hirotaka · <a href="https://github.com/hirotakaio/hirotaka-plugin">GitHub repository</a></footer>
+  </main>
+  <script>
+    const catalogue = document.getElementById('catalogue');
+    const count = document.getElementById('count');
+    const repo = 'https://github.com/hirotakaio/hirotaka-plugin';
+    const issueUrl = repo + '/issues/new';
+    const make = (tag, className, text) => {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    };
+    const link = (label, href) => {
+      const a = make('a', '', label);
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      return a;
+    };
+    function createCard(id, plugin) {
+      const version = plugin.channels && plugin.channels.latest ? plugin.channels.latest : '—';
+      const card = make('article', 'card');
+      const top = make('div', 'top');
+      const icon = make('div', 'icon', plugin.name.toLowerCase().includes('font') ? 'Aa' : plugin.name.toLowerCase().includes('theme') || plugin.name.toLowerCase().includes('green') ? '◈' : '✳');
+      const name = make('div', 'name', plugin.name || id);
+      const ver = make('div', 'version', 'v' + version);
+      top.append(icon, name, ver);
+      const description = make('p', 'description', plugin.description || 'No description provided.');
+      const meta = make('div', 'meta');
+      const author = typeof plugin.author === 'string' ? plugin.author.split(' (')[0] : 'Hirotaka';
+      meta.append(make('span', '', author), make('span', '', id));
+      const actions = make('div', 'actions');
+      actions.append(link('Source code', repo + '/tree/main/plugins'), link('Report bug', issueUrl));
+      card.append(top, description, meta, actions);
+      return card;
+    }
+    async function loadCatalogue() {
+      try {
+        const response = await fetch('./index.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Manifest request failed: ' + response.status);
+        const manifest = await response.json();
+        const plugins = Object.entries(manifest.plugins || {});
+        count.textContent = plugins.length + ' ADD-ONS';
+        catalogue.replaceChildren();
+        const sections = [
+          { title: 'Plugins', items: plugins.filter(([id]) => !id.includes('minecraft-fonts') && !id.includes('mint-green')) },
+          { title: 'Themes & Packs', items: plugins.filter(([id]) => id.includes('minecraft-fonts') || id.includes('mint-green')) }
+        ];
+        for (const section of sections) {
+          if (!section.items.length) continue;
+          const group = make('section', 'section');
+          group.append(make('h2', '', section.title));
+          const grid = make('div', 'grid');
+          for (const [id, plugin] of section.items) grid.append(createCard(id, plugin));
+          group.append(grid);
+          catalogue.append(group);
+        }
+        if (!plugins.length) catalogue.append(make('p', 'status', 'No add-ons found in index.json.'));
+      } catch (error) {
+        count.textContent = 'CATALOGUE UNAVAILABLE';
+        catalogue.replaceChildren(make('p', 'status', 'Could not load index.json. Please check the repository manifest.'));
+      }
+    }
+    loadCatalogue();
+  </script>
+</body>
+</html>
