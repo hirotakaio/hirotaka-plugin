@@ -1,10 +1,15 @@
 import { Image } from 'react-native'
 import { beforeJSX } from '@valenced/react/jsx-runtime'
-import { STICKER_MAX_SIZE, isGifSource } from './gifAsSticker'
+import {
+  DEFAULT_SHRINK_PERCENT,
+  getStickerMaxSize,
+  isGifSource,
+} from './gifAsSticker'
 import SettingsComponent from './settings'
 
 interface GifStickerSettings {
   enabled: boolean
+  shrinkPercent: number
 }
 
 interface GifImageProps {
@@ -19,6 +24,7 @@ export default plugin<{ jsonStorage: GifStickerSettings }>({
     load: true,
     default: {
       enabled: true,
+      shrinkPercent: DEFAULT_SHRINK_PERCENT,
     },
   },
 
@@ -35,13 +41,17 @@ export default plugin<{ jsonStorage: GifStickerSettings }>({
           return args
         }
 
+        const maxSize = getStickerMaxSize(
+          jsonStorage.cache?.shrinkPercent ?? DEFAULT_SHRINK_PERCENT,
+        )
+
         args[1] = {
           ...props,
           style: [
             props.style,
             {
-              maxWidth: STICKER_MAX_SIZE,
-              maxHeight: STICKER_MAX_SIZE,
+              maxWidth: maxSize,
+              maxHeight: maxSize,
             },
           ],
           resizeMode: 'contain',
