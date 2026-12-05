@@ -6,7 +6,7 @@ A collection of Valenced plugins and themes by [Hirotaka](https://github.com/hir
 
 Add this repository in Valenced's plugin repository settings:
 
-https://hirotakaio.github.io/hirotaka-plugin/index.json
+https://hirotakaio.github.io/hirotaka-plugin/
 
 Then browse and install the plugin or theme you want.
 
