@@ -1,10 +1,10 @@
 {
   "format": 1,
   "id": "com.hirotakaio.notification-ringtone",
-  "name": "Notification Ringtone (Coming Soon)",
-  "description": "Coming soon. Custom notification sound controls are not available yet.",
+  "name": "Notification Ringtone",
+  "description": "Replace Discord's in-app notification sounds with your own ringtones. Import files or links, or search online.",
   "author": "Hirotaka (https://github.com/hirotakaio)",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
