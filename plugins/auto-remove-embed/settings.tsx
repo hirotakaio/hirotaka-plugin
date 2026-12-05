@@ -30,7 +30,7 @@ export default function SettingsComponent({
           />
           <TableSwitchRow
             label="Keep GIFs"
-            subLabel="Leave Tenor, Giphy and .gif links alone so GIFs still play."
+            subLabel="Leave Klipy, Tenor, Giphy and direct .gif links alone so GIFs still play."
             value={settings.keepGifs}
             onValueChange={toggle('keepGifs')}
           />
