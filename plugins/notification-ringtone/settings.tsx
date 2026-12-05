@@ -2,8 +2,8 @@ import Page from '@valenced/components/Page'
 import SearchInput from '@valenced/components/SearchInput'
 import { Design } from '@valenced/discord/design'
 import type { PluginSettingsComponent } from '@valenced/plugins/types'
-import { ScrollView } from '@valenced/react/native'
 import { useState } from 'react'
+import { ScrollView } from 'react-native'
 import type { ComponentProps } from 'react'
 import {
   importLocalFile,
@@ -143,8 +143,7 @@ export default function SettingsComponent({
   return (
     <Page>
       <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={{ padding: 16, paddingBottom: 64 }}
+        contentContainerStyle={{ paddingBottom: 64 }}
         keyboardShouldPersistTaps="handled"
       >
       <Stack spacing={24}>
