@@ -1,19 +1,7 @@
 {
-  "format": 1,
-  "id": "com.hirotakaio.gif-as-sticker",
   "name": "GIF as Sticker",
-  "description": "Displays detected animated GIFs in a fixed 80px sticker-sized area without configuration.",
-  "author": "Hirotaka (https://github.com/hirotakaio)",
-  "version": "1.2.0",
-  "dependencies": {
-    "valenced.api": {
-      "version": ">=1 <2"
-    },
-    "discord": {
-      "version": "*"
-    }
-  },
-  "dist": {
-    "script": "index.js"
-  }
+  "description": "Automatically resizes GIFs you send to sticker size (320x320, under 512 KB).",
+  "version": "1.0.0",
+  "author": "Hirotaka (https://github.com/hirotakaio \"GitHub\") (https://discord.com/users/958675374223532062 \"Discord\")",
+  "main": "index.tsx"
 }
