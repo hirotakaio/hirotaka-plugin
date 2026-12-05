@@ -4,7 +4,7 @@
   "name": "Notification Ringtone",
   "description": "Replace Discord's in-app notification sounds with your own ringtones. Import files or links, or search online.",
   "author": "Hirotaka (https://github.com/hirotakaio)",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
