@@ -1,22 +1,23 @@
 # Notification Ringtone
 
-A hybrid Valenced plugin that provides direct access to Android's notification sound controls for Discord.
+Replace Discord's in-app notification sounds with your own ringtones. It adds a **Notification** section to Discord's settings, below the Valenced section.
 
-## Features
+## What it does
 
-- Adds a **Notification** category to Discord Settings, configured immediately after Valenced.
-- Opens Android's app-level notification settings for Discord.
-- Opens Android's notification-channel settings page.
-- Lets users use Android's own sound-selection flow, including supported local audio files.
-- Uses the system UI for sound preview and confirmation.
-- Does not silently rewrite channel configuration or play duplicate notification sounds.
+- **Pick a sound to change**: new message, mention, incoming call, someone joins voice, mute and more.
+- **Choose a ringtone** for it. Tapping a ringtone assigns it and plays a preview.
+- **Search bar**: filters your ringtones as you type. **Search online for this** looks up openly licensed sounds on [Openverse](https://openverse.org); preview them and tap **Add** to keep one.
+- **Import**: paste an `https://` link, or the path of an audio file on your phone (`.mp3`, `.wav`, `.ogg`, `.m4a`, `.aac`, `.opus`, `.flac`). Files are copied into Discord's own storage, so they keep working if you move the original.
 
-## Android behavior and limitations
+Each sound can be put back to Discord's own at any time, and the whole plugin can be turned off with one switch.
 
-Android notification channels own their sound configuration. Android documents that a channel's sound can only be set before it is first submitted to the notification manager. Existing channels cannot be silently reconfigured by this plugin. Device manufacturers may customize the settings UI and available sound-picker options.
+## Limits
 
-The plugin therefore opens Android's settings screens rather than claiming it can automatically replace Discord's existing channel sounds. Users make and confirm changes in Android Settings.
+- This changes the sounds Discord plays **while it is open**. Push notifications shown while Discord is closed or in the background are played by Android itself, and a plugin cannot change them. Use Android's notification settings for Discord for that.
+- Discord prepares some sounds when it starts. If a sound doesn't change, restart Discord once.
+- Importing a file needs its real path. `content://` links from Android's file picker can't be read yet. A proper file picker is planned as a follow-up.
+- Online results come from Openverse. Check each sound's license before reuse.
 
-## Build
+## How it works
 
-This is a hybrid plugin. It needs the official Valenced plugin-template build pipeline, JDK 25+, Android SDK platform 36, and GitHub Packages read access for the Valenced API.
+Discord plays its sounds through its native sound player, naming each one (`message1`, `mention1`, ...). The plugin wraps that player and, for a sound you've assigned, hands it your file or link instead. If your sound fails to load, Discord's own sound is used so notifications are never silent by accident.
