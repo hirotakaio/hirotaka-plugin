@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "com.hirotakaio.gif-as-sticker",
+  "name": "GIF as Sticker",
+  "description": "Displays animated GIFs in Discord messages within a compact sticker-sized area while preserving their animation and aspect ratio.",
+  "author": "Hirotaka (https://github.com/hirotakaio)",
+  "version": "1.0.0",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
