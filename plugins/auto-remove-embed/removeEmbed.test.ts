@@ -47,21 +47,24 @@ describe('removeEmbeds', () => {
     assert.equal(removeEmbeds(input), input)
   })
 
-  it('keeps GIF links by default', () => {
+  it('keeps GIF provider pages and direct GIF files by default', () => {
     for (const url of [
       'https://tenor.com/view/cat-123',
       'https://media.tenor.com/abc/cat.gif',
       'https://giphy.com/gifs/cat-123',
+      'https://klipy.com/gifs/oh-414',
+      'https://www.klipy.com/gifs/oh-414',
+      'https://static.klipy.com/ii/example/cat.gif',
       'https://example.com/funny.gif?size=large',
     ]) {
       assert.equal(removeEmbeds(url), url)
     }
   })
 
-  it('wraps GIF links when keepGifs is off', () => {
+  it('wraps GIF provider links when keepGifs is off', () => {
     assert.equal(
-      removeEmbeds('https://tenor.com/view/cat-123', { ...DEFAULT_OPTIONS, keepGifs: false }),
-      '<https://tenor.com/view/cat-123>',
+      removeEmbeds('https://klipy.com/gifs/oh-414', { ...DEFAULT_OPTIONS, keepGifs: false }),
+      '<https://klipy.com/gifs/oh-414>',
     )
   })
 
