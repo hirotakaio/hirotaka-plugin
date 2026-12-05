@@ -211,42 +211,40 @@
     function reportUrl(item) {
       const sourcePath = item.path.split("/").map(encodeURIComponent).join("/");
       const source = REPO + "/tree/main/" + sourcePath;
-      const body = [
-        "## Plugin details",
-        "",
-        "- **Plugin:** " + item.name,
-        "- **Plugin ID:** \`" + item.id + "\`",
-        "- **Version:** \`" + item.version + "\`",
-        "- **Source:** [Open plugin source](" + source + ")",
-        "",
-        "## Bug description",
-        "",
-        "<!-- Describe what is going wrong. -->",
-        "",
-        "## Steps to reproduce",
-        "",
-        "1. ",
-        "2. ",
-        "3. ",
-        "",
-        "## Expected behavior",
-        "",
-        "<!-- What should happen instead? -->",
-        "",
-        "## Actual behavior",
-        "",
-        "<!-- What happens currently? -->",
-        "",
-        "## Environment",
-        "",
-        "- **Device:**",
-        "- **Android version:**",
-        "- **Valenced version:**",
-        "",
-        "## Additional context",
-        "",
-        "<!-- Add screenshots or other details if they help explain the issue. -->"
-      ].join("\n");
+      const body = `## Plugin details
+
+- **Plugin:** ${item.name}
+- **Plugin ID:** ${item.id}
+- **Version:** ${item.version}
+- **Source:** ${source}
+
+## Bug description
+
+Describe what is going wrong.
+
+## Steps to reproduce
+
+1.
+2.
+3.
+
+## Expected behavior
+
+What should happen instead?
+
+## Actual behavior
+
+What happens currently?
+
+## Environment
+
+- **Device:**
+- **Android version:**
+- **Valenced version:**
+
+## Additional context
+
+Add screenshots or other relevant details if needed.`;
 
       return REPO + "/issues/new?" + new URLSearchParams({
         title: "Bug report: " + item.name + " v" + item.version,
