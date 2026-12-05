@@ -2,9 +2,9 @@
   "format": 1,
   "id": "com.hirotakaio.gif-as-sticker",
   "name": "GIF as Sticker",
-  "description": "Displays animated GIFs at adjustable compact sizes from 10% to 50%, with corrected GIF detection and a visual preview of every size.",
+  "description": "Displays detected animated GIFs in a fixed 80px sticker-sized area without configuration.",
   "author": "Hirotaka (https://github.com/hirotakaio)",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
