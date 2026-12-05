@@ -94,12 +94,12 @@ jobs:
           bun run generate-index --dist published/pool --base-url "https://${owner}.github.io/${repo}/pool" --out published/index.json
 
       - name: Add website entry point
-        run: cp index.html published/index.html
+        run: cp websites/index.html published/index.html
 
       - name: Add website subdirectory entry point
         run: |
           mkdir -p published/websites
-          cp index.html published/websites/index.html
+          cp websites/index.html published/websites/index.html
 
       - name: Publish GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
