@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'bun:test'
-import { isGifSource, STICKER_MAX_SIZE } from './gifAsSticker'
+import {
+  DEFAULT_SHRINK_PERCENT,
+  getStickerMaxSize,
+  isGifSource,
+  SHRINK_PERCENT_OPTIONS,
+  STICKER_MAX_SIZE,
+} from './gifAsSticker'
 
 describe('isGifSource', () => {
   test('recognizes a GIF URL', () => {
@@ -23,6 +29,24 @@ describe('isGifSource', () => {
   })
 })
 
-test('uses a compact sticker-sized maximum', () => {
-  expect(STICKER_MAX_SIZE).toBe(160)
+describe('getStickerMaxSize', () => {
+  test('uses the 30% reduction by default', () => {
+    expect(DEFAULT_SHRINK_PERCENT).toBe(30)
+    expect(getStickerMaxSize(DEFAULT_SHRINK_PERCENT)).toBe(112)
+  })
+
+  test('supports each available reduction preset', () => {
+    expect(SHRINK_PERCENT_OPTIONS).toEqual([30, 35, 40, 50])
+    expect(getStickerMaxSize(35)).toBe(104)
+    expect(getStickerMaxSize(40)).toBe(96)
+    expect(getStickerMaxSize(50)).toBe(80)
+  })
+
+  test('falls back to the default for invalid values', () => {
+    expect(getStickerMaxSize(99)).toBe(112)
+  })
+
+  test('uses the original maximum as its baseline', () => {
+    expect(STICKER_MAX_SIZE).toBe(160)
+  })
 })
