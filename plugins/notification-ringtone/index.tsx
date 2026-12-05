@@ -36,9 +36,3 @@ export default plugin({
     )
   },
 })
-
-declare module '@valenced/modules/native' {
-  export interface NativeMethods {
-    'com.hirotakaio.notification-ringtone.openAppSettings': [args: [unused: null], returnValue: null]
-  }
-}
