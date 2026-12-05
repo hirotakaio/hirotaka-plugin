@@ -64,6 +64,25 @@
     const count = document.getElementById('count');
     const repo = 'https://github.com/hirotakaio/hirotaka-plugin';
     const issueUrl = repo + '/issues/new';
+    function buildIssueUrl(id, plugin, version) {
+      const title = `Bug: ${plugin.name || id} ${version}`;
+      const body = [
+        `**Plugin:** ${plugin.name || id}`,
+        `**ID:** ${id}`,
+        `**Version:** ${version}`,
+        `**Source:** ${repo}/tree/main/plugins`,
+        '',
+        '**What happened?**',
+        '',
+        '**Steps to reproduce?**',
+        '',
+        '**Expected behavior?**',
+        '',
+        '**Device / Valenced version?**',
+        ''
+      ].join('\\n');
+      return issueUrl + '?' + new URLSearchParams({ title, body }).toString();
+    }
     const make = (tag, className, text) => {
       const el = document.createElement(tag);
       if (className) el.className = className;
@@ -100,7 +119,7 @@
       const author = typeof plugin.author === 'string' ? plugin.author.split(' (')[0] : 'Hirotaka';
       meta.append(make('span', '', author), make('span', '', id));
       const actions = make('div', 'actions');
-      actions.append(link('Source code', repo + '/tree/main/plugins'), link('Report bug', issueUrl));
+      actions.append(link('Source code', repo + '/tree/main/plugins'), link('Report bug', buildIssueUrl(id, plugin, version)));
       card.append(top, description, meta, actions);
       return card;
     }
