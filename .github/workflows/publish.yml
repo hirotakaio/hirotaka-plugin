@@ -93,6 +93,9 @@ jobs:
           repo="${GITHUB_REPOSITORY#*/}"
           bun run generate-index --dist published/pool --base-url "https://${owner}.github.io/${repo}/pool" --out published/index.json
 
+      - name: Add website entry point
+        run: cp index.html published/index.html
+
       - name: Publish GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
