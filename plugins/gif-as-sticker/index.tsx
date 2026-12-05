@@ -1,38 +1,32 @@
-import { Image } from 'react-native'
-import { beforeJSX } from '@valenced/react/jsx-runtime'
-import { isGifSource, STICKER_DISPLAY_SIZE } from './gifAsSticker'
+import { gifToSticker } from "./gifResize";
 
-interface GifImageProps {
-  source?: unknown
-  style?: unknown
-  resizeMode?: string
-  [key: string]: unknown
+// ---------------------------------------------------------------------------
+// ADAPTER: connect this to the upload hook your Valenced plugin API gives you.
+// It must run right before attachments are sent, receive the File list, and let
+// you replace it. Everything else is done by gifToSticker().
+// ---------------------------------------------------------------------------
+async function processUploads(files: File[]): Promise<File[]> {
+    return Promise.all(
+        files.map(async file => {
+            const isGif = file.type === "image/gif" || /\.gif$/i.test(file.name);
+            if (!isGif) return file;
+            try {
+                return await gifToSticker(file);
+            } catch (e) {
+                console.error("[gif-as-sticker] failed, sending original", e);
+                return file;
+            }
+        })
+    );
 }
 
-export default plugin({
-  start({ cleanup }) {
-    cleanup(
-      beforeJSX(Image, args => {
-        const props = args[1] as GifImageProps | null | undefined
-
-        if (!props || !isGifSource(props.source)) {
-          return args
-        }
-
-        args[1] = {
-          ...props,
-          style: [
-            props.style,
-            {
-              width: STICKER_DISPLAY_SIZE,
-              height: STICKER_DISPLAY_SIZE,
-            },
-          ],
-          resizeMode: 'contain',
-        }
-
-        return args
-      }),
-    )
-  },
-})
+export default {
+    name: "GIF as Sticker",
+    start() {
+        // TODO: register processUploads with the pre-send / upload hook here
+    },
+    stop() {
+        // TODO: unregister the hook here
+    },
+    processUploads
+};
