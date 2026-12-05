@@ -70,11 +70,6 @@ jobs:
             cp "$manifest" /tmp/valenced-plugin-package/manifest.json
             cp "$source_dir/build/js/index.js" /tmp/valenced-plugin-package/index.js
 
-            if [ "$source_dir" = "plugins/notification-ringtone" ]; then
-              test -f "$source_dir/build/outputs/plugin/plugin.jar"
-              cp "$source_dir/build/outputs/plugin/plugin.jar" /tmp/valenced-plugin-package/plugin.jar
-            fi
-
             if [ -d "$source_dir/assets/fonts" ]; then
               mkdir -p /tmp/valenced-plugin-package/assets/fonts
               for encoded_font in "$source_dir"/assets/fonts/*.ttf.b64; do
