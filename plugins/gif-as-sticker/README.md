@@ -1,19 +1,22 @@
 # GIF as Sticker
 
-Displays animated GIFs in Discord messages within a compact, sticker-sized area.
+Displays animated GIFs in Discord messages at a compact, sticker-like size.
 
 ## Features
 
-- Limits GIF image dimensions to a maximum of 160 × 160 pixels.
-- Preserves animation.
-- Uses contain sizing so the GIF keeps its aspect ratio.
-- Includes a settings switch to enable or disable the effect.
+- Keeps GIF animation intact.
+- Preserves aspect ratio with contain sizing.
+- Offers 30%, 35%, 40%, and 50% display-size reduction presets.
+- Lets users enable or disable compact GIF display.
 - Leaves non-GIF images unchanged.
+- Stores the selected size preference.
 
-## Notes
+## Important limitation
 
-This changes how GIF images are displayed in the client. It does not convert GIFs into Discord sticker files or upload anything to Discord.
+This release changes the GIF's rendered display dimensions only. It does **not** re-encode or resize the original GIF attachment before upload, so other people may still receive and see the original-size file. The current documented Valenced plugin APIs expose native file read/write operations, but do not provide a supported attachment-upload interception and replacement API. The plugin does not claim to shrink the uploaded file.
+
+Actual pre-upload GIF processing needs a reliable hook into Discord's attachment pipeline and must preserve the original upload flow. That part remains unimplemented rather than risking broken or silently altered uploads.
 
 ## Version
 
-1.0.0
+1.1.0
