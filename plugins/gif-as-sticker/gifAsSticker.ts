@@ -16,7 +16,7 @@ export function isGifSource(source: unknown): boolean {
         ? (source as { uri?: unknown }).uri
         : undefined
 
-  return typeof uri === 'string' && /\\.gif(?:$|[?#])/i.test(uri)
+  return typeof uri === 'string' && /\.gif(?:$|[?#])/i.test(uri)
 }
 
 /** Calculates the selected percentage of the original 160px display edge. */
