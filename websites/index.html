@@ -65,21 +65,44 @@
     const repo = 'https://github.com/hirotakaio/hirotaka-plugin';
     const issueUrl = repo + '/issues/new';
     function buildIssueUrl(id, plugin, version) {
-      const title = `Bug: ${plugin.name || id} ${version}`;
+      const pluginName = plugin.name || id;
+      const title = `Bug report: ${pluginName} v${version}`;
+      const source = `${repo}/tree/main/plugins/${encodeURIComponent(id)}`;
       const body = [
-        `**Plugin:** ${plugin.name || id}`,
-        `**ID:** ${id}`,
-        `**Version:** ${version}`,
-        `**Source:** ${repo}/tree/main/plugins`,
+        '## Plugin details',
         '',
-        '**What happened?**',
+        `- **Plugin:** ${pluginName}`,
+        `- **Plugin ID:** \`${id}\``,
+        `- **Version:** \`${version}\``,
+        `- **Source:** [Open plugin source](${source})`,
         '',
-        '**Steps to reproduce?**',
+        '## Bug description',
         '',
-        '**Expected behavior?**',
+        '<!-- Describe what is going wrong. -->',
         '',
-        '**Device / Valenced version?**',
-        ''
+        '## Steps to reproduce',
+        '',
+        '1. ',
+        '2. ',
+        '3. ',
+        '',
+        '## Expected behavior',
+        '',
+        '<!-- What should happen instead? -->',
+        '',
+        '## Actual behavior',
+        '',
+        '<!-- What happens currently? -->',
+        '',
+        '## Environment',
+        '',
+        '- **Device:**',
+        '- **Android version:**',
+        '- **Valenced version:**',
+        '',
+        '## Additional context',
+        '',
+        '<!-- Add screenshots or other details if they help explain the issue. -->'
       ].join('\\n');
       return issueUrl + '?' + new URLSearchParams({ title, body }).toString();
     }
