@@ -1,37 +1,64 @@
-import { instead } from '@valenced/patcher'
-import * as jsxRuntime from '@valenced/react/jsx-runtime'
-import { isGifSource, STICKER_DISPLAY_SIZE } from './gifAsSticker'
+import { onFluxEventDispatched } from '@valenced/discord/flux'
+import { STICKER_DISPLAY_SIZE } from './gifAsSticker'
 
-const seen = new Set<string>()
+const GIF_NAME = /\.gif(?:$|[?#])/i
 
-function nameOf(type: any): string {
-  if (typeof type === 'string') return type
-  return type?.displayName || type?.name || type?.type?.displayName || type?.type?.name || 'Unknown'
+function isGifAttachment(a: any): boolean {
+  return (
+    a?.content_type === 'image/gif' ||
+    GIF_NAME.test(String(a?.filename ?? '')) ||
+    GIF_NAME.test(String(a?.url ?? ''))
+  )
+}
+
+// Scales width/height so the larger side equals the sticker size (aspect ratio kept).
+// Already-small media is left alone, so running this twice changes nothing.
+function shrink(media: any): void {
+  if (!media || typeof media.width !== 'number' || typeof media.height !== 'number') return
+  const longest = Math.max(media.width, media.height)
+  if (!longest || longest <= STICKER_DISPLAY_SIZE) return
+  const scale = STICKER_DISPLAY_SIZE / longest
+  media.width = Math.max(1, Math.round(media.width * scale))
+  media.height = Math.max(1, Math.round(media.height * scale))
+}
+
+function patchMessage(message: any): void {
+  if (!message) return
+  if (Array.isArray(message.attachments)) {
+    for (const attachment of message.attachments) {
+      if (isGifAttachment(attachment)) shrink(attachment)
+    }
+  }
+  if (Array.isArray(message.embeds)) {
+    for (const embed of message.embeds) {
+      if (embed?.type !== 'gifv' && embed?.type !== 'image') continue
+      const gifLike =
+        embed.type === 'gifv' ||
+        GIF_NAME.test(String(embed.url ?? '')) ||
+        GIF_NAME.test(String(embed.image?.url ?? ''))
+      if (!gifLike) continue
+      shrink(embed.image)
+      shrink(embed.thumbnail)
+      shrink(embed.video)
+    }
+  }
 }
 
 export default plugin({
   start({ cleanup }) {
-    const runtime = jsxRuntime as any
-    for (const key of ['jsx', 'jsxs']) {
-      if (typeof runtime[key] !== 'function') continue
+    for (const type of ['MESSAGE_CREATE', 'MESSAGE_UPDATE'] as const) {
       cleanup(
-        instead(runtime, key, (args: any[], original: (...a: any[]) => unknown) => {
-          const props = args[1]
-          if (props && (isGifSource(props.source) || isGifSource(props.uri))) {
-            const name = nameOf(args[0])
-            if (!seen.has(name)) {
-              seen.add(name)
-              console.log('[gif-as-sticker] GIF element:', name, Object.keys(props), JSON.stringify(props.style))
-            }
-            args[1] = {
-              ...props,
-              resizeMode: 'contain',
-              style: [props.style, { maxWidth: STICKER_DISPLAY_SIZE, maxHeight: STICKER_DISPLAY_SIZE }],
-            }
-          }
-          return original(...args)
+        onFluxEventDispatched<any>(type, payload => {
+          patchMessage(payload.message)
+          return payload
         }),
       )
     }
+    cleanup(
+      onFluxEventDispatched<any>('LOAD_MESSAGES_SUCCESS', payload => {
+        if (Array.isArray(payload.messages)) payload.messages.forEach(patchMessage)
+        return payload
+      }),
+    )
   },
 })
