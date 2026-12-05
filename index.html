@@ -209,24 +209,48 @@
     })[char]);
 
     function reportUrl(item) {
+      const sourcePath = item.path.split("/").map(encodeURIComponent).join("/");
+      const source = REPO + "/tree/main/" + sourcePath;
       const body = [
-        "Plugin: " + item.name,
-        "ID: " + item.id,
-        "Version: " + item.version,
-        "Source: " + REPO + "/tree/main/" + item.path,
+        "## Plugin details",
         "",
-        "What happened?",
+        "- **Plugin:** " + item.name,
+        "- **Plugin ID:** \`" + item.id + "\`",
+        "- **Version:** \`" + item.version + "\`",
+        "- **Source:** [Open plugin source](" + source + ")",
         "",
-        "Steps to reproduce?",
+        "## Bug description",
         "",
-        "Expected behavior?",
+        "<!-- Describe what is going wrong. -->",
         "",
-        "Device / Valenced version?"
+        "## Steps to reproduce",
+        "",
+        "1. ",
+        "2. ",
+        "3. ",
+        "",
+        "## Expected behavior",
+        "",
+        "<!-- What should happen instead? -->",
+        "",
+        "## Actual behavior",
+        "",
+        "<!-- What happens currently? -->",
+        "",
+        "## Environment",
+        "",
+        "- **Device:**",
+        "- **Android version:**",
+        "- **Valenced version:**",
+        "",
+        "## Additional context",
+        "",
+        "<!-- Add screenshots or other details if they help explain the issue. -->"
       ].join("\n");
+
       return REPO + "/issues/new?" + new URLSearchParams({
-        title: "Bug: " + item.name + " " + item.version,
-        body,
-        labels: "bug"
+        title: "Bug report: " + item.name + " v" + item.version,
+        body: body
       }).toString();
     }
 
