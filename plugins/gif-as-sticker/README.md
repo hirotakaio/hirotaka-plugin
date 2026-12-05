@@ -6,10 +6,20 @@ Displays animated GIFs in Discord messages at a compact, sticker-like size.
 
 - Keeps GIF animation intact.
 - Preserves aspect ratio with contain sizing.
-- Offers 30%, 35%, 40%, and 50% display-size reduction presets.
+- Offers 30%, 35%, 40%, and 50% of-original display-size presets.
+- Shows a visual comparison and the selected pixel dimensions in settings.
 - Lets users enable or disable compact GIF display.
 - Leaves non-GIF images unchanged.
 - Stores the selected size preference.
+
+The presets use the original 160px display limit as their baseline:
+
+| Preset | Maximum display edge |
+| --- | ---: |
+| 30% | 48px |
+| 35% | 56px |
+| 40% | 64px |
+| 50% | 80px |
 
 ## Important limitation
 
@@ -19,4 +29,4 @@ Actual pre-upload GIF processing needs a reliable hook into Discord's attachment
 
 ## Version
 
-1.1.0
+1.1.1
