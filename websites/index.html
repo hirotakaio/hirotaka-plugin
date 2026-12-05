@@ -64,10 +64,15 @@
     const count = document.getElementById('count');
     const repo = 'https://github.com/hirotakaio/hirotaka-plugin';
     const issueUrl = repo + '/issues/new';
+    function getSourceUrl(id) {
+      const sourceFolder = id.replace(/^(?:com\.)?hirotakaio\./, '');
+      const sourceRoot = ['minecraft-fonts', 'mint-green'].includes(sourceFolder) ? 'themes' : 'plugins';
+      return `${repo}/tree/main/${sourceRoot}/${encodeURIComponent(sourceFolder)}`;
+    }
     function buildIssueUrl(id, plugin, version) {
       const pluginName = plugin.name || id;
       const title = `Bug report: ${pluginName} v${version}`;
-      const source = `${repo}/tree/main/plugins/${encodeURIComponent(id)}`;
+      const source = getSourceUrl(id);
       const body = [
         '## Plugin details',
         '',
@@ -103,7 +108,7 @@
         '## Additional context',
         '',
         '<!-- Add screenshots or other details if they help explain the issue. -->'
-      ].join('\\n');
+      ].join('\n');
       return issueUrl + '?' + new URLSearchParams({ title, body }).toString();
     }
     const make = (tag, className, text) => {
@@ -142,7 +147,7 @@
       const author = typeof plugin.author === 'string' ? plugin.author.split(' (')[0] : 'Hirotaka';
       meta.append(make('span', '', author), make('span', '', id));
       const actions = make('div', 'actions');
-      actions.append(link('Source code', repo + '/tree/main/plugins'), link('Report bug', buildIssueUrl(id, plugin, version)));
+      actions.append(link('Source code', getSourceUrl(id)), link('Report bug', buildIssueUrl(id, plugin, version)));
       card.append(top, description, meta, actions);
       return card;
     }
