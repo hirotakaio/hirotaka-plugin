@@ -4,7 +4,7 @@
   "name": "GIF as Sticker",
   "description": "Shows GIFs in a compact sticker-sized box (80x80, aspect ratio kept, animation intact).",
   "author": "Hirotaka (https://github.com/hirotakaio)",
-  "version": "1.2.0",
+  "version": "1.2.2",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
