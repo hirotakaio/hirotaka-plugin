@@ -23,8 +23,8 @@ export default plugin({
           registerSettingsItem(ITEM_KEY, {
             parent: null,
             type: 'route',
-            useTitle: () => 'Notification Ringtone',
-            useDescription: () => 'Manage Android notification sounds',
+            useTitle: () => 'Notification Ringtone (Coming Soon)',
+            useDescription: () => 'Custom notification sounds are coming soon',
             screen: {
               route: ROUTE_KEY,
               getComponent: () => SettingsScreen,
