@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Plugins and themes made by Hirotaka for Valenced.">
+  <title>Hirotaka Plugins</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050505;
+      --card: #0d0d0d;
+      --line: #202020;
+      --text: #f2f2f2;
+      --muted: #858585;
+      --soft: #bdbdbd;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body.is-loading { overflow: hidden; }
+    .loading-screen {
+      position: fixed; inset: 0; z-index: 1000;
+      display: grid; place-items: center;
+      background: #050505;
+      opacity: 1; visibility: visible;
+      transition: opacity .42s ease, visibility .42s ease;
+    }
+    .loading-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-content { display: grid; justify-items: center; gap: 22px; }
+    .loader-mark {
+      width: 104px; height: 104px; display: grid; place-items: center;
+      animation: loader-arrive .8s cubic-bezier(.2,.8,.2,1) both, loader-breathe 1.8s ease-in-out .8s infinite;
+    }
+    .loader-mark img {
+      display: block; width: 100%; height: 100%;
+      object-fit: contain; border-radius: 18px;
+    }
+    .loader-track { width: 112px; height: 2px; overflow: hidden; border-radius: 9px; background: #242424; }
+    .loader-progress { width: 38%; height: 100%; border-radius: inherit; background: #d97757; animation: loader-progress 1.05s cubic-bezier(.65,0,.35,1) infinite; }
+    .loader-label { color: #777; font: 10px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+    body.is-loading main, body.is-loading footer { opacity: 0; transform: translateY(8px); }
+    main, footer { transition: opacity .45s ease, transform .45s ease; }
+    body:not(.is-loading) main, body:not(.is-loading) footer { opacity: 1; transform: translateY(0); }
+    @keyframes loader-arrive { from { opacity: 0; transform: scale(.72) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    @keyframes loader-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+    @keyframes loader-progress { from { transform: translateX(-130%); } to { transform: translateX(330%); } }
+    @media (prefers-reduced-motion: reduce) {
+      .loading-screen, main, footer { transition-duration: .01ms !important; }
+      .loader-mark, .loader-progress { animation: none !important; }
+      .loader-progress { width: 100%; }
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(100%, 940px); margin: 0 auto; padding: 72px 24px 56px; }
+    header { margin-bottom: 38px; }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(32px, 6vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+    }
+    .subtitle { margin: 12px 0 0; color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+    .count {
+      margin-top: 26px;
+      color: #686868;
+      font: 11px/1 var(--mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .section-label {
+      margin: 30px 0 12px;
+      color: #777;
+      font: 10px/1.2 var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--card);
+      transition: border-color .16s ease, transform .16s ease;
+    }
+    .card:hover { border-color: #383838; transform: translateY(-2px); }
+    .top { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .icon {
+      width: 42px; height: 42px; flex: 0 0 42px;
+      display: grid; place-items: center;
+      border-radius: 11px; background: #181818; color: #ededed;
+    }
+    .icon svg { width: 23px; height: 23px; }
+    .icon.claude { color: #d97757; }
+    .icon.claude svg { width: 25px; height: 25px; fill: currentColor; stroke: none; }
+    .title-wrap { min-width: 0; }
+    .name { font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 700; line-height: 1.3; }
+    .kind { margin-top: 3px; color: #737373; font: 10px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .version { margin-left: auto; padding-left: 12px; color: var(--muted); white-space: nowrap; font: 12px/1 var(--mono); }
+    .description { min-height: 48px; margin: 18px 0 0; color: var(--soft); font-family: Georgia, "Times New Roman", serif; font-size: 15px; line-height: 1.65; }
+    .meta {
+      display: flex; justify-content: space-between; gap: 12px;
+      margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--line);
+      color: #747474; font: 11px/1.5 var(--mono);
+    }
+    .meta span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .actions { display: flex; gap: 10px; margin-top: 15px; }
+    .action {
+      flex: 1; display: inline-flex; justify-content: center; align-items: center;
+      min-height: 42px; padding: 9px 12px; border: 1px solid var(--line);
+      border-radius: 10px; color: #c9c9c9; text-decoration: none;
+      font: 12px/1.2 var(--mono); transition: border-color .15s, color .15s, background .15s;
+    }
+    .action:hover, .action:focus-visible { border-color: #555; color: #fff; background: #141414; outline: none; }
+    footer {
+      width: min(100%, 940px); margin: 0 auto; padding: 0 24px 48px;
+      color: #666; font: 11px/1.8 var(--mono);
+    }
+    footer a { color: #aaa; text-decoration: none; }
+    footer a:hover { color: #fff; }
+    .empty { padding: 22px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); }
+    @media (min-width: 760px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card { min-height: 245px; }
+    }
+    @media (max-width: 560px) {
+      main { padding: 52px 16px 42px; }
+      footer { padding: 0 16px 36px; }
+      .card { padding: 19px; }
+      .name { font-size: 17px; }
+      .description { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="is-loading">
+  <div class="loading-screen" id="loading-screen" role="status" aria-label="Loading website">
+    <div class="loader-content">
+      <div class="loader-mark"><img src="https://cdn.neya.bar/presence/794/202612/f54c9cbf155fd789.jpg" alt="Loading illustration"></div>
+      <div class="loader-track" aria-hidden="true"><div class="loader-progress"></div></div>
+      <div class="loader-label">Loading plugins</div>
+    </div>
+  </div>
+  <main>
+    <header>
+      <h1>hirotaka plugins</h1>
+      <p class="subtitle">Plugins and themes by Hirotaka for Valenced.</p>
+      <div class="count" id="count">6 add-ons</div>
+    </header>
+
+    <section aria-label="Plugins">
+      <h2 class="section-label">Plugins</h2>
+      <div class="grid" id="plugins"></div>
+    </section>
+
+    <section aria-label="Themes and packs">
+      <h2 class="section-label">Themes &amp; packs</h2>
+      <div class="grid" id="themes"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/hirotakaio/hirotaka-plugin">GitHub repository</a>
+    <span> · </span>
+    <a href="https://valenced.app">Valenced</a>
+  </footer>
+
+  <script>
+    const loadingScreen = document.getElementById("loading-screen");
+    const finishLoading = () => {
+      document.body.classList.remove("is-loading");
+      loadingScreen.classList.add("is-hidden");
+      window.setTimeout(() => loadingScreen.remove(), 500);
+    };
+    window.setTimeout(finishLoading, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 80 : 1050);
+
+    const REPO = "https://github.com/hirotakaio/hirotaka-plugin";
+    const ITEMS = [
+      {
+        name: "Auto-Remove Embed",
+        id: "com.hirotakaio.auto-remove-embed",
+        version: "1.0.2",
+        type: "Plugin",
+        description: "Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept.",
+        path: "plugins/auto-remove-embed",
+        icon: "embed"
+      },
+      {
+        name: "Claude Widget",
+        id: "hirotakaio.claude-widget",
+        version: "1.1.2",
+        type: "Plugin",
+        description: "A tiny pixel Claude character that walks, climbs, types, listens to music, casts spells, investigates and more on top of Discord. Includes 168 styles and draggable physics.",
+        path: "plugins/claude-widget",
+        icon: "spark"
+      },
+      {
+        name: "Notification Ringtone",
+        id: "com.hirotakaio.notification-ringtone",
+        version: "0.2.2",
+        type: "Plugin",
+        status: "Coming soon",
+        description: "Coming soon. Custom notification sound controls are not available yet.",
+        path: "plugins/notification-ringtone",
+        icon: "bell"
+      },
+      {
+        name: "Tsundere Mode",
+        id: "com.hirotakaio.tsundere",
+        version: "1.1.1",
+        type: "Plugin",
+        description: "Tsundere-style message rewriting with style toggles and protected Discord formatting.",
+        path: "plugins/tsundere",
+        icon: "message"
+      },
+      {
+        name: "Minecraft Fonts",
+        id: "hirotakaio.minecraft-fonts",
+        version: "1.0.1",
+        type: "Theme pack",
+        description: "A pixel-style font pack for Discord inspired by classic Minecraft UI typography. Uses the open-licensed Silkscreen font.",
+        path: "themes/minecraft-fonts",
+        icon: "type"
+      },
+      {
+        name: "Mint Green",
+        id: "hirotakaio.mint-green",
+        version: "1.0.5",
+        type: "Theme",
+        description: "An original mint-green Discord theme with coordinated dark and light color palettes.",
+        path: "themes/mint-green",
+        icon: "palette"
+      }
+    ];
+
+    const ICONS = {
+      embed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8 4 12l4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>',
+      spark: '<svg viewBox="0 0 24 24" role="img" aria-label="Claude"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>',
+      bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>',
+      message: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-4-.9L4 20l1.3-3.5A7 7 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7Z"/><path d="M9 11h.01M15 11h.01"/></svg>',
+      type: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M12 6v13M8 19h8"/></svg>',
+      palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.4-3h1.4A3.5 3.5 0 0 0 21 11.2C21 6.7 17 3 12 3Z"/><path d="M7.5 10h.01M11 7h.01M16 8h.01"/></svg>'
+    };
+
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+
+    function reportUrl(item) {
+      const sourcePath = item.path.split("/").map(encodeURIComponent).join("/");
+      const source = REPO + "/tree/main/" + sourcePath;
+      const body = `## Plugin details
+
+- **Plugin:** ${item.name}
+- **Plugin ID:** ${item.id}
+- **Version:** ${item.version}
+- **Source:** ${source}
+
+## Bug description
+
+Describe what is going wrong.
+
+## Steps to reproduce
+
+1.
+2.
+3.
+
+## Expected behavior
+
+What should happen instead?
+
+## Actual behavior
+
+What happens currently?
+
+## Environment
+
+- **Device:**
+- **Android version:**
+- **Valenced version:**
+
+## Additional context
+
+Add screenshots or other relevant details if needed.`;
+
+      return REPO + "/issues/new?" + new URLSearchParams({
+        title: "Bug report: " + item.name + " v" + item.version,
+        body: body
+      }).toString();
+    }
+
+    function renderCard(item) {
+      const source = REPO + "/tree/main/" + item.path;
+      const status = item.status ? '<span class="kind">' + escapeHtml(item.status) + '</span>' : '<span class="kind">' + escapeHtml(item.type) + '</span>';
+      return '<article class="card">' +
+        '<div class="top">' +
+          '<div class="icon' + (item.icon === "spark" ? " claude" : "") + '" aria-hidden="true">' + ICONS[item.icon] + '</div>' +
+          '<div class="title-wrap"><div class="name">' + escapeHtml(item.name) + '</div>' + status + '</div>' +
+          '<span class="version">v' + escapeHtml(item.version) + '</span>' +
+        '</div>' +
+        '<p class="description">' + escapeHtml(item.description) + '</p>' +
+        '<div class="meta"><span>Hirotaka</span><span title="' + escapeHtml(item.id) + '">' + escapeHtml(item.id) + '</span></div>' +
+        '<div class="actions"><a class="action" href="' + source + '" target="_blank" rel="noopener noreferrer">Source code</a>' +
+        '<a class="action" href="' + reportUrl(item) + '" target="_blank" rel="noopener noreferrer">Report bug</a></div>' +
+      '</article>';
+    }
+
+    const plugins = ITEMS.filter(item => item.type === "Plugin");
+    const themes = ITEMS.filter(item => item.type !== "Plugin");
+    document.getElementById("plugins").innerHTML = plugins.map(renderCard).join("");
+    document.getElementById("themes").innerHTML = themes.map(renderCard).join("");
+    document.getElementById("count").textContent = ITEMS.length + " add-ons";
+  </script>
+</body>
+</html>
