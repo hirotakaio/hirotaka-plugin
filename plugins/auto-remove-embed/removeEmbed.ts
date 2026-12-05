@@ -1,7 +1,7 @@
 export interface RemoveEmbedOptions {
   /** Turn the whole plugin on or off. */
   enabled: boolean
-  /** Leave GIF links (Tenor, Giphy, *.gif) alone so they still play. */
+  /** Leave known GIF-provider links and direct GIF files alone. */
   keepGifs: boolean
 }
 
@@ -12,7 +12,9 @@ export const DEFAULT_OPTIONS: RemoveEmbedOptions = {
 
 const MAX_MESSAGE_LENGTH = 2000
 
-const GIF_HOSTS = ['tenor.com', 'giphy.com', 'gfycat.com']
+// Provider page URLs often do not end in .gif. Discord's current GIF picker
+// uses Klipy page links, so recognize the provider domain as well as file URLs.
+const GIF_HOSTS = ['tenor.com', 'giphy.com', 'gfycat.com', 'klipy.com']
 
 // Order matters: protected parts (code, already-wrapped links) are matched
 // first, so a bare link is only matched when it is not inside one of them.
@@ -63,9 +65,9 @@ function isGifLink(link: string) {
 }
 
 /**
- * Wraps bare links in <...> so Discord does not create an embed for them.
- * Links in code, links that are already wrapped, and (optionally) GIF links
- * are left untouched.
+ * Wraps bare links in <...> so Discord does not create an embed.
+ * Links in code, already-wrapped links, and (optionally) GIF-provider links
+ * or direct GIF files are left untouched.
  */
 export function removeEmbeds(
   content: string,
