@@ -1,6 +1,6 @@
 export const STICKER_MAX_SIZE = 160
 export const DEFAULT_SHRINK_PERCENT = 30
-export const SHRINK_PERCENT_OPTIONS = [30, 35, 40, 50] as const
+export const SHRINK_PERCENT_OPTIONS = [10, 15, 20, 25, 30, 35, 40, 50] as const
 
 export type ShrinkPercent = (typeof SHRINK_PERCENT_OPTIONS)[number]
 
@@ -16,7 +16,7 @@ export function isGifSource(source: unknown): boolean {
         ? (source as { uri?: unknown }).uri
         : undefined
 
-  return typeof uri === 'string' && /\.gif(?:$|[?#])/i.test(uri)
+  return typeof uri === 'string' && /\\.gif(?:$|[?#])/i.test(uri)
 }
 
 /** Calculates the selected percentage of the original 160px display edge. */
