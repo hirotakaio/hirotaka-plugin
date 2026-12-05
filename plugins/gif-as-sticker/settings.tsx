@@ -1,6 +1,7 @@
 import { Design } from '@valenced/discord/design'
 import type { PluginSettingsComponent } from '@valenced/plugins/types'
 import type { ComponentProps } from 'react'
+import { Text, View } from 'react-native'
 import {
   DEFAULT_SHRINK_PERCENT,
   getStickerMaxSize,
@@ -20,14 +21,21 @@ type SettingsProps = ComponentProps<
 const previewFrameStyle = {
   width: STICKER_MAX_SIZE,
   height: STICKER_MAX_SIZE,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
+  alignItems: 'center' as const,
+  justifyContent: 'center' as const,
   borderRadius: 12,
-  border: '1px dashed #777',
+  borderWidth: 1,
+  borderStyle: 'dashed' as const,
+  borderColor: '#777',
   backgroundColor: 'rgba(128, 128, 128, 0.08)',
   flexShrink: 0,
-} as const
+}
+
+const previewLabelStyle = {
+  fontSize: 12,
+  color: '#999',
+  textAlign: 'center' as const,
+}
 
 export default function SettingsComponent({ api }: SettingsProps) {
   const settings = api.jsonStorage.use()
@@ -36,12 +44,13 @@ export default function SettingsComponent({ api }: SettingsProps) {
     settings?.shrinkPercent ?? DEFAULT_SHRINK_PERCENT
   const selectedSize = getStickerMaxSize(selectedPercent)
 
-  const save = (patch: Partial<GifStickerSettings>) =>
+  const save = (patch: Partial<GifStickerSettings>) => {
     api.jsonStorage.set({
       enabled: settings?.enabled ?? true,
       shrinkPercent: selectedPercent,
       ...patch,
     })
+  }
 
   return (
     <>
@@ -54,68 +63,72 @@ export default function SettingsComponent({ api }: SettingsProps) {
         />
       </TableRowGroup>
       <TableRowGroup title="Size preview">
-        <div
+        <View
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 20,
-            padding: '16px 12px',
+            flexDirection: 'row',
+            alignItems: 'flex-start',
             flexWrap: 'wrap',
+            gap: 20,
+            padding: 12,
           }}
         >
-          <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
-            <div style={previewFrameStyle}>
-              <div
+          <View style={{ alignItems: 'center', gap: 8 }}>
+            <View style={previewFrameStyle}>
+              <View
                 style={{
                   width: STICKER_MAX_SIZE,
                   height: STICKER_MAX_SIZE,
-                  display: 'grid',
-                  placeItems: 'center',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                   borderRadius: 10,
-                  background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
-                  color: '#fff',
-                  fontWeight: 700,
-                  fontSize: 18,
-                  letterSpacing: 1,
+                  backgroundColor: '#9b59b6',
                 }}
               >
-                GIF
-              </div>
-            </div>
-            <span style={{ fontSize: 12, opacity: 0.75 }}>
+                <Text style={{ color: '#fff', fontWeight: '700', fontSize: 18 }}>
+                  GIF
+                </Text>
+              </View>
+            </View>
+            <Text style={previewLabelStyle}>
               Original · {STICKER_MAX_SIZE}px
-            </span>
-          </div>
-          <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
-            <div style={previewFrameStyle}>
-              <div
+            </Text>
+          </View>
+          <View style={{ alignItems: 'center', gap: 8 }}>
+            <View style={previewFrameStyle}>
+              <View
                 style={{
                   width: selectedSize,
                   height: selectedSize,
-                  display: 'grid',
-                  placeItems: 'center',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                   borderRadius: 7,
-                  background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
-                  color: '#fff',
-                  fontWeight: 700,
-                  fontSize: Math.max(8, selectedSize * 0.18),
-                  letterSpacing: 0.5,
+                  backgroundColor: '#9b59b6',
                   overflow: 'hidden',
                 }}
               >
-                GIF
-              </div>
-            </div>
-            <span style={{ fontSize: 12, fontWeight: 600 }}>
+                <Text
+                  style={{
+                    color: '#fff',
+                    fontWeight: '700',
+                    fontSize: Math.max(8, selectedSize * 0.18),
+                  }}
+                >
+                  GIF
+                </Text>
+              </View>
+            </View>
+            <Text style={{ ...previewLabelStyle, fontWeight: '600', color: '#fff' }}>
               Selected · {selectedSize}px
-            </span>
-          </div>
-        </div>
-        <div style={{ padding: '0 12px 12px', fontSize: 12, opacity: 0.75 }}>
-          The preview compares the selected display edge with the original
-          160px limit. It changes how GIFs appear on your device, not the
-          uploaded file.
-        </div>
+            </Text>
+          </View>
+        </View>
+        <View style={{ paddingHorizontal: 12, paddingBottom: 12 }}>
+          <Text style={previewLabelStyle}>
+            The preview compares the selected display edge with the original
+            160px limit. It changes how GIFs appear on your device, not the
+            uploaded file.
+          </Text>
+        </View>
       </TableRowGroup>
       <TableRowGroup title="Display size">
         {SHRINK_PERCENT_OPTIONS.map(percent => {
