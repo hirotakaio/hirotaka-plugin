@@ -19,13 +19,16 @@ export function isGifSource(source: unknown): boolean {
   return typeof uri === 'string' && /\.gif(?:$|[?#])/i.test(uri)
 }
 
-/** Calculates a bounded display edge after the selected size reduction. */
-export function getStickerMaxSize(shrinkPercent: number): number {
+/** Calculates the selected percentage of the original 160px display edge. */
+export function getStickerMaxSize(sizePercent: number): number {
   const safePercent = SHRINK_PERCENT_OPTIONS.includes(
-    shrinkPercent as ShrinkPercent,
+    sizePercent as ShrinkPercent,
   )
-    ? shrinkPercent
+    ? sizePercent
     : DEFAULT_SHRINK_PERCENT
 
-  return Math.round(STICKER_MAX_SIZE * (1 - safePercent / 100))
+  return Math.round(STICKER_MAX_SIZE * (safePercent / 100))
 }
+
+/** Kept as an alias so existing imports remain compatible. */
+export const getStickerMaxSizeFromReduction = getStickerMaxSize
