@@ -63,6 +63,10 @@ export function setupBadgeViewer(
         name: props.badge.title,
         info_label: props.badge.title,
         description: props.badge.description || props.label,
+        rarity: props.badge.rarity,
+        rarity_color: props.badge.rarityColor,
+        button_label: props.badge.buttonLabel,
+        button_url: props.badge.buttonUrl,
         owned: true,
         hidden: false,
         simple_icon_raster_url: props.source.uri,
@@ -98,6 +102,22 @@ export function setupBadgeViewer(
       directory.emitChange()
     }))
   }))
+
+  cleanup(getModules(
+    withProps<{
+      fetchBadge(...args: unknown[]): unknown
+      fetchBadgeSummary(...args: unknown[]): unknown
+    }>('fetchBadge', 'fetchBadgeSummary'),
+    module => {
+      for (const method of ['fetchBadge', 'fetchBadgeSummary'] as const) {
+        cleanup(instead(module, method, function (args, original) {
+          return isCustomBadgeId(args[0])
+            ? Promise.resolve()
+            : Reflect.apply(original, this, args)
+        }))
+      }
+    },
+  ))
 
   cleanup(getModules(
     withProps<Record<string, unknown>>('MAX_DISPLAYED_PROFILE_BADGES', 'getProfileBadgeIconUrl'),
