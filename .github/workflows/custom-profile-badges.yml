@@ -8,7 +8,7 @@ on:
       - "tsconfig.base.json"
       - ".github/workflows/custom-profile-badges.yml"
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - "plugins/custom-profile-badges/**"
       - "package.json"
