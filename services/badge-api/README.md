@@ -1,32 +1,21 @@
-# Hirotaka Badge API
+# Hirotaka Badge API (Cloudflare Workers + D1)
 
-A small Node.js + SQLite service for storing custom profile badges. Designed to run as a separate Node.js server on Pterodactyl.
+This is the companion backend for the custom profile badge plugin. Cloudflare D1 is SQLite-compatible; badge extension fields are stored as JSON text in `extra_json`.
 
-## Current status
+## Deploy
 
-This is the initial backend scaffold. It provides public badge reads and temporary admin-only create/delete endpoints for testing. **Do not put `ADMIN_API_KEY` in a Valenced plugin or distribute it to users.** Anyone who extracts a client-side plugin secret could publish or delete data.
+1. Create a Cloudflare account and open Workers & Pages.
+2. Create a D1 database named `hirotaka-badges`.
+3. Replace the placeholder `database_id` in `wrangler.toml` with the ID Cloudflare provides.
+4. Install Wrangler and deploy the Worker from this directory.
+5. Apply the schema migration with Wrangler's D1 migration command.
+6. Test `/health`, then `/v1/users/<Discord-user-ID>/badges`.
 
-For public multi-user publishing, the next required step is Discord OAuth2 account verification. The API must derive the badge owner from the verified Discord identity, enforce ownership on edits/deletes, and never trust a client-supplied owner ID. The plugin has not been connected to this API yet.
+## API
 
-## Run on Pterodactyl
+- `GET /health` — service health.
+- `GET /v1/users/:discordUserId/badges` — public badge list for a Discord account.
 
-1. Create a separate Node.js server and set its startup command to `npm start`.
-2. Upload this folder's contents to that server.
-3. Install dependencies with `npm install`.
-4. Copy `.env.example` to `.env` and set a random `ADMIN_API_KEY` of at least 32 characters.
-5. Set `DATABASE_PATH` to a persistent location on the server, such as `./data/badges.sqlite`. Do not store the database in a temporary directory.
-6. Set the allocated server port in `PORT`, then start the server.
-7. Put the API behind HTTPS before allowing public use.
+The public API is read-only at this stage. Publishing, editing, and deleting badges must be added after Discord OAuth2 identity verification and owner-based authorization. Never put an admin secret in the distributed plugin.
 
-## Endpoints
-
-- `GET /health` — health check.
-- `GET /v1/users/:userId/badges` — public badges for a Discord user ID.
-- `POST /v1/badges` — admin-key protected test creation.
-- `DELETE /v1/badges/:id` — admin-key protected test deletion.
-
-The write endpoints are for controlled setup/testing only until Discord OAuth2 ownership checks are implemented.
-
-## Badge fields
-
-`title`, `subtitle`, `description`, `iconUrl` (HTTPS), `rarity`, `rarityColor`, `buttonLabel`, and `buttonUrl` (HTTPS). Badges are not official Discord achievements; they are community-created profile decorations.
+D1 has plan and storage quotas; it is not unlimited. Keep badge icons on an HTTPS image host and store their URLs rather than image binaries in the database.
