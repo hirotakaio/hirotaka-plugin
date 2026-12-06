@@ -2,6 +2,7 @@ import { ToastActionCreators } from '@valenced/discord/actions'
 import { onFluxEventDispatched } from '@valenced/discord/flux'
 import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
+import { instead } from '@valenced/patcher'
 import {
   DEFAULTS,
   createLimiter,
@@ -32,23 +33,55 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
     // Our own replies, so they never count as "you sent a message".
     const sent: { channelId: string; content: string; t: number }[] = []
 
-    const say = (text: string) => {
-      logger.log(`Auto Responder: ${text}`)
-      if (!DEBUG) return
+    const toast = (text: string) => {
       try {
         ToastActionCreators.open(`auto-responder-${Date.now()}-${toastSeq++}`, {
           text: `AutoResponder: ${text}`.slice(0, 140),
         })
       } catch {}
     }
+    const say = (text: string) => {
+      logger.log(`Auto Responder: ${text}`)
+      if (DEBUG) toast(text)
+    }
 
     const settings = () => sanitize(jsonStorage.cache)
     const save = (patch: Partial<ResponderSettings>) =>
       jsonStorage.set({ ...settings(), ...patch })
 
+    // /afk          toggle AFK
+    // /afk off      turn AFK off
+    // /afk <text>   turn AFK on with this message
+    const handleAfkCommand = (arg: string) => {
+      const s = settings()
+      const word = arg.toLowerCase()
+      if (word === 'off' || (!arg && s.afkOn)) {
+        save({ afkOn: false, afkSince: 0 })
+        toast('AFK is off.')
+        return
+      }
+      save({
+        enabled: true,
+        afkOn: true,
+        afkSince: Date.now(),
+        afkMessage: arg || s.afkMessage,
+      })
+      toast(`AFK is on: ${(arg || s.afkMessage).slice(0, 80)}`)
+    }
+
     cleanup(
       getModules(withProps<any>('sendMessage'), module => {
         if (typeof module.sendMessage === 'function') sender = module
+        cleanup(
+          instead(module, 'sendMessage', (args: any[], original: (...a: any[]) => unknown) => {
+            const content = args[1]?.content
+            const match =
+              typeof content === 'string' ? /^\/afk(?:\s+([\s\S]*))?$/i.exec(content.trim()) : null
+            if (!match) return original(...args)
+            handleAfkCommand((match[1] ?? '').trim())
+            return undefined
+          }),
+        )
       }),
       getModules(withProps<any>('startTyping'), module => {
         if (typeof module.startTyping === 'function') typing = module
@@ -113,10 +146,14 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
       if (Number.isFinite(age) && age > MAX_MESSAGE_AGE_MS) return
 
       const content: string = typeof message.content === 'string' ? message.content : ''
+      const mentionList: any[] = Array.isArray(message.mentions) ? message.mentions : []
       const mentioned =
         !message.mention_everyone &&
-        (Boolean(message.mentions?.some((u: any) => u?.id === myId)) ||
-          message.referenced_message?.author?.id === myId)
+        !message.mentionEveryone &&
+        (mentionList.some((u: any) => (typeof u === 'string' ? u : u?.id) === myId) ||
+          content.includes(`<@${myId}>`) ||
+          content.includes(`<@!${myId}>`) ||
+          (message.referenced_message ?? message.referencedMessage)?.author?.id === myId)
 
       // Only DMs and mentions matter. Everything else stays quiet.
       if (!isDm && !mentioned) return
@@ -150,7 +187,19 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
             channelId,
             { content: reply, tts: false, invalidEmojis: [], validNonShortcutEmojis: [] },
             false,
-            { location: 'auto-responder' },
+            {
+              location: 'auto-responder',
+              // In servers, show it as a reply to the message that mentioned you.
+              ...(isDm || !message.id
+                ? {}
+                : {
+                    messageReference: {
+                      guild_id: guildId,
+                      channel_id: channelId,
+                      message_id: message.id,
+                    },
+                  }),
+            },
           )
           say(`replied to ${name}.`)
           addLog({
