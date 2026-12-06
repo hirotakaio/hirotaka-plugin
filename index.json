@@ -13,7 +13,7 @@
       "versions": {
         "1.0.3": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.auto-remove-embed@1.0.3.zip",
-          "sha256": "2b623f0b8204bf93822564924e8ce238a7a25e8f5c960d9be5c5ec80b66f6b2f",
+          "sha256": "dda1e428757a6c21472d0c06e60d1200c2586a275f3d5ecef78792c3dd6a44a1",
           "size": 2185,
           "dependencies": {
             "valenced.api": {
@@ -36,7 +36,7 @@
       "versions": {
         "1.3.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.gif-as-sticker@1.3.1.zip",
-          "sha256": "190b58128de99666f7418beb26e7ddc4f64cfdc75f83beb85d30252c018eba29",
+          "sha256": "0eeda49436d41208633a23cdf352510e27d58f6d63815cfe3b27ba36331f6f03",
           "size": 1699,
           "dependencies": {
             "valenced.api": {
@@ -59,7 +59,7 @@
       "versions": {
         "0.3.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.notification-ringtone@0.3.2.zip",
-          "sha256": "6361e4848e6cfc2f847d823f5b4c7519c860bc3e8e7965847251eb59c2904c22",
+          "sha256": "0a1521a5e7ec7cdf48871f8ad44f00335c047f1a022f7d83d3e3dad0bb27f2ef",
           "size": 5241,
           "dependencies": {
             "valenced.api": {
@@ -85,7 +85,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.tsundere@1.1.1.zip",
-          "sha256": "a6c88db269ec8f54620f89ad61c3e7d05772a69d1263587070393acc07031870",
+          "sha256": "bf4d83b64ef9dd2618f367e21a171eadf2b28403809a226d7a86b296e40bd471",
           "size": 10438,
           "dependencies": {
             "valenced.api": {
@@ -108,7 +108,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.claude-widget@1.1.2.zip",
-          "sha256": "81d50862d83cc0433938def369395823a926608ba2ef06c23955993812884e5c",
+          "sha256": "fc27b009b088cd2e511686b8a16941a945b4dae623a8c349c55098d8bb398e48",
           "size": 9176,
           "dependencies": {
             "valenced.api": {
@@ -131,7 +131,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.minecraft-fonts@1.0.1.zip",
-          "sha256": "f9524e015ec74c54f78e1f48db3e8865e216a07b2f72dcd78c8d4752ec11120f",
+          "sha256": "5b86a9a88900397542347b65b5231f4f1e8db930f9ec60b782d0aab0ed021cf7",
           "size": 25822,
           "dependencies": {
             "valenced.api": {
@@ -157,8 +157,34 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.mint-green@1.0.5.zip",
-          "sha256": "ae4c1285e8ba19d112a8361d8e761228312561f0d2df768687ce111c17093b7d",
+          "sha256": "16a2ed8300ef7795aa399e6cce725ebfa3c1993cfa0b24e4233753db129bc1b0",
           "size": 2063,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "valenced.api.themes": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
+    "hirotakaio.sakura-petals": {
+      "name": "Sakura Petals",
+      "description": "A soft cherry-blossom Discord theme with gently falling, swaying and fluttering petals. Pink palettes for all four base themes, with settings for density, speed, size and colors.",
+      "author": "Hirotaka (https://github.com/hirotakaio)",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.sakura-petals@1.0.0.zip",
+          "sha256": "1a520e6ac78931aeff310800bc096350a21ed11825729c8dcf876f7d5c51882e",
+          "size": 5079,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
