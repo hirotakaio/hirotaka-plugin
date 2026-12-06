@@ -4,7 +4,7 @@
   "name": "Link Safety Badge",
   "description": "Adds a small 🟢 / 🟡 / 🔴 badge after links in messages so you can spot scam, phishing and look-alike links. Checks run locally.",
   "author": "Hirotaka (https://github.com/hirotakaio \"GitHub\") (https://discord.com/users/958675374223532062 \"Discord\")",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
