@@ -1,0 +1,9 @@
+name = "hirotaka-badge-api"
+main = "src/worker.js"
+compatibility_date = "2026-12-06"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hirotaka-badges"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
