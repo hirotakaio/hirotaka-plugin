@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "hirotakaio.sakura-petals",
+  "name": "Sakura Petals",
+  "description": "A soft cherry-blossom Discord theme with gently falling, swaying and fluttering petals. Pink palettes for all four base themes, with settings for density, speed, size and colors.",
+  "author": "Hirotaka (https://github.com/hirotakaio)",
+  "version": "1.0.0",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    },
+    "valenced.api.themes": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
