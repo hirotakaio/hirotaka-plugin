@@ -42,7 +42,6 @@ export default plugin<{ jsonStorage: PetalSettings }>({
             midnight: midnightColors,
             light: lightColors,
           },
-          // Semantic overrides are sufficient; no Discord raw palette tokens need changing.
           raw: {},
         }
       },
@@ -51,20 +50,17 @@ export default plugin<{ jsonStorage: PetalSettings }>({
 
   start({ cleanup, jsonStorage, logger, plugin }) {
     setStorage(jsonStorage)
-    cleanup(() => {
-      setStorage(undefined)
-      releaseOwner()
-    })
+    cleanup(releaseOwner)
 
-    // The petals are drawn on top of the app root. Several providers can
-    // exist, but only one layer ever shows (see the owner check in Petals.tsx).
     const patched = new WeakSet<object>()
-    let mounted = 0
+    let patchedCount = 0
+
     cleanup(
       getModules(withProps<SafeAreaModule>('SafeAreaProvider'), module => {
         if (typeof module.SafeAreaProvider !== 'function') return
         if (patched.has(module)) return
         patched.add(module)
+
         try {
           cleanup(
             after(module, 'SafeAreaProvider', (result: unknown) => {
@@ -75,22 +71,22 @@ export default plugin<{ jsonStorage: PetalSettings }>({
                   result as never,
                   React.createElement(SakuraPetals),
                 )
-              } catch {
+              } catch (error) {
+                logger.log('Sakura Petals: failed to attach overlay', error)
                 return result
               }
             }),
           )
-          mounted++
+          patchedCount++
         } catch (error) {
-          logger.log('Sakura Petals: could not patch one module', error)
+          logger.log('Sakura Petals: could not patch a SafeAreaProvider', error)
         }
       }),
     )
 
-    // Started from the UI after launch: the app root is already drawn.
     if (plugin.startedLate) plugin.requireReload()
 
-    logger.log(`Sakura Petals loaded (${mounted} mount point(s) so far).`)
+    logger.log(`Sakura Petals loaded (${patchedCount} provider module(s) patched).`)
   },
 
   SettingsComponent,

@@ -42,15 +42,17 @@ function randomPetal(w: number, h: number, scatter: boolean): Petal {
 
 /** Creates a fresh set of petals spread over the screen. */
 export function createPetals(count: number, w: number, h: number): Petal[] {
+  const safeCount = Math.max(0, Math.floor(count))
   const petals: Petal[] = []
-  for (let i = 0; i < count; i++) petals.push(randomPetal(w, h, true))
+  for (let i = 0; i < safeCount; i++) petals.push(randomPetal(w, h, true))
   return petals
 }
 
 /** Adds or removes petals so exactly `count` remain. */
 export function resize(petals: Petal[], count: number, w: number, h: number) {
-  while (petals.length > count) petals.pop()
-  while (petals.length < count) petals.push(randomPetal(w, h, false))
+  const safeCount = Math.max(0, Math.floor(count))
+  while (petals.length > safeCount) petals.pop()
+  while (petals.length < safeCount) petals.push(randomPetal(w, h, false))
 }
 
 /** Moves every petal forward by `dtMs` milliseconds. */
@@ -63,31 +65,30 @@ export function step(
   wind: boolean,
   now: number,
 ) {
-  // A long pause (app in the background) must not make petals jump.
+  // Clamp large pauses (for example, returning from the background).
   const dt = Math.min(Math.max(dtMs, 0), 100) / 1000
+  const safeSpeed = Number.isFinite(speed) ? Math.max(0, speed) : 1
   const gust = wind
     ? Math.sin(now / 3700) * 14 + Math.sin(now / 1300) * 6 + 4
     : 0
-  for (const p of petals) {
-    p.swayPhase += p.swayFreq * dt
-    p.y += p.fall * speed * dt
-    p.x += (gust + Math.cos(p.swayPhase) * p.swayAmp * p.swayFreq) * dt * speed
-    p.rot += p.spin * dt * speed
-    p.flip += p.flipSpeed * dt * speed
 
-    if (p.x < -50) p.x = w + 50
-    else if (p.x > w + 50) p.x = -50
+  for (const petal of petals) {
+    petal.swayPhase += petal.swayFreq * dt
+    petal.y += petal.fall * safeSpeed * dt
+    petal.x +=
+      (gust + Math.cos(petal.swayPhase) * petal.swayAmp * petal.swayFreq) *
+      dt *
+      safeSpeed
+    petal.rot += petal.spin * dt * safeSpeed
+    petal.flip += petal.flipSpeed * dt * safeSpeed
 
-    if (p.y > h + 30) {
-      const fresh = randomPetal(w, h, false)
-      p.x = fresh.x
-      p.y = fresh.y
-      p.scale = fresh.scale
-      p.fall = fresh.fall
-      p.swayAmp = fresh.swayAmp
-      p.swayFreq = fresh.swayFreq
-      p.alpha = fresh.alpha
-      p.color = fresh.color
+    if (petal.x < -50) petal.x = w + 50
+    else if (petal.x > w + 50) petal.x = -50
+
+    if (petal.y > h + 30) {
+      // Reset every field; otherwise a respawned petal inherits the old
+      // rotation, spin and flutter phase.
+      Object.assign(petal, randomPetal(w, h, false))
     }
   }
 }

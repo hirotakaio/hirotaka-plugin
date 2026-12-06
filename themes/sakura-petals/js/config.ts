@@ -59,20 +59,28 @@ export const PALETTES = [
 /** Milliseconds between animation frames (about 25 fps). */
 export const FRAME_MS = 40
 
-const index = (value: unknown, length: number, fallback: number) =>
-  typeof value === 'number' && Number.isInteger(value) && value >= 0
-    ? value % length
+function validIndex(value: unknown, length: number, fallback: number): number {
+  return typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value < length
+    ? value
     : fallback
+}
 
-/** Makes any stored value safe to use. */
+/** Makes persisted settings safe without coercing malformed values. */
 export function sanitize(raw?: Partial<PetalSettings> | null): PetalSettings {
-  const s = { ...DEFAULT_SETTINGS, ...(raw ?? {}) }
+  const settings = raw ?? DEFAULT_SETTINGS
+
   return {
-    enabled: Boolean(s.enabled),
-    density: index(s.density, DENSITIES.length, 1),
-    speed: index(s.speed, SPEEDS.length, 1),
-    size: index(s.size, SIZES.length, 1),
-    palette: index(s.palette, PALETTES.length, 0),
-    wind: Boolean(s.wind),
+    enabled:
+      typeof settings.enabled === 'boolean'
+        ? settings.enabled
+        : DEFAULT_SETTINGS.enabled,
+    density: validIndex(settings.density, DENSITIES.length, DEFAULT_SETTINGS.density),
+    speed: validIndex(settings.speed, SPEEDS.length, DEFAULT_SETTINGS.speed),
+    size: validIndex(settings.size, SIZES.length, DEFAULT_SETTINGS.size),
+    palette: validIndex(settings.palette, PALETTES.length, DEFAULT_SETTINGS.palette),
+    wind: typeof settings.wind === 'boolean' ? settings.wind : DEFAULT_SETTINGS.wind,
   }
 }
