@@ -13,7 +13,7 @@
       "versions": {
         "1.0.3": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.auto-remove-embed@1.0.3.zip",
-          "sha256": "fece878701a15b01fbb3a74462816360348109c1d94882128e281c6f480674cd",
+          "sha256": "17448954e119c1c5c10fef09c058d98e6fd5f3cd0b9c64c6c46cade1b4895114",
           "size": 2185,
           "dependencies": {
             "valenced.api": {
@@ -36,7 +36,7 @@
       "versions": {
         "1.3.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.gif-as-sticker@1.3.1.zip",
-          "sha256": "91b5038fb4c01a7838a12765ee9cd8d31c81d2eb189f0cfe2ad2e61cc9218c43",
+          "sha256": "42d12faf7e70eafded758bf8e247adb97efc350a595e58ef5481b9a5c63a222a",
           "size": 1699,
           "dependencies": {
             "valenced.api": {
@@ -59,7 +59,7 @@
       "versions": {
         "0.3.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.notification-ringtone@0.3.2.zip",
-          "sha256": "b73a98ce83284265b096e59c0776768e94446b4bbbdf67b1484eff950d82b306",
+          "sha256": "5c1ba9b9e50ef4e9d1f5c0d11f8c3e4f554d8409bec477022738616de1073ce2",
           "size": 5241,
           "dependencies": {
             "valenced.api": {
@@ -85,7 +85,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.tsundere@1.1.1.zip",
-          "sha256": "b11e01d26a26066339d832f6922c723c3c3772db9b0b03216435316a1b27d5a8",
+          "sha256": "d4c5d4f708514c895bd0153e7e4d12097e79e02f8aab5b4d7d7e3db2ff233e2a",
           "size": 10438,
           "dependencies": {
             "valenced.api": {
@@ -108,7 +108,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.claude-widget@1.1.2.zip",
-          "sha256": "c7e01317d38ad508bc9b6a73ee7ba920729f6719094a18d6368f2c3574f5c669",
+          "sha256": "a83dfd0330835f1bd43ee03a2e8e8637a3c1d307e179c828f4a76e771b988ed1",
           "size": 9176,
           "dependencies": {
             "valenced.api": {
@@ -131,7 +131,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.minecraft-fonts@1.0.1.zip",
-          "sha256": "45dc2a6939df013be809a5654be1a6002cae76918f5b3c7317da19dbd3ebfc5d",
+          "sha256": "66eb449ff15208c4e7540d2b5aebca3eca672b4a4395c5e583ff84bf2eecd677",
           "size": 25822,
           "dependencies": {
             "valenced.api": {
@@ -157,7 +157,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.mint-green@1.0.5.zip",
-          "sha256": "1519c3ff2212a578909631a8157cc2936c7599bf7f071d2cd0b02ca14fdf0a5a",
+          "sha256": "fae615c835c52d905000c47c8a4dac0559fac24e0fb17a00acf2a252e73115dc",
           "size": 2063,
           "dependencies": {
             "valenced.api": {
@@ -183,7 +183,7 @@
       "versions": {
         "1.0.0": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.sakura-petals@1.0.0.zip",
-          "sha256": "ff85bc851e76b7011cdcf3671640701afa035789f1af9693ee27ccba7a3fbdf3",
+          "sha256": "2310000ead723516be7ca74782b138dca1a53bc2588841be9c31ad22c95dc996",
           "size": 5210,
           "dependencies": {
             "valenced.api": {
