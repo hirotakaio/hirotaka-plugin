@@ -41,6 +41,84 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Automatically bump changed plugin versions
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+
+          const base = process.env.BASE_SHA;
+          const head = process.env.HEAD_SHA;
+
+          if (!base || !head || /^0+$/.test(base)) {
+            console.log('No previous push commit is available; skipping automatic version bumps.');
+            process.exit(0);
+          }
+
+          try {
+            execFileSync('git', ['cat-file', '-e', `${base}^{commit}`], { stdio: 'ignore' });
+          } catch {
+            console.log('Previous commit is unavailable; skipping automatic version bumps.');
+            process.exit(0);
+          }
+
+          const changed = execFileSync('git', ['diff', '--name-only', base, head], { encoding: 'utf8' })
+            .split('\n')
+            .filter(Boolean);
+
+          const packages = new Set();
+          for (const file of changed) {
+            const match = file.match(/^(plugins|themes)\/([^/]+)\//);
+            if (match) packages.add(`${match[1]}/${match[2]}`);
+          }
+
+          let bumped = 0;
+          for (const directory of [...packages].sort()) {
+            const manifestPath = `${directory}/manifest.json`;
+            if (!fs.existsSync(manifestPath)) continue;
+
+            let current;
+            let previous;
+            try {
+              current = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+              previous = JSON.parse(execFileSync('git', ['show', `${base}:${manifestPath}`], { encoding: 'utf8' }));
+            } catch {
+              console.log(`Skipping ${directory}: no valid previous manifest.`);
+              continue;
+            }
+
+            if (typeof current.version !== 'string' || current.version !== previous.version) {
+              console.log(`Skipping ${directory}: version was changed manually or is missing.`);
+              continue;
+            }
+
+            const match = current.version.match(/^(\d+)\.(\d+)\.(\d+)$/);
+            if (!match) {
+              throw new Error(`${manifestPath} uses unsupported version format: ${current.version}`);
+            }
+
+            current.version = `${match[1]}.${match[2]}.${Number(match[3]) + 1}`;
+            fs.writeFileSync(manifestPath, `${JSON.stringify(current, null, 2)}\n`);
+            console.log(`Bumped ${directory}: ${previous.version} -> ${current.version}`);
+            bumped++;
+          }
+
+          if (bumped > 0) {
+            execFileSync('git', ['config', 'user.name', 'github-actions[bot]']);
+            execFileSync('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
+            execFileSync('git', ['add', 'plugins', 'themes']);
+            execFileSync('git', ['commit', '-m', 'chore: automatically bump changed plugin versions']);
+            execFileSync('git', ['push', 'origin', 'HEAD:main'], { stdio: 'inherit' });
+          } else {
+            console.log('No automatic version bumps were needed.');
+          }
+          NODE
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
