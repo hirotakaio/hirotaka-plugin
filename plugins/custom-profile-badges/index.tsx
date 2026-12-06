@@ -80,9 +80,7 @@ export default plugin<{ jsonStorage: BadgeSettings }>({
         if (!user?.userId || !Array.isArray(result)) return result
         const settings = { ...DEFAULT_SETTINGS, ...jsonStorage.cache }
         const ownProfile = user.userId === userStore?.getCurrentUser()?.id
-        if (!ownProfile) {
-          void fetchUserBadges(settings.apiUrl, user.userId).catch(error => plugin.reportError(error))
-        }
+        void fetchUserBadges(settings.apiUrl, user.userId).catch(error => plugin.reportError(error))
         return addBadges(result, user.userId, ownProfile ? settings.badges : [])
       }))
     }, { returnNamespace: true, max: Infinity }))
