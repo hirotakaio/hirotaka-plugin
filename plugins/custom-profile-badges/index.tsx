@@ -16,7 +16,7 @@ const users = new Map<string, CustomBadge[]>()
 const props = new Map<string, CustomProps>()
 const listeners = new Set<() => void>()
 let version = 0
-let currentUserId: string | undefined
+let userStore: UserStore | undefined
 const inFlight = new Map<string, Promise<void>>()
 const lastFetched = new Map<string, number>()
 const refreshInterval = 5 * 60 * 1000
@@ -62,12 +62,12 @@ export default plugin<{ jsonStorage: BadgeSettings }>({
   jsonStorage: { load: true, default: DEFAULT_SETTINGS },
   start({ cleanup, jsonStorage, plugin }) {
     cleanup(getStore<UserStore>('UserStore', value => {
-      currentUserId = value.getCurrentUser()?.id
+      userStore = value
     }))
     cleanup(jsonStorage.subscribe(() => notify()))
     cleanup(() => {
       users.clear(); props.clear(); inFlight.clear(); lastFetched.clear()
-      currentUserId = undefined
+      userStore = undefined
       notify()
     })
 
@@ -79,7 +79,7 @@ export default plugin<{ jsonStorage: BadgeSettings }>({
         const user = args[0]
         if (!user?.userId || !Array.isArray(result)) return result
         const settings = { ...DEFAULT_SETTINGS, ...jsonStorage.cache }
-        const ownProfile = user.userId === currentUserId
+        const ownProfile = user.userId === userStore?.getCurrentUser()?.id
         if (!ownProfile) {
           void fetchUserBadges(settings.apiUrl, user.userId).catch(error => plugin.reportError(error))
         }
