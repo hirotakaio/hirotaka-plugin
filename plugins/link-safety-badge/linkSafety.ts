@@ -15,10 +15,19 @@ export const DEFAULT_OPTIONS: LinkSafetyOptions = {
   showSafe: true,
 }
 
+// Paste your custom emoji here, like '<:safe:123456789012345678>'.
+// Animated ones look like '<a:safe:123456789012345678>'.
+// Keep the unicode ones until you have the IDs.
 export const BADGES: Record<Level, string> = {
   safe: '🟢',
   warn: '🟡',
   risky: '🔴',
+}
+
+export const LABELS: Record<Level, string> = {
+  safe: 'Safe',
+  warn: 'Careful',
+  risky: 'Risky',
 }
 
 const TRUSTED = new Set([
@@ -80,7 +89,7 @@ const SECOND_LEVEL = new Set(['co', 'com', 'org', 'net', 'gov', 'ac', 'edu'])
 
 const URL_PATTERN = /https?:\/\/[^\s<>()]+/gi
 const TRAILING = /[.,!?;:'"*_~]+$/
-const ALREADY_BADGED = /^ (?:🟢|🟡|🔴)/u
+const ALREADY_BADGED = /^ \| \S+ (?:Safe|Careful|Risky)/
 
 function registrable(host: string): string {
   const parts = host.split('.')
@@ -175,6 +184,6 @@ export function badgeContent(content: string, options: LinkSafetyOptions): strin
 
     const verdict = checkLink(trimmed)
     if (verdict.level === 'safe' && !options.showSafe) return found
-    return `${trimmed} ${BADGES[verdict.level]}${tail}`
+    return `${trimmed} | ${BADGES[verdict.level]} ${LABELS[verdict.level]}${tail}`
   })
 }
