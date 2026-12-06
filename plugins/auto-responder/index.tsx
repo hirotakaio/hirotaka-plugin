@@ -1,3 +1,4 @@
+import { ToastActionCreators } from '@valenced/discord/actions'
 import { onFluxEventDispatched } from '@valenced/discord/flux'
 import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
@@ -13,6 +14,8 @@ import type { LogEntry, ResponderSettings } from './responder'
 import SettingsComponent from './settings'
 
 const MAX_MESSAGE_AGE_MS = 2 * 60_000
+// Debug toasts. Set to false once everything works.
+const DEBUG = true
 
 export default plugin<{ jsonStorage: ResponderSettings }>({
   jsonStorage: {
@@ -25,8 +28,19 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
     let myId: string | undefined
     let sender: any
     let typing: any
+    let toastSeq = 0
     // Our own replies, so they never count as "you sent a message".
     const sent: { channelId: string; content: string; t: number }[] = []
+
+    const say = (text: string) => {
+      logger.log(`Auto Responder: ${text}`)
+      if (!DEBUG) return
+      try {
+        ToastActionCreators.open(`auto-responder-${Date.now()}-${toastSeq++}`, {
+          text: `AutoResponder: ${text}`.slice(0, 140),
+        })
+      } catch {}
+    }
 
     const settings = () => sanitize(jsonStorage.cache)
     const save = (patch: Partial<ResponderSettings>) =>
@@ -50,6 +64,14 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
       }),
     )
 
+    // One toast after start: shows which parts were found.
+    const report = setTimeout(() => {
+      say(
+        `loaded. send=${sender ? 'ok' : 'MISSING'} typing=${typing ? 'ok' : 'missing'} you=${myId ? 'ok' : 'MISSING'}`,
+      )
+    }, 2500)
+    cleanup(() => clearTimeout(report))
+
     const isOwnAutoReply = (message: any) => {
       const now = Date.now()
       while (sent.length && now - sent[0].t > 60_000) sent.shift()
@@ -65,15 +87,23 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
       const message = payload?.message
       if (!message || payload.optimistic) return
       const s = settings()
-      if (!s.enabled || !myId) return
 
       const authorId: string | undefined = message.author?.id
       if (!authorId) return
+      const guildId: string | undefined = payload.guildId ?? message.guild_id
+      const isDm = !guildId
+
+      if (!myId) {
+        if (isDm) say('cannot find your user id. Restart Discord once.')
+        return
+      }
 
       // You wrote something yourself: end AFK if that is turned on.
       if (authorId === myId) {
-        if (isOwnAutoReply(message)) return
-        if (s.afkOn && s.autoDisableAfk) save({ afkOn: false })
+        if (s.enabled && !isOwnAutoReply(message) && s.afkOn && s.autoDisableAfk) {
+          save({ afkOn: false })
+          say('AFK turned off because you sent a message.')
+        }
         return
       }
 
@@ -83,33 +113,37 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
       if (Number.isFinite(age) && age > MAX_MESSAGE_AGE_MS) return
 
       const content: string = typeof message.content === 'string' ? message.content : ''
-      const guildId: string | undefined = payload.guildId ?? message.guild_id
-      const isDm = !guildId
       const mentioned =
         !message.mention_everyone &&
         (Boolean(message.mentions?.some((u: any) => u?.id === myId)) ||
           message.referenced_message?.author?.id === myId)
 
-      if (isDm ? !s.replyDms : !(mentioned && s.replyMentions)) return
+      // Only DMs and mentions matter. Everything else stays quiet.
+      if (!isDm && !mentioned) return
 
-      if (guildId && s.blockServers.includes(guildId)) return
-      if (s.blockUsers.includes(authorId)) return
-      if (s.blockChannels.includes(message.channel_id)) return
-      if (isIgnored(content, s.ignoreWords)) return
+      if (!s.enabled) return say('stopped: Enable Auto Responder switch is off.')
+      if (isDm && !s.replyDms) return say('stopped: Reply to DMs is off.')
+      if (!isDm && !s.replyMentions) return say('stopped: Reply when mentioned is off.')
+      if (guildId && s.blockServers.includes(guildId)) return say('stopped: server blacklisted.')
+      if (s.blockUsers.includes(authorId)) return say('stopped: user blacklisted.')
+      if (s.blockChannels.includes(message.channel_id)) return say('stopped: channel blacklisted.')
+      if (isIgnored(content, s.ignoreWords)) return say('stopped: ignored keyword or prefix.')
 
       const rule = findRule(content, s.rules)
-      if (!rule && !s.afkOn) return
+      if (!rule && !s.afkOn) return say('stopped: AFK is off and no rule matched.')
       const template = rule ? rule.reply : s.afkMessage
-      if (!template.trim()) return
+      if (!template.trim()) return say('stopped: reply text is empty.')
 
-      if (!limiter.take(authorId, s.cooldownSec, s.maxPerMinute)) return
+      if (!limiter.take(authorId, s.cooldownSec, s.maxPerMinute)) {
+        return say('stopped: cooldown or per-minute limit.')
+      }
 
       const name = message.author.global_name ?? message.author.username ?? 'there'
       const reply = render(template, { user: name, userId: authorId, since: s.afkSince })
       const channelId: string = message.channel_id
 
       const send = () => {
-        if (!sender) return
+        if (!sender) return say('FAILED: send module not found.')
         try {
           sent.push({ channelId, content: reply, t: Date.now() })
           sender.sendMessage(
@@ -118,6 +152,7 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
             false,
             { location: 'auto-responder' },
           )
+          say(`replied to ${name}.`)
           addLog({
             t: Date.now(),
             kind: rule ? 'rule' : 'afk',
@@ -128,7 +163,7 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
             reply,
           })
         } catch (error) {
-          logger.log('Auto Responder: send failed', error)
+          say(`FAILED to send: ${String((error as Error)?.message ?? error)}`)
         }
       }
 
@@ -147,7 +182,7 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
         try {
           handle(payload)
         } catch (error) {
-          logger.log('Auto Responder: handler failed', error)
+          say(`handler error: ${String((error as Error)?.message ?? error)}`)
         }
         return payload
       }),
