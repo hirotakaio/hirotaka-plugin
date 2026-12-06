@@ -18,6 +18,14 @@ export interface BadgeSettings {
   apiUrl: string
 }
 
+export interface BadgeProps {
+  id: string
+  userId: string
+  source: { uri: string }
+  label: string
+  badge: CustomBadge
+}
+
 export const DEFAULT_SETTINGS: BadgeSettings = { badges: [], apiUrl: '' }
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
@@ -27,17 +35,23 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 export function isHttpUrl(value: string): boolean {
   try {
     const url = new URL(value)
-    return url.protocol === 'https:' || url.protocol === 'http:'
+    return (url.protocol === 'https:' || url.protocol === 'http:') &&
+      url.username === '' && url.password === ''
   } catch {
     return false
   }
 }
 
+export function isCustomBadgeId(value: unknown): value is string {
+  return typeof value === 'string' && value.startsWith('cpb-')
+}
+
 export function normalizeBadge(value: unknown): CustomBadge | undefined {
   if (!isRecord(value)) return
   const { id, title, iconUrl } = value
-  if (typeof id !== 'string' || typeof title !== 'string' || !title.trim() ||
-      typeof iconUrl !== 'string' || !isHttpUrl(iconUrl)) return
+  if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(id) ||
+      typeof title !== 'string' || !title.trim() || typeof iconUrl !== 'string' ||
+      !isHttpUrl(iconUrl)) return
   const text = (key: string, fallback = '') =>
     typeof value[key] === 'string' ? value[key] as string : fallback
   const rarity = text('rarity', 'Common')
@@ -67,4 +81,49 @@ export function parseRemoteBadges(value: unknown): CustomBadge[] {
       buttonUrl: item.buttonUrl ?? item.button_url, enabled: item.enabled,
     })
   }).filter((item): item is CustomBadge => !!item)
+}
+
+export function createBadgeStore() {
+  let users = new Map<string, CustomBadge[]>()
+  let version = 0
+  const listeners = new Set<() => void>()
+  const props = new Map<string, BadgeProps>()
+
+  function notify() {
+    props.clear()
+    version++
+    for (const listener of listeners) listener()
+  }
+
+  return {
+    subscribe(listener: () => void) {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    getSnapshot: () => version,
+    setUserBadges(userId: string, badges: CustomBadge[]) {
+      users = new Map(users)
+      users.set(userId, badges)
+      notify()
+    },
+    clear() {
+      users.clear()
+      notify()
+    },
+    getProps: (id: string) => props.get(id),
+    addBadges(original: unknown[], userId: string, local: CustomBadge[] = []) {
+      const native = original.filter(value =>
+        !isRecord(value) || typeof value.id !== 'string' || !isCustomBadgeId(value.id),
+      )
+      const merged = [...local, ...(users.get(userId) ?? [])].filter(badge => badge.enabled)
+      const unique = new Map(merged.map(badge => [badge.id, badge]))
+      const custom = [...unique.values()].map(badge => {
+        const id = 'cpb-' + userId + '-' + badge.id
+        const label = [badge.title, badge.subtitle].filter(Boolean).join(' · ')
+        props.set(id, { id, userId, source: { uri: badge.iconUrl }, label, badge })
+        return { id, description: label, icon: 'dummy', iconSrc: badge.iconUrl }
+      })
+      return custom.length ? [...native, ...custom] : native
+    },
+  }
 }
