@@ -6,7 +6,7 @@
     "build": "valenced-plugin build",
     "build:dev": "valenced-plugin build --dev",
     "generate-index": "valenced-plugin generate-index",
-    "test:badges": "bun test plugins/custom-profile-badges/badges.test.js"
+    "test:badges": "node --experimental-strip-types --test plugins/custom-profile-badges/badges.test.js"
   },
   "dependencies": {
     "@valenced/plugin-cli": "git+https://github.com/Valenced/valenced-plugin-cli.git",
