@@ -4,10 +4,16 @@
   "name": "Custom Profile Badges",
   "description": "Create custom profile badges with icons, descriptions, rarity styles and optional action links.",
   "author": "Hirotaka (https://github.com/hirotakaio)",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "dependencies": {
-    "valenced.api": { "version": ">=1 <2" },
-    "discord": { "version": "*" }
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    }
   },
-  "dist": { "script": "index.js" }
+  "dist": {
+    "script": "index.js"
+  }
 }
