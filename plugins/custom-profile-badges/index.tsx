@@ -1,9 +1,10 @@
+import { getStore } from '@valenced/discord/flux'
 import { getModules } from '@valenced/modules/finders'
 import { withName } from '@valenced/modules/finders/filters'
 import { before, instead } from '@valenced/patcher'
 import { React, ReactJSXRuntime } from '@valenced/react'
 import { useSyncExternalStore } from 'react'
-import { createBadgeStore, DEFAULT_SETTINGS, isRecord, isCustomBadgeId, parseRemoteBadges } from './badges'
+import { createBadgeStore, DEFAULT_SETTINGS, isRecord, parseRemoteBadges } from './badges'
 import type { BadgeSettings } from './badges'
 import { setupBadgeViewer } from './viewer'
 import SettingsComponent from './settings'
@@ -40,9 +41,11 @@ export default plugin<{ jsonStorage: BadgeSettings }>({
   start({ cleanup, jsonStorage, plugin }) {
     active = true
     const abort = new AbortController()
-    const userStoreCleanup = getUserStore(cleanup, () => store.getSnapshot())
-    cleanup(userStoreCleanup)
-    const profileProps = setupBadgeViewer({ cleanup, jsonStorage, plugin } as never, store)
+    cleanup(getStore<UserStore>('UserStore', value => {
+      userStore = value
+      store.clear()
+    }))
+    const profileProps = setupBadgeViewer({ cleanup, jsonStorage, plugin }, store)
     cleanup(jsonStorage.subscribe(() => {
       lastFetched.clear()
       store.clear()
@@ -113,13 +116,3 @@ export default plugin<{ jsonStorage: BadgeSettings }>({
 })
 
 let userStore: UserStore | undefined
-function getUserStore(cleanup: (callback: () => void) => void, onChange: () => number) {
-  const { getStore } = requireUserStoreModule()
-  return getStore<UserStore>('UserStore', value => {
-    userStore = value
-    onChange()
-  })
-}
-function requireUserStoreModule() {
-  return { getStore: (globalThis as unknown as { __unused?: never }).__unused }
-}
