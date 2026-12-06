@@ -24,6 +24,7 @@ Then browse and install the plugin or theme you want.
 |---|---|---|
 | Minecraft Fonts | `hirotakaio.minecraft-fonts` | Replaces Discord's standard sans-serif font families with a compact pixel-style font inspired by Minecraft's classic UI. |
 | Mint Green | `hirotakaio.mint-green` | Soft mint surfaces, gentle green accents, and readable contrast in all four Discord base themes. |
+| Sakura Petals | `hirotakaio.sakura-petals` | A cherry-blossom theme with gently falling petals, four color modes, and adjustable density, speed, size, palette, and wind. |
 
 ### Auto-Remove Embed options
 
@@ -51,7 +52,7 @@ Tsundere Mode combines the original implementation and phrase variations from Hi
 
 ## Development
 
-Plugins are stored under `plugins/<plugin-name>/`; font packs and other themes are stored under `themes/<theme-name>/`. Each folder has its own `manifest.json` and JavaScript entry point. Mint Green defines its Discord semantic color palettes directly in `themes/mint-green/js/index.ts` for Dark, Darker, Midnight, and Light. The theme overrides semantic tokens and leaves Discord's raw palette unchanged.
+Plugins are stored under `plugins/<plugin-name>/`; font packs and other themes are stored under `themes/<theme-name>/`. Each folder has its own `manifest.json` and JavaScript entry point. Mint Green defines its Discord semantic color palettes directly in `themes/mint-green/js/index.ts` for Dark, Darker, Midnight, and Light. The theme overrides semantic tokens and leaves Discord's raw palette unchanged. Sakura Petals applies coordinated pink semantic palettes for Dark, Darker, Midnight, and Light, and runs its petal animation as a touch-through overlay.
 
 GitHub Actions builds both directories, packages each item separately, generates the repository index, and publishes the distributable files to the `gh-pages` branch.
 
