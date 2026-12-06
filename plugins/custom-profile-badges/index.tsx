@@ -86,6 +86,10 @@ export default plugin<{ jsonStorage: BadgeSettings }>({
         label: badge.label,
         description: badge.badge.description || badge.label,
         iconSrc: badge.source.uri,
+        rarity: badge.badge.rarity,
+        rarityColor: badge.badge.rarityColor,
+        buttonLabel: badge.badge.buttonLabel,
+        buttonUrl: badge.badge.buttonUrl,
       }
       return args
     }
