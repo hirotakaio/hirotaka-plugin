@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "com.hirotakaio.auto-responder",
+  "name": "Auto Responder",
+  "description": "AFK mode and keyword rules that reply to DMs and mentions for you, with blacklist, cooldown limits and logs.",
+  "author": "Hirotaka (https://github.com/hirotakaio \"GitHub\") (https://discord.com/users/958675374223532062 \"Discord\")",
+  "version": "1.0.0",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
