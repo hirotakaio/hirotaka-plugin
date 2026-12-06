@@ -54,7 +54,9 @@ export function setupBadgeViewer(
     const existing = catalogs.get(userId)
     const version = store.getSnapshot()
     if (existing?.version === version) return existing.badges
-    const badges = store.addBadges([], userId).flatMap(value => {
+    const settings = { ...jsonStorage.cache }
+    const local = userId === currentUser?.getCurrentUser()?.id ? settings.badges ?? [] : []
+    const badges = store.addBadges([], userId, local).flatMap(value => {
       if (!isRecord(value) || typeof value.id !== 'string') return []
       const props = store.getProps(value.id)
       if (!props) return []
