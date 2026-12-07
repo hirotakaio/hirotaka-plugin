@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "com.hirotakaio.cat-typing",
+  "name": "Cat Typing",
+  "description": "A little pixel cat pops up and types along with you.",
+  "author": "Hirotaka (https://github.com/hirotakaio \"GitHub\") (https://discord.com/users/958675374223532062 \"Discord\")",
+  "version": "1.0.0",
+  "dependencies": {
+    "valenced.api": { "version": ">=1 <2" },
+    "discord": { "version": "*" }
+  },
+  "dist": { "script": "index.js" }
+}
