@@ -11,6 +11,9 @@
     },
     "discord": {
       "version": "*"
+    },
+    "dev.cocobo1.command-lib": {
+      "version": "*"
     }
   },
   "dist": {
