@@ -101,39 +101,37 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
     // Real slash command, shown in Discord's command picker.
     // Needs the "Command Lib" plugin (dev.cocobo1.command-lib).
     try {
-      const register = (api as any).commands?.commands?.registerCommand
-      if (typeof register === 'function') {
-        cleanup(
-          register({
-            name: 'afk',
-            displayName: 'afk',
-            description: 'Turn AFK auto-reply on or off',
-            displayDescription: 'Turn AFK auto-reply on or off',
-            applicationId: '-1',
-            inputType: 1,
-            type: 1,
-            shouldHide: () => false,
-            options: [
-              {
-                name: 'message',
-                displayName: 'message',
-                description: 'AFK message, or "off". Empty toggles.',
-                displayDescription: 'AFK message, or "off". Empty toggles.',
-                type: 3, // STRING
-                required: false,
-              },
-            ],
-            execute: (args: any[]) => {
-              const value = args?.find((a: any) => a?.name === 'message')?.value
-              handleAfkCommand(typeof value === 'string' ? value.trim() : '')
+      // Match the registration pattern used by Valenced's PetPet plugin.
+      const commands = (api as any).commands?.commands
+      const registerCommand = commands?.registerCommand
+      if (typeof registerCommand === 'function') {
+        const unregister = registerCommand({
+          name: 'afk',
+          displayName: 'afk',
+          description: 'Turn AFK auto-reply on or off',
+          displayDescription: 'Turn AFK auto-reply on or off',
+          applicationId: '-1',
+          inputType: 1,
+          type: 1,
+          shouldHide: () => false,
+          options: [
+            {
+              name: 'message',
+              displayName: 'message',
+              description: 'AFK message, or "off". Empty toggles.',
+              displayDescription: 'AFK message, or "off". Empty toggles.',
+              type: 3, // STRING
+              required: false,
             },
-          }),
-        )
+          ],
+          execute: (args: any[]) => {
+            const value = args?.find((a: any) => a?.name === 'message')?.value
+            handleAfkCommand(typeof value === 'string' ? value.trim() : '')
+          },
+        })
+        if (typeof unregister === 'function') cleanup(unregister)
       } else {
-        setTimeout(
-          () => toast('Install the "Command Lib" plugin to see /afk in the picker.'),
-          3500,
-        )
+        toast('Command Lib is unavailable. Check that Coco\'s Command Lib v2 is installed, then restart Discord.')
       }
     } catch (error) {
       say(`could not register /afk: ${String((error as Error)?.message ?? error)}`)
