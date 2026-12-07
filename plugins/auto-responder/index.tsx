@@ -24,7 +24,8 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
     default: DEFAULTS,
   },
 
-  start({ cleanup, jsonStorage, logger }) {
+  start(api) {
+    const { cleanup, jsonStorage, logger } = api
     const limiter = createLimiter()
     let myId: string | undefined
     let sender: any
@@ -96,6 +97,47 @@ export default plugin<{ jsonStorage: ResponderSettings }>({
         return payload
       }),
     )
+
+    // Real slash command, shown in Discord's command picker.
+    // Needs the "Command Lib" plugin (dev.cocobo1.command-lib).
+    try {
+      const register = (api as any).commands?.commands?.registerCommand
+      if (typeof register === 'function') {
+        cleanup(
+          register({
+            name: 'afk',
+            displayName: 'afk',
+            description: 'Turn AFK auto-reply on or off',
+            displayDescription: 'Turn AFK auto-reply on or off',
+            applicationId: '-1',
+            inputType: 1,
+            type: 1,
+            shouldHide: () => false,
+            options: [
+              {
+                name: 'message',
+                displayName: 'message',
+                description: 'AFK message, or "off". Empty toggles.',
+                displayDescription: 'AFK message, or "off". Empty toggles.',
+                type: 3, // STRING
+                required: false,
+              },
+            ],
+            execute: (args: any[]) => {
+              const value = args?.find((a: any) => a?.name === 'message')?.value
+              handleAfkCommand(typeof value === 'string' ? value.trim() : '')
+            },
+          }),
+        )
+      } else {
+        setTimeout(
+          () => toast('Install the "Command Lib" plugin to see /afk in the picker.'),
+          3500,
+        )
+      }
+    } catch (error) {
+      say(`could not register /afk: ${String((error as Error)?.message ?? error)}`)
+    }
 
     // One toast after start: shows which parts were found.
     const report = setTimeout(() => {
