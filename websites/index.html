@@ -249,6 +249,16 @@
     const REPO = "https://github.com/hirotakaio/hirotaka-plugin";
     const ITEMS = [
       {
+        name: "Auto Responder",
+        id: "com.hirotakaio.auto-responder",
+        version: "1.0.8",
+        type: "Plugin",
+        author: "Hirotaka <958675374223532062>",
+        description: "AFK auto-replies for DMs and mentions, plus keyword rules, cooldowns, blacklists, and response logs. Includes the /afk command through Coco's Command Lib v2.",
+        path: "plugins/auto-responder",
+        icon: "message"
+      },
+      {
         name: "Auto-Remove Embed",
         id: "com.hirotakaio.auto-remove-embed",
         version: "1.0.3",
@@ -392,7 +402,7 @@ Add screenshots or other relevant details if needed.`;
           '<span class="version">v' + escapeHtml(item.version) + '</span>' +
         '</div>' +
         '<p class="description">' + escapeHtml(item.description) + '</p>' +
-        '<div class="meta"><span>Hirotaka</span><span title="' + escapeHtml(item.id) + '">' + escapeHtml(item.id) + '</span></div>' +
+        '<div class="meta"><span>' + escapeHtml(item.author || "Hirotaka") + '</span><span title="' + escapeHtml(item.id) + '">' + escapeHtml(item.id) + '</span></div>' +
         '<div class="actions"><a class="action" href="' + source + '" target="_blank" rel="noopener noreferrer">Source code</a>' +
         '<a class="action" href="' + reportUrl(item) + '" target="_blank" rel="noopener noreferrer">Report bug</a></div>' +
       '</article>';
