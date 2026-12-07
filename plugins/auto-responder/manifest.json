@@ -4,7 +4,7 @@
   "name": "Auto Responder",
   "description": "AFK mode and keyword rules that reply to DMs and mentions for you, with blacklist, cooldown limits and logs.",
   "author": "Hirotaka <958675374223532062> (https://github.com/hirotakaio \"GitHub\")",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
