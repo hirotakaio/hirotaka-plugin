@@ -1,8 +1,8 @@
-// TSX, plugins/cat-typing/settings.tsx, Valenced, React Native
+// TSX, plugins/cat-typing/settings.tsx, React Native
 import Page from '@valenced/components/Page'
 import { Design } from '@valenced/discord/design'
 import { View } from 'react-native'
-import { Sprite } from './Cat'
+import { Sprite } from './cat'
 import { DEFAULTS, type Settings } from './state'
 
 const CHOICES = {
