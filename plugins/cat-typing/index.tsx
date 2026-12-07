@@ -1,5 +1,5 @@
 // TSX, plugins/cat-typing/index.tsx, Valenced, Discord Android
-import Cat from './Cat'
+import Cat from './cat'
 import { patchChat } from './chat'
 import SettingsComponent from './settings'
 import { DEFAULTS, type Settings } from './state'
