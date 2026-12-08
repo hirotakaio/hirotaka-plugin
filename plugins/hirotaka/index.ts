@@ -5,6 +5,8 @@
  * for Hirotaka's Valenced plugins.
  */
 
+import SettingsComponent from './settings'
+
 type ValencedDesign = typeof import('@valenced/discord/design').Design
 type ValencedComponents = typeof import('@valenced/components')
 
@@ -128,6 +130,7 @@ export default plugin({
   stop({ unscoped }) {
     Reflect.deleteProperty(unscoped, 'hirotaka')
   },
+  SettingsComponent,
 })
 
 declare module '@valenced/plugins/types' {
