@@ -2,9 +2,9 @@
   "format": 1,
   "id": "dev.hirotaka.lib",
   "name": "Hirotaka Lib",
-  "description": "Shared UI components, design tokens, and utilities for Hirotaka's Valenced plugins.",
+  "description": "Reusable Discord-style UI components, design tokens, and utilities for Hirotaka's Valenced plugins.",
   "author": "Hirotaka (https://github.com/hirotakaio)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
