@@ -13,7 +13,7 @@
       "versions": {
         "1.0.3": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.auto-remove-embed@1.0.3.zip",
-          "sha256": "f32366fdffa3eaa0c51f9d0510e67ba0a74be494eb14f67af2ee305643d57231",
+          "sha256": "2f10a7148ef6b2e3befcaada100c7b93cb5aaa955a92f5f28c802401ae2ee591",
           "size": 2185,
           "dependencies": {
             "valenced.api": {
@@ -39,7 +39,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.tsundere@1.1.1.zip",
-          "sha256": "20b0fe955dfa49da9b10df8c84e0ec42f910c6ab373e35f7505d8257b178b352",
+          "sha256": "5ad5687b0e68f4fba9b5edb82f495485d0e783fd377ce2a0ab6986739f54bc3a",
           "size": 10438,
           "dependencies": {
             "valenced.api": {
@@ -47,6 +47,32 @@
             },
             "discord": {
               "version": "*"
+            }
+          }
+        }
+      }
+    },
+    "com.hirotakaio.ui-demo": {
+      "name": "Hirotaka UI Library Demo",
+      "description": "A small developer demo that verifies the Hirotaka UI Library tokens and helper functions.",
+      "author": "Hirotaka (https://github.com/hirotakaio)",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.ui-demo@1.0.0.zip",
+          "sha256": "b9663c07863638f1d6b9dd7d38eb6f487c482260a82a716d294829408d134bcb",
+          "size": 953,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "com.hirotakaio.ui-library": {
+              "version": ">=1 <2"
             }
           }
         }
@@ -62,7 +88,7 @@
       "versions": {
         "1.0.0": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.ui-library@1.0.0.zip",
-          "sha256": "739457feb0452aa1b52213334f58043bb778188d678cb695e891b988e656e4e7",
+          "sha256": "cb17d5fe4012bd7acaa39ea85564327150d904979b645be628907babd4ff1eab",
           "size": 961,
           "dependencies": {
             "valenced.api": {
@@ -85,7 +111,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.claude-widget@1.1.2.zip",
-          "sha256": "afb659bac96b31eb2223b969cc1ae6716880655017434de2965bbeddb45b0ea7",
+          "sha256": "ca7ec7adaea4d5fd562f17201a07ccf28cafa1e67d71bfc9eefdf2be5520fd18",
           "size": 9176,
           "dependencies": {
             "valenced.api": {
@@ -108,7 +134,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.minecraft-fonts@1.0.1.zip",
-          "sha256": "31dfec2a6cdf3d0a809b1090d678093eab058939a3df9d3e545fd8381fc07e16",
+          "sha256": "21f47917b6174c9da97d8ed009c7a823632e91336bad5d7822f06c627d525e8f",
           "size": 25822,
           "dependencies": {
             "valenced.api": {
@@ -134,7 +160,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.mint-green@1.0.5.zip",
-          "sha256": "40210762e42b643d7a42cabc36431c7ac01a8d1455774fb1b5cd9bc78578ebdf",
+          "sha256": "f2f3754b07c9d2a077405163c33dbdc560d6356f6cd99502e3ed1119d06adcf8",
           "size": 2063,
           "dependencies": {
             "valenced.api": {
@@ -160,7 +186,7 @@
       "versions": {
         "1.0.0": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.sakura-petals@1.0.0.zip",
-          "sha256": "521b11ebdf3912dae16cdb2723d5953dc99d1698878afe4e74fa35d16b3480cb",
+          "sha256": "ca31f35f95b5d04a64c0781f254d9e79129864b2db3dfdfb0d825cc4567b5885",
           "size": 5210,
           "dependencies": {
             "valenced.api": {
