@@ -17,7 +17,6 @@ Then browse and install the plugin or theme you want.
 | Tsundere Mode | `com.hirotakaio.tsundere` | Hirotaka, dxckie | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
 | Claude Widget | `hirotakaio.claude-widget` | Hirotaka | A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles. Drag and throw it with real physics. |
 | Auto-Remove Embed | `com.hirotakaio.auto-remove-embed` | Hirotaka | Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept. |
-| Auto Responder | `com.hirotakaio.auto-responder` | `Hirotaka <958675374223532062>` | AFK auto-replies for DMs and mentions, plus keyword-based reply rules, cooldowns, blacklists, and response logs. |
 
 ## Themes
 
@@ -26,17 +25,6 @@ Then browse and install the plugin or theme you want.
 | Minecraft Fonts | `hirotakaio.minecraft-fonts` | Replaces Discord's standard sans-serif font families with a compact pixel-style font inspired by Minecraft's classic UI. |
 | Mint Green | `hirotakaio.mint-green` | Soft mint surfaces, gentle green accents, and readable contrast in all four Discord base themes. |
 | Sakura Petals | `hirotakaio.sakura-petals` | A cherry-blossom theme with gently falling petals, four color modes, and adjustable density, speed, size, palette, and wind. |
-
-### Auto Responder commands
-
-Auto Responder uses [Coco's Command Lib](https://github.com/Valenced/valenced-community-plugins) (version `>=2 <3`) to register its Discord command.
-
-- `/afk`: toggle AFK mode on or off.
-- `/afk message: <text>`: enable AFK mode with a custom reply.
-- `/afk message: off`: disable AFK mode.
-- You can also enable AFK and edit the reply from the plugin's settings.
-
-If `/afk` does not appear, make sure Coco's Command Lib v2 is installed and enabled, then restart Discord and check the command picker again.
 
 ### Auto-Remove Embed options
 
