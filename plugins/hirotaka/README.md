@@ -2,7 +2,7 @@
 
 A shared library plugin for Hirotaka's Valenced plugins.
 
-Hirotaka Lib exposes Valenced's native component collection, shared design tokens, and small utility helpers through a decorated plugin API. It does not replace or copy Valenced's built-in components.
+Hirotaka Lib exposes Valenced's native UI components, common design tokens, and small utility helpers through a decorated plugin API. It wraps the native components with short, consistent names; it does not recreate Discord's UI.
 
 ## Dependency
 
@@ -27,19 +27,31 @@ import type {} from 'dev.hirotaka.lib'
 
 export default plugin({
   start({ hirotaka }) {
-    const { Button } = hirotaka.components
-    const spacing = hirotaka.tokens.spacing.md
-    const radius = hirotaka.tokens.radius.md
-    const safeValue = hirotaka.clamp(18, 0, 16)
+    const { Button, Card, Switch, TextInput, Modal } = hirotaka.ui
 
-    console.log({ Button, spacing, radius, safeValue })
+    // Use the native Valenced components in your plugin's JSX.
+    // Their props and behavior follow the Valenced component API.
+    console.log({ Button, Card, Switch, TextInput, Modal })
   },
 })
 ```
 
-The library API is available as `hirotaka` in dependent plugin lifecycle arguments.
+## UI components
 
-## API
+| Hirotaka Lib name | Native Valenced component |
+| --- | --- |
+| `ui.Button` | `Design.Button` |
+| `ui.Card` | `Design.Card` |
+| `ui.Switch` | `components.FormSwitch` |
+| `ui.TextInput` | `Design.TextInput` |
+| `ui.Modal` | `Design.AlertModal` |
+| `ui.AlertModal` | `Design.AlertModal` |
+
+These are aliases to Valenced's native components, so their accepted props remain the native component props. The `Modal` alias specifically refers to the alert-modal component.
+
+The full native exports remain available through `hirotaka.components` and Valenced's `Design` API.
+
+## Other API
 
 - `version`: library API version.
 - `components`: Valenced's native component collection.
