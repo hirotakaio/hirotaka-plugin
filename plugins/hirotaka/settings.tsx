@@ -9,7 +9,7 @@ export default function SettingsComponent() {
       <TableRowGroup title="Hirotaka Lib">
         <TableRow
           label="Version"
-          subLabel="1.1.0"
+          subLabel="1.2.0"
         />
         <TableRow
           label="Purpose"
