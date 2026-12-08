@@ -61,6 +61,10 @@ The full native exports remain available through `hirotaka.components` and Valen
 - `mergeStyles(...styles)`: shallow-merges style objects from left to right.
 - `cx(...values)`: joins non-empty class names.
 
+## Settings page
+
+Hirotaka Lib includes an informational settings page in Valenced. It shows the installed library version, available UI aliases, design tokens, utility helpers, and dependency/API guidance. It does not contain configurable switches because the library itself has no user preferences.
+
 ## Compatibility
 
 Version 1.x supports the Valenced API range declared in the manifest. Keep the library enabled while dependent plugins are running; Valenced handles dependency startup and shutdown ordering.
