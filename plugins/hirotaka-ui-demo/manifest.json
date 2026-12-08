@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "com.hirotakaio.ui-demo",
+  "name": "Hirotaka UI Library Demo",
+  "description": "A small developer demo that verifies the Hirotaka UI Library tokens and helper functions.",
+  "author": "Hirotaka (https://github.com/hirotakaio)",
+  "version": "1.0.0",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    },
+    "com.hirotakaio.ui-library": {
+      "version": ">=1 <2"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
