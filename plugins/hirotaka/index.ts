@@ -1,14 +1,27 @@
 /**
  * Hirotaka Lib
  *
- * A shared API for Hirotaka's Valenced plugins.
- * Re-exports Valenced's native component collection and provides
- * consistent design tokens and small utility helpers.
+ * Shared native UI components, design tokens, and utilities
+ * for Hirotaka's Valenced plugins.
  */
+
+type ValencedDesign = typeof import('@valenced/discord/design').Design
+type ValencedComponents = typeof import('@valenced/components')
+
+export type HirotakaUI = Pick<
+  ValencedDesign,
+  'Button' | 'Card' | 'TextInput' | 'AlertModal'
+> & {
+  /** Native Discord switch component from @valenced/components. */
+  Switch: ValencedComponents['FormSwitch']
+  /** Alias for Valenced's AlertModal component. */
+  Modal: ValencedDesign['AlertModal']
+}
 
 export interface HirotakaLibApi {
   readonly version: string
-  readonly components: typeof import('@valenced/components')
+  readonly components: ValencedComponents
+  readonly ui: HirotakaUI
   readonly tokens: {
     readonly spacing: Readonly<{
       xs: 4
@@ -50,11 +63,22 @@ const tokens: HirotakaLibApi['tokens'] = Object.freeze({
 })
 
 const createHirotakaLib = (
-  components: typeof import('@valenced/components'),
-): HirotakaLibApi =>
-  Object.freeze({
-    version: '1.0.0',
+  components: ValencedComponents,
+  design: ValencedDesign,
+): HirotakaLibApi => {
+  const ui: HirotakaUI = Object.freeze({
+    Button: design.Button,
+    Card: design.Card,
+    Switch: components.FormSwitch,
+    TextInput: design.TextInput,
+    Modal: design.AlertModal,
+    AlertModal: design.AlertModal,
+  })
+
+  return Object.freeze({
+    version: '1.1.0',
     components,
+    ui,
     tokens,
 
     clamp(value, min, max) {
@@ -81,10 +105,14 @@ const createHirotakaLib = (
       return values.filter(Boolean).join(' ')
     },
   })
+}
 
 export default plugin({
   start({ unscoped, decorate }) {
-    const hirotaka = createHirotakaLib(unscoped.components)
+    const hirotaka = createHirotakaLib(
+      unscoped.components,
+      unscoped.discord.design.Design,
+    )
 
     unscoped.hirotaka = hirotaka
 
