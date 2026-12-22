@@ -1,4 +1,5 @@
 import type { LiquidGlassOptions } from './types'
+import SettingsComponent from './settings'
 
 const STYLE_ID = 'hirotaka-liquid-glass'
 
@@ -99,6 +100,8 @@ export default plugin<{ jsonStorage: LiquidGlassOptions }>({
     load: true,
     default: { enabled: true, glassPanels: false },
   },
+
+  SettingsComponent,
 
   start({ cleanup, jsonStorage }) {
     const options = { enabled: true, glassPanels: false, ...jsonStorage.cache }
