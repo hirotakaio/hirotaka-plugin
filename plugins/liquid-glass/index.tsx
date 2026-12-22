@@ -103,9 +103,19 @@ export default plugin<{ jsonStorage: LiquidGlassOptions }>({
 
   SettingsComponent,
 
-  start({ cleanup, jsonStorage }) {
+  start({ cleanup, jsonStorage, logger }) {
     const options = { enabled: true, glassPanels: false, ...jsonStorage.cache }
     if (!options.enabled) return
+
+    // Valenced runs in React Native, where browser DOM globals are unavailable.
+    // Avoid crashing the plugin while the composer is migrated to native styling.
+    if (typeof document === 'undefined') {
+      logger.log(
+        'Liquid Glass: browser DOM is unavailable in this React Native runtime. The CSS composer effect is not applied; a native implementation is required.',
+      )
+      return
+    }
+
     cleanup(installLiquidGlass(options.glassPanels))
   },
 })
