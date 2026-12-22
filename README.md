@@ -17,6 +17,7 @@ Then browse and install the plugin or theme you want.
 | Tsundere Mode | `com.hirotakaio.tsundere` | Hirotaka, dxckie | Rewrites outgoing messages in a playful tsundere style, with independent toggles for stuttering, openings, asides, endings, and special replies. |
 | Claude Widget | `hirotakaio.claude-widget` | Hirotaka | A tiny pixel Claude character that walks, climbs, types, sleeps, reads and more on top of Discord. 168 styles. Drag and throw it with real physics. |
 | Auto-Remove Embed | `com.hirotakaio.auto-remove-embed` | Hirotaka | Automatically removes link embeds from the messages you send, so links stay plain and clean. GIF links can be kept. |
+| Liquid Glass | `com.hirotakaio.liquid-glass` | Hirotaka | Adds a translucent, blurred glass surface to the Discord message composer, with optional glass styling for panels and popouts. |
 
 ## Themes
 
@@ -32,6 +33,13 @@ Then browse and install the plugin or theme you want.
 - **Keep GIFs**: leaves Tenor, Giphy and `.gif` links alone so GIFs still play. On by default.
 
 Links inside code and links that are already wrapped are never changed.
+
+### Liquid Glass options
+
+- **Enable Liquid Glass**: applies a translucent, blurred glass surface with a thin highlight border and pill-shaped corners to the message composer.
+- **Glass panels**: optionally applies a matching glass treatment to supported menus, popouts and dialogs.
+
+The composer keeps Discord's original message controls and icons. The effect uses CSS backdrop filtering, so its appearance depends on client support and the background behind the composer.
 
 ### Claude Widget options
 
