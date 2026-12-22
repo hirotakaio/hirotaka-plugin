@@ -2,9 +2,9 @@
   "format": 1,
   "id": "com.hirotakaio.liquid-glass",
   "name": "Liquid Glass",
-  "description": "A translucent, blurred glass treatment for Discord's message composer, inspired by the Liquid Glass interface.",
+  "description": "Adds a translucent, rounded glass-style surface to Discord's native message composer.",
   "author": "Hirotaka (https://github.com/hirotakaio)",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
