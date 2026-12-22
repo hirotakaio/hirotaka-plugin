@@ -12,9 +12,6 @@ const { Stack, TableRowGroup, TableSwitchRow } = Design
 
 export default function SettingsComponent({ api: { jsonStorage: storage } }: SettingProps) {
   const settings = { enabled: true, glassPanels: false, ...storage.use() }
-  const update = (key: keyof LiquidGlassOptions) => (value: boolean) => {
-    storage.set({ ...settings, [key]: value })
-  }
 
   return (
     <Page>
@@ -22,15 +19,9 @@ export default function SettingsComponent({ api: { jsonStorage: storage } }: Set
         <TableRowGroup title="Liquid Glass">
           <TableSwitchRow
             label="Enable Liquid Glass"
-            subLabel="Apply the translucent, blurred glass surface to the Discord message composer."
+            subLabel="Apply a translucent glass-style surface, rounded corners and soft shadow to the native Discord message composer."
             value={settings.enabled}
-            onValueChange={update('enabled')}
-          />
-          <TableSwitchRow
-            label="Glass panels"
-            subLabel="Also apply a glass treatment to supported menus, popouts and dialogs."
-            value={settings.glassPanels}
-            onValueChange={update('glassPanels')}
+            onValueChange={value => storage.set({ ...settings, enabled: value })}
           />
         </TableRowGroup>
       </Stack>
