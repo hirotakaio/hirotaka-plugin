@@ -4,8 +4,7 @@
   "name": "Liquid Glass",
   "version": "1.0.0",
   "apiVersion": "^1.0",
-  "description": "...",
-  "authors": ["Hirotaka"],
-  "main": "dist/plugin.js",
-  "icon": "icon.png"
+  "author": { "name": "Hirotaka" },
+  "description": "Adds a liquid glass / glassmorphism blur effect to Discord's chat bar and panels.",
+  "entry": "dist/plugin.js"
 }
