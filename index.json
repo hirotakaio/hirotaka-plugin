@@ -13,7 +13,7 @@
       "versions": {
         "1.0.3": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.auto-remove-embed@1.0.3.zip",
-          "sha256": "863d2e3fe97fa207ea3e76212483c43e4216b46d7640e70b48afba1f7f48b143",
+          "sha256": "3681a81eefdc119851ee6046e45810a4c8d4042468af4aa07ab31afa3c309171",
           "size": 1735,
           "dependencies": {
             "valenced.api": {
@@ -28,16 +28,16 @@
     },
     "com.hirotakaio.liquid-glass": {
       "name": "Liquid Glass",
-      "description": "A translucent, blurred glass treatment for Discord's message composer, inspired by the Liquid Glass interface.",
+      "description": "Adds a translucent, rounded glass-style surface to Discord's native message composer.",
       "author": "Hirotaka (https://github.com/hirotakaio)",
       "channels": {
-        "latest": "1.1.0"
+        "latest": "1.2.0"
       },
       "versions": {
-        "1.1.0": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.liquid-glass@1.1.0.zip",
-          "sha256": "2b346d59dcadbe7afe069ee6325d872bf577ca5f890b806566454d8e2dc3c548",
-          "size": 1483,
+        "1.2.0": {
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.liquid-glass@1.2.0.zip",
+          "sha256": "063a754390a23734e8337fc15839e552e237cf0d6e75e03fe15c0bb7114f3344",
+          "size": 1404,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -62,7 +62,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.tsundere@1.1.1.zip",
-          "sha256": "a2e34bfdf51bb84728bdf4595db364982834c556f687a6253ccbfa3099690d51",
+          "sha256": "b222db221ebb35b1de09f69d72244ad783b289b259dfe9e8ec9505e3bee6ca4a",
           "size": 9825,
           "dependencies": {
             "valenced.api": {
@@ -85,7 +85,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.claude-widget@1.1.2.zip",
-          "sha256": "05b4798623f7b7585b752e9633ad2711051e7e478ba4a9612b55aaa0a2fcb839",
+          "sha256": "0c3eb83c41c9a9bc22f796bb2854e5ad68f31ad9b703308dc9212dafaa3b7ab1",
           "size": 8417,
           "dependencies": {
             "valenced.api": {
@@ -108,7 +108,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.minecraft-fonts@1.0.1.zip",
-          "sha256": "c3fe40ecad1621262704dd17b25406eba9b7ca8e9f097c919c6b10cbcff786cd",
+          "sha256": "bb5ca1d44a3116d34f6a8e525ceb89827eccfbd9643298e371d3e979cdbdb5a3",
           "size": 25821,
           "dependencies": {
             "valenced.api": {
@@ -134,7 +134,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.mint-green@1.0.5.zip",
-          "sha256": "aec658ad35b030413ed65f588b5c1ac3cd6cacecfe96f248a3de483ef469cf14",
+          "sha256": "33273378b9f3f0b880126e108ffdae6f55108e25ed29acf339c6ebff72fa5c37",
           "size": 2058,
           "dependencies": {
             "valenced.api": {
@@ -160,7 +160,7 @@
       "versions": {
         "1.0.0": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.sakura-petals@1.0.0.zip",
-          "sha256": "61286e36a4dab3beb3a4820667ef0a17fd7969d49102a5463e7e11f1a565a15a",
+          "sha256": "ca971b78d1b74d706f28ab9a2a2f86d98eac73d8181ec9cdc1b46c79affee0ca",
           "size": 4696,
           "dependencies": {
             "valenced.api": {
