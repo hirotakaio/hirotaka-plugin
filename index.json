@@ -26,29 +26,6 @@
         }
       }
     },
-    "com.hirotakaio.liquid-glass": {
-      "name": "Liquid Glass",
-      "description": "Adds a translucent, rounded glass-style surface to Discord's native message composer.",
-      "author": "Hirotaka (https://github.com/hirotakaio)",
-      "channels": {
-        "latest": "1.2.0"
-      },
-      "versions": {
-        "1.2.0": {
-          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.liquid-glass@1.2.0.zip",
-          "sha256": "58d77a5a135f852a55014bf6635b269b63c470de98bda7e7bafc7cfaed8e7c77",
-          "size": 1434,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        }
-      }
-    },
     "com.hirotakaio.tsundere": {
       "name": "Tsundere Mode",
       "description": "Tsundere-style message rewriting with style toggles (stuttering, openings, asides, endings, special replies) and protected Discord formatting.",
