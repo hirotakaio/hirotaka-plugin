@@ -25,6 +25,7 @@ Then browse and install the plugin or theme you want.
 | Minecraft Fonts | `hirotakaio.minecraft-fonts` | Replaces Discord's standard sans-serif font families with a compact pixel-style font inspired by Minecraft's classic UI. |
 | Mint Green | `hirotakaio.mint-green` | Soft mint surfaces, gentle green accents, and readable contrast in all four Discord base themes. |
 | Sakura Petals | `hirotakaio.sakura-petals` | A cherry-blossom theme with gently falling petals, four color modes, and adjustable density, speed, size, palette, and wind. |
+| Snowfall | `hirotakaio.snowfall` | A quiet winter theme with animated snow confined to the chat message list, with adjustable density and speed. |
 
 ### Auto-Remove Embed options
 
