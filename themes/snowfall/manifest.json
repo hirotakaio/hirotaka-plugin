@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "hirotakaio.snowfall",
+  "name": "Snowfall",
+  "description": "A quiet winter theme with animated snow falling only over the chat message list.",
+  "author": "Hirotaka (https://github.com/hirotakaio)",
+  "version": "1.0.0",
+  "dependencies": {
+    "valenced.api": { "version": ">=1 <2" },
+    "discord": { "version": "*" },
+    "valenced.api.themes": { "version": "*" }
+  },
+  "dist": { "script": "index.js" }
+}
