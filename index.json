@@ -13,7 +13,7 @@
       "versions": {
         "1.0.3": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.auto-remove-embed@1.0.3.zip",
-          "sha256": "9a017044d439915b0876b2e47ed6a77335853c30c10439ff25cb4c669eec105e",
+          "sha256": "2cb7b66319a2bce6e60ee7670792ef5b7435843f92ed251265fde0ca34e7c41a",
           "size": 1735,
           "dependencies": {
             "valenced.api": {
@@ -39,7 +39,7 @@
       "versions": {
         "1.1.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/com.hirotakaio.tsundere@1.1.1.zip",
-          "sha256": "c983140767e5164bad70e53a367bef45bf4e0e4c2f36572aad696cbd7b5b5e41",
+          "sha256": "6100bb185f8885db9cef4451b96ad70e35dfa4390683b237a91da5bb2ff6e268",
           "size": 9825,
           "dependencies": {
             "valenced.api": {
@@ -62,7 +62,7 @@
       "versions": {
         "1.1.2": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.claude-widget@1.1.2.zip",
-          "sha256": "7d36fb7e6e8a19d25d22e285dde6a6ef409ce8d431d42ca2716860c42d545b7f",
+          "sha256": "56c0499c7e130772135050050baaff4a8567fa3ab2d6f2eb41d03bdda52c908b",
           "size": 8414,
           "dependencies": {
             "valenced.api": {
@@ -85,7 +85,7 @@
       "versions": {
         "1.0.1": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.minecraft-fonts@1.0.1.zip",
-          "sha256": "3113998d2a2685d987c5376672c3e07ef1c8b00e53cb37ea8133cfa40877a307",
+          "sha256": "938689981e7729dce9c19594c3346bccb8f671d68f222a048eebbc2755636939",
           "size": 25821,
           "dependencies": {
             "valenced.api": {
@@ -111,7 +111,7 @@
       "versions": {
         "1.0.5": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.mint-green@1.0.5.zip",
-          "sha256": "709888eac680c42818bfcc66f3eb53e6bd6aa36652deeb83299571b47d8787b6",
+          "sha256": "fc123265fff95fd156e0af8d16618bb9529873e15780728237ee438337becb39",
           "size": 2058,
           "dependencies": {
             "valenced.api": {
@@ -137,8 +137,34 @@
       "versions": {
         "1.0.0": {
           "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.sakura-petals@1.0.0.zip",
-          "sha256": "a225ab8af07845e5637a0e49ed8af209e099e172c41ea48271bec220b6242e48",
+          "sha256": "62855e05fb24ba13325b3e3dc5e68e1a85705b068b4826607602b8801b62a791",
           "size": 4696,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "valenced.api.themes": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
+    "hirotakaio.snowfall": {
+      "name": "Snowfall",
+      "description": "A quiet winter theme with animated snow falling only over the chat message list.",
+      "author": "Hirotaka (https://github.com/hirotakaio)",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://hirotakaio.github.io/hirotaka-plugin/pool/hirotakaio.snowfall@1.0.0.zip",
+          "sha256": "68cb235b4b932331f98c6705ac2d7661626242b057c4808f7cd0209cf3906de9",
+          "size": 2417,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
