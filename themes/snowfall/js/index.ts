@@ -12,7 +12,7 @@ import SettingsComponent from './settings'
 import { RCTView } from './native'
 
 interface MessageListLike {
-  messages?: unknown[]
+  MessageList: (...args: never[]) => unknown
 }
 
 export default plugin<{ jsonStorage: SnowSettings }>({
@@ -45,7 +45,7 @@ export default plugin<{ jsonStorage: SnowSettings }>({
     let count = 0
 
     cleanup(
-      getModules(withProps<MessageListLike>('messages'), module => {
+      getModules(withProps<MessageListLike>('MessageList'), module => {
         for (const key of Object.keys(module)) {
           const candidate = module[key]
           if (typeof candidate !== 'function') continue
